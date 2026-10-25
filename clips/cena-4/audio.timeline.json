@@ -1,0 +1,670 @@
+{
+  "schema_version": 1,
+  "speech_activity_version": 1,
+  "sample_rate": 24000,
+  "duration": 147.347375,
+  "scenes": [
+    {
+      "id": "juan_exige",
+      "start": 0.0,
+      "end": 6.915541666666667
+    },
+    {
+      "id": "ana_contesta",
+      "start": 6.915541666666667,
+      "end": 13.337541666666667
+    },
+    {
+      "id": "pablo_interviene",
+      "start": 13.337541666666667,
+      "end": 19.886416666666666
+    },
+    {
+      "id": "tomas_opina",
+      "start": 19.886416666666666,
+      "end": 25.857833333333332
+    },
+    {
+      "id": "pablo_senala",
+      "start": 25.857833333333332,
+      "end": 27.357833333333332
+    },
+    {
+      "id": "pablo_reclama",
+      "start": 27.357833333333332,
+      "end": 32.755625
+    },
+    {
+      "id": "tomas_responde",
+      "start": 32.755625,
+      "end": 37.35295833333333
+    },
+    {
+      "id": "ana_ofrece",
+      "start": 37.35295833333333,
+      "end": 43.1705
+    },
+    {
+      "id": "tomas_revisa",
+      "start": 43.1705,
+      "end": 44.6705
+    },
+    {
+      "id": "tomas_descubre",
+      "start": 44.6705,
+      "end": 52.90920833333333
+    },
+    {
+      "id": "ana_nerviosa",
+      "start": 52.90920833333333,
+      "end": 54.40920833333333
+    },
+    {
+      "id": "ana_reclama",
+      "start": 54.40920833333333,
+      "end": 59.87529166666667
+    },
+    {
+      "id": "juan_celoso",
+      "start": 59.87529166666667,
+      "end": 63.888875
+    },
+    {
+      "id": "tomas_burla",
+      "start": 63.888875,
+      "end": 71.753375
+    },
+    {
+      "id": "ana_confiesa",
+      "start": 71.753375,
+      "end": 77.58658333333334
+    },
+    {
+      "id": "juan_explota",
+      "start": 77.58658333333334,
+      "end": 82.17658333333334
+    },
+    {
+      "id": "juan_camino",
+      "start": 82.17658333333334,
+      "end": 83.67658333333334
+    },
+    {
+      "id": "pablo_opina",
+      "start": 83.67658333333334,
+      "end": 90.0925
+    },
+    {
+      "id": "tomas_responde_pablo",
+      "start": 90.0925,
+      "end": 96.72220833333333
+    },
+    {
+      "id": "pablo_nervioso",
+      "start": 96.72220833333333,
+      "end": 98.22220833333333
+    },
+    {
+      "id": "puerta",
+      "start": 98.22220833333333,
+      "end": 99.72220833333333
+    },
+    {
+      "id": "juan_pregunta",
+      "start": 99.72220833333333,
+      "end": 103.59833333333333
+    },
+    {
+      "id": "kevin_entrada",
+      "start": 103.59833333333333,
+      "end": 105.59833333333333
+    },
+    {
+      "id": "kevin_saluda",
+      "start": 105.59833333333333,
+      "end": 110.77725
+    },
+    {
+      "id": "juan_reacciona",
+      "start": 110.77725,
+      "end": 112.27725
+    },
+    {
+      "id": "juan_enfrenta",
+      "start": 112.27725,
+      "end": 117.90254166666666
+    },
+    {
+      "id": "kevin_contesta",
+      "start": 117.90254166666666,
+      "end": 124.730125
+    },
+    {
+      "id": "ana_interviene",
+      "start": 124.730125,
+      "end": 129.75666666666666
+    },
+    {
+      "id": "tomas_remata",
+      "start": 129.75666666666666,
+      "end": 138.105375
+    },
+    {
+      "id": "kevin_cierre",
+      "start": 138.105375,
+      "end": 147.347375
+    }
+  ],
+  "blocks": [
+    {
+      "speaker": "JUAN",
+      "scene": "juan_exige",
+      "start": 0.0,
+      "end": 6.615541666666667,
+      "text": "¡No jodás, Ana! Primero me entero de que andabas con mi tata, y ahora salís con que la casa no es nuestra. ¡Qué pija de vergueo!",
+      "speech_intervals": [
+        [
+          0.0,
+          0.88
+        ],
+        [
+          1.1,
+          5.24
+        ],
+        [
+          5.54,
+          6.44
+        ]
+      ]
+    },
+    {
+      "speaker": "ANA",
+      "scene": "ana_contesta",
+      "start": 6.915541666666667,
+      "end": 13.037541666666666,
+      "text": "¡Comé mierda vos, Juan! Te recuerdo que fuiste vos quien se metió con mi mejor amiga. No vengás a hacerte la víctima.",
+      "speech_intervals": [
+        [
+          6.9355416666666665,
+          9.595541666666668
+        ],
+        [
+          9.695541666666667,
+          11.075541666666666
+        ],
+        [
+          11.175541666666668,
+          12.955541666666667
+        ]
+      ]
+    },
+    {
+      "speaker": "PABLO",
+      "scene": "pablo_interviene",
+      "start": 13.337541666666667,
+      "end": 19.58641666666667,
+      "text": "¡Cállense los dos! Ya parecen pleito de mercado. Aquí lo que quiero saber es a nombre de quién está esa casa.",
+      "speech_intervals": [
+        [
+          13.437541666666666,
+          14.297541666666667
+        ],
+        [
+          14.717541666666666,
+          16.217541666666666
+        ],
+        [
+          16.677541666666666,
+          17.817541666666667
+        ],
+        [
+          17.917541666666665,
+          19.25754166666667
+        ],
+        [
+          19.39754166666667,
+          19.537541666666666
+        ]
+      ]
+    },
+    {
+      "speaker": "TOMAS",
+      "scene": "tomas_opina",
+      "start": 19.886416666666666,
+      "end": 25.557833333333335,
+      "text": "Yo solo digo que si la casa queda a mi nombre, les cobro alquiler a todos, caras de pija.",
+      "speech_intervals": [
+        [
+          20.106416666666664,
+          23.686416666666666
+        ],
+        [
+          23.746416666666665,
+          24.966416666666667
+        ],
+        [
+          25.146416666666667,
+          25.446416666666664
+        ],
+        [
+          25.506416666666667,
+          25.55783333333333
+        ]
+      ]
+    },
+    {
+      "speaker": "PABLO",
+      "scene": "pablo_reclama",
+      "start": 27.357833333333332,
+      "end": 32.455625,
+      "text": "Vos mejor devolvé las cinco mil bolas que te robaste antes de andar hablando de propiedades.",
+      "speech_intervals": [
+        [
+          27.497833333333332,
+          32.03783333333333
+        ],
+        [
+          32.17783333333333,
+          32.35783333333333
+        ]
+      ]
+    },
+    {
+      "speaker": "TOMAS",
+      "scene": "tomas_responde",
+      "start": 32.755625,
+      "end": 37.052958333333336,
+      "text": "Pucha, viejo, ya superá eso. Ni que me hubiera robado el Banco Central.",
+      "speech_intervals": [
+        [
+          32.895625,
+          33.955625000000005
+        ],
+        [
+          34.015625,
+          34.795625
+        ],
+        [
+          35.295625,
+          37.052958333333336
+        ]
+      ]
+    },
+    {
+      "speaker": "ANA",
+      "scene": "ana_ofrece",
+      "start": 37.35295833333333,
+      "end": 42.8705,
+      "text": "Tomás, por cierto, te vendo mi celular en tres mil bolas. Necesito pisto y vos andabas buscando uno.",
+      "speech_intervals": [
+        [
+          37.35295833333333,
+          41.232958333333336
+        ],
+        [
+          41.33295833333333,
+          42.03295833333333
+        ],
+        [
+          42.172958333333334,
+          42.8705
+        ]
+      ]
+    },
+    {
+      "speaker": "TOMAS",
+      "scene": "tomas_descubre",
+      "start": 44.6705,
+      "end": 52.609208333333335,
+      "text": "¡A la gran puta! Ana, ¿y por qué tenés un montón de mensajes de un maje que se llama Kevin? Aquí dice: Mi amor, ya voy para tu casa.",
+      "speech_intervals": [
+        [
+          45.330499999999994,
+          46.5505
+        ],
+        [
+          46.970499999999994,
+          49.790499999999994
+        ],
+        [
+          50.0505,
+          50.6305
+        ],
+        [
+          50.890499999999996,
+          52.1905
+        ],
+        [
+          52.290499999999994,
+          52.60920833333333
+        ]
+      ]
+    },
+    {
+      "speaker": "ANA",
+      "scene": "ana_reclama",
+      "start": 54.40920833333333,
+      "end": 59.575291666666665,
+      "text": "¡Dame ese teléfono, cara de pija! Te lo estoy vendiendo, no te di permiso de andar leyendo mis conversaciones.",
+      "speech_intervals": [
+        [
+          54.40920833333333,
+          55.329208333333334
+        ],
+        [
+          55.50920833333333,
+          56.16920833333333
+        ],
+        [
+          56.34920833333333,
+          58.76920833333333
+        ],
+        [
+          58.829208333333334,
+          59.44920833333333
+        ]
+      ]
+    },
+    {
+      "speaker": "JUAN",
+      "scene": "juan_celoso",
+      "start": 59.87529166666667,
+      "end": 63.588875,
+      "text": "¿Kevin? ¿Y quién putas es Kevin? ¿Otro viejito que te paga la universidad o qué?",
+      "speech_intervals": [
+        [
+          59.89529166666667,
+          60.27529166666667
+        ],
+        [
+          60.33529166666667,
+          61.355291666666666
+        ],
+        [
+          61.57529166666667,
+          63.31529166666667
+        ],
+        [
+          63.37529166666667,
+          63.51529166666667
+        ]
+      ]
+    },
+    {
+      "speaker": "TOMAS",
+      "scene": "tomas_burla",
+      "start": 63.888875,
+      "end": 71.453375,
+      "text": "No, hombre. Este Kevin parece joven. Ana ya cambió de patrocinador, ahora anda buscando uno con menos kilometraje.",
+      "speech_intervals": [
+        [
+          64.028875,
+          66.128875
+        ],
+        [
+          66.668875,
+          68.408875
+        ],
+        [
+          68.508875,
+          70.84887499999999
+        ]
+      ]
+    },
+    {
+      "speaker": "ANA",
+      "scene": "ana_confiesa",
+      "start": 71.753375,
+      "end": 77.28658333333334,
+      "text": "Sí, estoy saliendo con Kevin. ¿Y qué? Por lo menos él me trata bien y no se gasta mis ahorros con otra chavala.",
+      "speech_intervals": [
+        [
+          71.753375,
+          73.23337500000001
+        ],
+        [
+          73.613375,
+          75.31337500000001
+        ],
+        [
+          75.45337500000001,
+          77.273375
+        ]
+      ]
+    },
+    {
+      "speaker": "JUAN",
+      "scene": "juan_explota",
+      "start": 77.58658333333334,
+      "end": 81.87658333333333,
+      "text": "¡No jodás! ¡Todavía estamos casados, Ana! ¿Y ya tenés otro maje viniendo a mi casa?",
+      "speech_intervals": [
+        [
+          77.58658333333334,
+          78.18658333333333
+        ],
+        [
+          78.24658333333333,
+          79.62658333333334
+        ],
+        [
+          79.84658333333334,
+          81.86658333333334
+        ]
+      ]
+    },
+    {
+      "speaker": "PABLO",
+      "scene": "pablo_opina",
+      "start": 83.67658333333334,
+      "end": 89.7925,
+      "text": "Esta familia se fue a la mierda. Antes los problemas se arreglaban hablando. Ahora resulta que todos tienen amantes.",
+      "speech_intervals": [
+        [
+          83.73658333333334,
+          85.47658333333334
+        ],
+        [
+          85.53658333333334,
+          87.47658333333334
+        ],
+        [
+          87.73658333333334,
+          89.07658333333335
+        ],
+        [
+          89.21658333333335,
+          89.71658333333335
+        ]
+      ]
+    },
+    {
+      "speaker": "TOMAS",
+      "scene": "tomas_responde_pablo",
+      "start": 90.0925,
+      "end": 96.42220833333333,
+      "text": "Mirá quién habla. El que tiene mujer en Tegus y familia en San Pedro Sula. Vos deberías dar clases de hipocresía.",
+      "speech_intervals": [
+        [
+          90.1925,
+          94.13250000000001
+        ],
+        [
+          94.4725,
+          96.4125
+        ]
+      ]
+    },
+    {
+      "speaker": "JUAN",
+      "scene": "juan_pregunta",
+      "start": 99.72220833333333,
+      "end": 103.29833333333333,
+      "text": "¿Y ahora quién putas viene a joder? ¡Aquí ya no cabe otro problema!",
+      "speech_intervals": [
+        [
+          99.78220833333333,
+          101.36220833333333
+        ],
+        [
+          101.42220833333333,
+          101.52220833333332
+        ],
+        [
+          101.66220833333333,
+          103.28220833333333
+        ]
+      ]
+    },
+    {
+      "speaker": "KEVIN",
+      "scene": "kevin_saluda",
+      "start": 105.59833333333333,
+      "end": 110.47725,
+      "text": "¡Qué ondas, raza! Soy Kevin. Vine a buscar a Ana porque ahora ella es mi nueva mujer. ¿Algún problema?",
+      "speech_intervals": [
+        [
+          105.65833333333333,
+          106.31833333333333
+        ],
+        [
+          106.61833333333333,
+          108.47833333333332
+        ],
+        [
+          108.53833333333333,
+          109.87833333333333
+        ],
+        [
+          109.97833333333332,
+          110.47725
+        ]
+      ]
+    },
+    {
+      "speaker": "JUAN",
+      "scene": "juan_enfrenta",
+      "start": 112.27725,
+      "end": 117.60254166666667,
+      "text": "¡Cómo que tu mujer, cara de pija! ¡Esta es mi esposa! ¡Salite de mi casa antes de que se arme un vergueo!",
+      "speech_intervals": [
+        [
+          112.27725,
+          113.15724999999999
+        ],
+        [
+          113.21724999999999,
+          114.03725
+        ],
+        [
+          114.13725,
+          114.99725
+        ],
+        [
+          115.25725,
+          117.55725
+        ]
+      ]
+    },
+    {
+      "speaker": "KEVIN",
+      "scene": "kevin_contesta",
+      "start": 117.90254166666666,
+      "end": 124.430125,
+      "text": "Maje, tranquilo. Ana me dijo que ya estaban separados. Y con ese pija de carácter que tenés, ahora entiendo por qué te dejó.",
+      "speech_intervals": [
+        [
+          118.04254166666666,
+          121.26254166666666
+        ],
+        [
+          121.56254166666666,
+          122.58254166666666
+        ],
+        [
+          122.64254166666666,
+          123.34254166666666
+        ],
+        [
+          123.40254166666666,
+          124.430125
+        ]
+      ]
+    },
+    {
+      "speaker": "ANA",
+      "scene": "ana_interviene",
+      "start": 124.730125,
+      "end": 129.45666666666668,
+      "text": "¡Ya estuvo bueno! Kevin no tiene la culpa de nada. Juan, vos empezaste todo este vergueo.",
+      "speech_intervals": [
+        [
+          124.750125,
+          127.610125
+        ],
+        [
+          127.670125,
+          128.450125
+        ],
+        [
+          128.510125,
+          129.330125
+        ]
+      ]
+    },
+    {
+      "speaker": "TOMAS",
+      "scene": "tomas_remata",
+      "start": 129.75666666666666,
+      "end": 137.805375,
+      "text": "¡Qué pija de cuadro! Aquí ya tenemos al marido, al nuevo novio y al tata que fue sugar daddy. Solo falta cobrar entrada.",
+      "speech_intervals": [
+        [
+          130.17666666666665,
+          131.19666666666666
+        ],
+        [
+          131.25666666666666,
+          132.23666666666665
+        ],
+        [
+          132.61666666666667,
+          133.35666666666665
+        ],
+        [
+          133.61666666666667,
+          135.95666666666665
+        ],
+        [
+          136.01666666666665,
+          136.83666666666667
+        ],
+        [
+          136.97666666666666,
+          137.79666666666665
+        ]
+      ]
+    },
+    {
+      "speaker": "KEVIN",
+      "scene": "kevin_cierre",
+      "start": 138.105375,
+      "end": 146.947375,
+      "text": "Bueno, raza, si quieren saber cómo termina este pija de vergueo, suscríbanse al canal. ¡Porque esta familia está más loca que la gran puta y todavía falta lo peor!",
+      "speech_intervals": [
+        [
+          138.925375,
+          142.62537500000002
+        ],
+        [
+          142.84537500000002,
+          143.705375
+        ],
+        [
+          143.98741666666666,
+          146.947375
+        ]
+      ]
+    }
+  ]
+}

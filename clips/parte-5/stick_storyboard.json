@@ -1,0 +1,1478 @@
+{
+  "storyboard": [
+    {
+      "scene": 1,
+      "script_scene": "juan_amenaza",
+      "start": 0.0,
+      "end": 6.184,
+      "duration": 6.2,
+      "timeline_duration": 6.184,
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "scene_type": "stick",
+      "background_mode": "asset",
+      "background": "honduras_house",
+      "fallback_background": "honduras_house",
+      "characters": [
+        {
+          "id": "JUAN",
+          "type": "humanoids/jhon_young_man",
+          "action": "speak_front_closeup",
+          "position": 2,
+          "facing": "right",
+          "_ground_offset": 0.0,
+          "speech_intervals": [
+            [
+              0.0,
+              0.48
+            ],
+            [
+              0.62,
+              1.44
+            ],
+            [
+              1.54,
+              3.88
+            ],
+            [
+              4.140000000000001,
+              5.88
+            ]
+          ]
+        }
+      ],
+      "objects": [],
+      "shot": {
+        "target": "face",
+        "character": "JUAN"
+      },
+      "narration": "Mirá, cara de pija, te voy a dar tres segundos para que te largués de mi casa. Aquí no venís a faltarme el respeto.",
+      "illustration_prompt": "",
+      "sound_effects": []
+    },
+    {
+      "scene": 2,
+      "script_scene": "kevin_responde",
+      "start": 6.184,
+      "end": 11.187125,
+      "duration": 5.0,
+      "timeline_duration": 5.003125,
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "scene_type": "stick",
+      "background_mode": "asset",
+      "background": "honduras_house",
+      "fallback_background": "honduras_house",
+      "characters": [
+        {
+          "id": "KEVIN",
+          "type": "humanoids/kevin",
+          "action": "speak_front_closeup",
+          "position": 2,
+          "facing": "right",
+          "_ground_offset": 0.0,
+          "speech_intervals": [
+            [
+              0.08399999999999963,
+              1.2640000000000002
+            ],
+            [
+              1.404,
+              2.8240000000000007
+            ],
+            [
+              2.9240000000000004,
+              4.687125000000001
+            ]
+          ]
+        }
+      ],
+      "objects": [],
+      "shot": {
+        "target": "face",
+        "character": "KEVIN"
+      },
+      "narration": "¿Y vos quién sos, maje? Ana ya te mandó a comer mierda. Mejor aceptalo y dejá de estar jodiendo.",
+      "illustration_prompt": "",
+      "sound_effects": []
+    },
+    {
+      "scene": 3,
+      "script_scene": "juan_senala",
+      "start": 11.187125,
+      "end": 12.687125,
+      "duration": 1.5,
+      "timeline_duration": 1.5,
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "scene_type": "stick",
+      "background_mode": "asset",
+      "background": "honduras_house",
+      "fallback_background": "honduras_house",
+      "characters": [
+        {
+          "id": "JUAN",
+          "type": "humanoids/jhon_young_man",
+          "action": "front_point",
+          "position": 1,
+          "facing": "right",
+          "_ground_offset": 0.0,
+          "speech_intervals": []
+        },
+        {
+          "id": "KEVIN",
+          "type": "humanoids/kevin",
+          "action": "idle",
+          "position": 3,
+          "facing": "left",
+          "_ground_offset": 0.0,
+          "speech_intervals": []
+        }
+      ],
+      "objects": [],
+      "shot": {
+        "target": "full_body",
+        "character": null
+      },
+      "narration": "",
+      "illustration_prompt": "",
+      "sound_effects": []
+    },
+    {
+      "scene": 4,
+      "script_scene": "juan_provoca",
+      "start": 12.687125,
+      "end": 16.766958333333335,
+      "duration": 4.066666666666666,
+      "timeline_duration": 4.079833333333335,
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "scene_type": "stick",
+      "background_mode": "asset",
+      "background": "honduras_house",
+      "fallback_background": "honduras_house",
+      "characters": [
+        {
+          "id": "JUAN",
+          "type": "humanoids/jhon_young_man",
+          "action": "speak_front_closeup",
+          "position": 2,
+          "facing": "right",
+          "_ground_offset": 0.0,
+          "speech_intervals": [
+            [
+              0.0,
+              1.9871250000000007
+            ],
+            [
+              2.047125000000001,
+              3.7471250000000005
+            ]
+          ]
+        }
+      ],
+      "objects": [],
+      "shot": {
+        "target": "face",
+        "character": "JUAN"
+      },
+      "narration": "¡Vení a decirme eso aquí enfrente, pues! A ver si sos tan hombre como hablás.",
+      "illustration_prompt": "",
+      "sound_effects": []
+    },
+    {
+      "scene": 5,
+      "script_scene": "kevin_contesta",
+      "start": 16.766958333333335,
+      "end": 19.074166666666667,
+      "duration": 2.3,
+      "timeline_duration": 2.3072083333333318,
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "scene_type": "stick",
+      "background_mode": "asset",
+      "background": "honduras_house",
+      "fallback_background": "honduras_house",
+      "characters": [
+        {
+          "id": "KEVIN",
+          "type": "humanoids/kevin",
+          "action": "speak_front_closeup",
+          "position": 2,
+          "facing": "right",
+          "_ground_offset": 0.0,
+          "speech_intervals": [
+            [
+              0.10029166666667066,
+              2.007500000000004
+            ]
+          ]
+        }
+      ],
+      "objects": [],
+      "shot": {
+        "target": "face",
+        "character": "KEVIN"
+      },
+      "narration": "No me andés buscando, Juan, porque me vas a encontrar.",
+      "illustration_prompt": "",
+      "sound_effects": []
+    },
+    {
+      "scene": 6,
+      "script_scene": "primer_golpe",
+      "start": 19.074166666666667,
+      "end": 21.074166666666667,
+      "duration": 2.0,
+      "timeline_duration": 2.0,
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "scene_type": "stick",
+      "background_mode": "asset",
+      "background": "honduras_house",
+      "fallback_background": "honduras_house",
+      "characters": [
+        {
+          "id": "JUAN",
+          "type": "humanoids/jhon_young_man",
+          "action": "fight",
+          "position": 1,
+          "facing": "right",
+          "_ground_offset": 0.0,
+          "speech_intervals": []
+        },
+        {
+          "id": "KEVIN",
+          "type": "humanoids/kevin",
+          "action": "block",
+          "position": 3,
+          "facing": "left",
+          "_ground_offset": 0.0,
+          "speech_intervals": []
+        }
+      ],
+      "objects": [],
+      "shot": {
+        "target": "full_body",
+        "character": null
+      },
+      "narration": "",
+      "illustration_prompt": "",
+      "sound_effects": [
+        {
+          "name": "sonido-de-golpeee",
+          "time": 0.3,
+          "volume": 0.7
+        },
+        {
+          "name": "sonido-de-golpeee",
+          "time": 1.2,
+          "volume": 0.7
+        }
+      ]
+    },
+    {
+      "scene": 7,
+      "script_scene": "kevin_contraataca",
+      "start": 21.074166666666667,
+      "end": 23.074166666666667,
+      "duration": 2.0,
+      "timeline_duration": 2.0,
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "scene_type": "stick",
+      "background_mode": "asset",
+      "background": "honduras_house",
+      "fallback_background": "honduras_house",
+      "characters": [
+        {
+          "id": "JUAN",
+          "type": "humanoids/jhon_young_man",
+          "action": "block",
+          "position": 1,
+          "facing": "right",
+          "_ground_offset": 0.0,
+          "speech_intervals": []
+        },
+        {
+          "id": "KEVIN",
+          "type": "humanoids/kevin",
+          "action": "fight",
+          "position": 3,
+          "facing": "left",
+          "_ground_offset": 0.0,
+          "speech_intervals": []
+        }
+      ],
+      "objects": [],
+      "shot": {
+        "target": "full_body",
+        "character": null
+      },
+      "narration": "",
+      "illustration_prompt": "",
+      "sound_effects": [
+        {
+          "name": "sonido-de-golpeee",
+          "time": 0.3,
+          "volume": 0.7
+        },
+        {
+          "name": "sonido-de-golpeee",
+          "time": 1.2,
+          "volume": 0.7
+        }
+      ]
+    },
+    {
+      "scene": 8,
+      "script_scene": "tomas_reacciona",
+      "start": 23.074166666666667,
+      "end": 28.026041666666668,
+      "duration": 4.966666666666667,
+      "timeline_duration": 4.951875000000001,
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "scene_type": "stick",
+      "background_mode": "asset",
+      "background": "honduras_house",
+      "fallback_background": "honduras_house",
+      "characters": [
+        {
+          "id": "TOMAS",
+          "type": "humanoids/tomy_teenager",
+          "action": "speak_front_closeup",
+          "position": 2,
+          "facing": "right",
+          "_ground_offset": 0.0,
+          "speech_intervals": [
+            [
+              0.1075000000000017,
+              3.0474999999999994
+            ],
+            [
+              3.307500000000001,
+              4.659375000000001
+            ]
+          ]
+        }
+      ],
+      "objects": [],
+      "shot": {
+        "target": "face",
+        "character": "TOMAS"
+      },
+      "narration": "¡A la gran puta! ¡Se armó el vergueo! ¡Estos majes se están dando con todo!",
+      "illustration_prompt": "",
+      "sound_effects": []
+    },
+    {
+      "scene": 9,
+      "script_scene": "segundo_asalto",
+      "start": 28.026041666666668,
+      "end": 30.526041666666668,
+      "duration": 2.5,
+      "timeline_duration": 2.5,
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "scene_type": "stick",
+      "background_mode": "asset",
+      "background": "honduras_house",
+      "fallback_background": "honduras_house",
+      "characters": [
+        {
+          "id": "JUAN",
+          "type": "humanoids/jhon_young_man",
+          "action": "fight",
+          "position": 1,
+          "facing": "right",
+          "_ground_offset": 0.0,
+          "speech_intervals": []
+        },
+        {
+          "id": "KEVIN",
+          "type": "humanoids/kevin",
+          "action": "fight",
+          "position": 3,
+          "facing": "left",
+          "_ground_offset": 0.0,
+          "speech_intervals": []
+        }
+      ],
+      "objects": [],
+      "shot": {
+        "target": "full_body",
+        "character": null
+      },
+      "narration": "",
+      "illustration_prompt": "",
+      "sound_effects": [
+        {
+          "name": "sonido-de-golpeee",
+          "time": 0.5,
+          "volume": 0.7
+        },
+        {
+          "name": "sonido-de-golpeee",
+          "time": 1.7,
+          "volume": 0.7
+        }
+      ]
+    },
+    {
+      "scene": 10,
+      "script_scene": "ana_grita",
+      "start": 30.526041666666668,
+      "end": 33.74058333333333,
+      "duration": 3.2,
+      "timeline_duration": 3.2145416666666655,
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "scene_type": "stick",
+      "background_mode": "asset",
+      "background": "honduras_house",
+      "fallback_background": "honduras_house",
+      "characters": [
+        {
+          "id": "ANA",
+          "type": "humanoids/ana_young_woman",
+          "action": "speak_front_closeup",
+          "position": 2,
+          "facing": "right",
+          "_ground_offset": 0.0,
+          "speech_intervals": [
+            [
+              0.0,
+              1.1927083333333321
+            ],
+            [
+              1.2527083333333344,
+              2.9072500000000012
+            ]
+          ]
+        }
+      ],
+      "objects": [],
+      "shot": {
+        "target": "face",
+        "character": "ANA"
+      },
+      "narration": "¡Paren ya, caras de pija! ¡Van a terminar quebrando toda la casa!",
+      "illustration_prompt": "",
+      "sound_effects": []
+    },
+    {
+      "scene": 11,
+      "script_scene": "juan_empuja",
+      "start": 33.74058333333333,
+      "end": 35.74058333333333,
+      "duration": 2.0,
+      "timeline_duration": 2.0,
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "scene_type": "stick",
+      "background_mode": "asset",
+      "background": "honduras_house",
+      "fallback_background": "honduras_house",
+      "characters": [
+        {
+          "id": "JUAN",
+          "type": "humanoids/jhon_young_man",
+          "action": "fight",
+          "position": 1,
+          "facing": "right",
+          "_ground_offset": 0.0,
+          "speech_intervals": []
+        },
+        {
+          "id": "KEVIN",
+          "type": "humanoids/kevin",
+          "action": "fall",
+          "position": 3,
+          "facing": "left",
+          "_ground_offset": 0.0,
+          "speech_intervals": []
+        }
+      ],
+      "objects": [],
+      "shot": {
+        "target": "full_body",
+        "character": null
+      },
+      "narration": "",
+      "illustration_prompt": "",
+      "sound_effects": [
+        {
+          "name": "sonido-de-golpeee",
+          "time": 0.5,
+          "volume": 0.7
+        },
+        {
+          "name": "bodyfall",
+          "time": 1.2,
+          "volume": 0.7
+        }
+      ]
+    },
+    {
+      "scene": 12,
+      "script_scene": "pablo_interviene",
+      "start": 35.74058333333333,
+      "end": 40.84979166666667,
+      "duration": 5.1,
+      "timeline_duration": 5.109208333333335,
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "scene_type": "stick",
+      "background_mode": "asset",
+      "background": "honduras_house",
+      "fallback_background": "honduras_house",
+      "characters": [
+        {
+          "id": "PABLO",
+          "type": "humanoids/paul_old_man",
+          "action": "speak_front_closeup",
+          "position": 2,
+          "facing": "right",
+          "_ground_offset": 0.0,
+          "speech_intervals": [
+            [
+              0.14724999999999966,
+              1.487249999999996
+            ],
+            [
+              1.8672499999999985,
+              3.447249999999997
+            ],
+            [
+              3.507249999999999,
+              4.1272499999999965
+            ],
+            [
+              4.187249999999999,
+              4.81645833333333
+            ]
+          ]
+        }
+      ],
+      "objects": [],
+      "shot": {
+        "target": "face",
+        "character": "PABLO"
+      },
+      "narration": "¡Ya estuvo bueno, jodidos! ¡Se van a matar por una mujer! ¡Respeten esta casa, hombre!",
+      "illustration_prompt": "",
+      "sound_effects": []
+    },
+    {
+      "scene": 13,
+      "script_scene": "kevin_levanta",
+      "start": 40.84979166666667,
+      "end": 42.34979166666667,
+      "duration": 1.5,
+      "timeline_duration": 1.5,
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "scene_type": "stick",
+      "background_mode": "asset",
+      "background": "honduras_house",
+      "fallback_background": "honduras_house",
+      "characters": [
+        {
+          "id": "JUAN",
+          "type": "humanoids/jhon_young_man",
+          "action": "idle",
+          "position": 1,
+          "facing": "right",
+          "_ground_offset": 0.0,
+          "speech_intervals": []
+        },
+        {
+          "id": "KEVIN",
+          "type": "humanoids/kevin",
+          "action": "idle",
+          "position": 3,
+          "facing": "left",
+          "_ground_offset": 0.0,
+          "speech_intervals": []
+        }
+      ],
+      "objects": [],
+      "shot": {
+        "target": "full_body",
+        "character": null
+      },
+      "narration": "",
+      "illustration_prompt": "",
+      "sound_effects": []
+    },
+    {
+      "scene": 14,
+      "script_scene": "kevin_enojado",
+      "start": 42.34979166666667,
+      "end": 48.18208333333333,
+      "duration": 5.833333333333333,
+      "timeline_duration": 5.832291666666663,
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "scene_type": "stick",
+      "background_mode": "asset",
+      "background": "honduras_house",
+      "fallback_background": "honduras_house",
+      "characters": [
+        {
+          "id": "KEVIN",
+          "type": "humanoids/kevin",
+          "action": "speak_front_closeup",
+          "position": 2,
+          "facing": "right",
+          "_ground_offset": 0.0,
+          "speech_intervals": [
+            [
+              0.116458333333334,
+              0.6964583333333323
+            ],
+            [
+              1.0764583333333348,
+              2.2964583333333337
+            ],
+            [
+              2.4364583333333343,
+              3.0164583333333326
+            ],
+            [
+              3.356458333333329,
+              3.856458333333329
+            ],
+            [
+              3.916458333333331,
+              5.056458333333332
+            ]
+          ]
+        }
+      ],
+      "objects": [],
+      "shot": {
+        "target": "face",
+        "character": "KEVIN"
+      },
+      "narration": "Maje, vos no sabés con quién te estás metiendo. Ya me tenés a pija con tu show.",
+      "illustration_prompt": "",
+      "sound_effects": []
+    },
+    {
+      "scene": 15,
+      "script_scene": "tercer_asalto",
+      "start": 48.18208333333333,
+      "end": 50.68208333333333,
+      "duration": 2.5,
+      "timeline_duration": 2.5,
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "scene_type": "stick",
+      "background_mode": "asset",
+      "background": "honduras_house",
+      "fallback_background": "honduras_house",
+      "characters": [
+        {
+          "id": "JUAN",
+          "type": "humanoids/jhon_young_man",
+          "action": "fight",
+          "position": 1,
+          "facing": "right",
+          "_ground_offset": 0.0,
+          "speech_intervals": []
+        },
+        {
+          "id": "KEVIN",
+          "type": "humanoids/kevin",
+          "action": "fight",
+          "position": 3,
+          "facing": "left",
+          "_ground_offset": 0.0,
+          "speech_intervals": []
+        }
+      ],
+      "objects": [],
+      "shot": {
+        "target": "full_body",
+        "character": null
+      },
+      "narration": "",
+      "illustration_prompt": "",
+      "sound_effects": [
+        {
+          "name": "sonido-de-golpeee",
+          "time": 0.5,
+          "volume": 0.7
+        },
+        {
+          "name": "sonido-de-golpeee",
+          "time": 1.7,
+          "volume": 0.7
+        }
+      ]
+    },
+    {
+      "scene": 16,
+      "script_scene": "juan_caida",
+      "start": 50.68208333333333,
+      "end": 52.68208333333333,
+      "duration": 2.0,
+      "timeline_duration": 2.0,
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "scene_type": "stick",
+      "background_mode": "asset",
+      "background": "honduras_house",
+      "fallback_background": "honduras_house",
+      "characters": [
+        {
+          "id": "JUAN",
+          "type": "humanoids/jhon_young_man",
+          "action": "fall",
+          "position": 1,
+          "facing": "right",
+          "_ground_offset": 0.0,
+          "speech_intervals": []
+        },
+        {
+          "id": "KEVIN",
+          "type": "humanoids/kevin",
+          "action": "idle",
+          "position": 3,
+          "facing": "left",
+          "_ground_offset": 0.0,
+          "speech_intervals": []
+        }
+      ],
+      "objects": [],
+      "shot": {
+        "target": "full_body",
+        "character": null
+      },
+      "narration": "",
+      "illustration_prompt": "",
+      "sound_effects": [
+        {
+          "name": "bodyfall",
+          "time": 0.5,
+          "volume": 0.7
+        }
+      ]
+    },
+    {
+      "scene": 17,
+      "script_scene": "tomas_comentario",
+      "start": 52.68208333333333,
+      "end": 55.315,
+      "duration": 2.6333333333333333,
+      "timeline_duration": 2.6329166666666666,
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "scene_type": "stick",
+      "background_mode": "asset",
+      "background": "honduras_house",
+      "fallback_background": "honduras_house",
+      "characters": [
+        {
+          "id": "TOMAS",
+          "type": "humanoids/tomy_teenager",
+          "action": "speak_front_closeup",
+          "position": 2,
+          "facing": "right",
+          "_ground_offset": 0.0,
+          "speech_intervals": [
+            [
+              0.5154166666666669,
+              2.295416666666668
+            ]
+          ]
+        }
+      ],
+      "objects": [],
+      "shot": {
+        "target": "face",
+        "character": "TOMAS"
+      },
+      "narration": "¡Pucha, Juan! ¡Le estás dando más vueltas al suelo que una llanta bajando de El Picacho!",
+      "illustration_prompt": "",
+      "sound_effects": []
+    },
+    {
+      "scene": 18,
+      "script_scene": "juan_se_levanta",
+      "start": 55.315,
+      "end": 56.815,
+      "duration": 1.5,
+      "timeline_duration": 1.5,
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "scene_type": "stick",
+      "background_mode": "asset",
+      "background": "honduras_house",
+      "fallback_background": "honduras_house",
+      "characters": [
+        {
+          "id": "JUAN",
+          "type": "humanoids/jhon_young_man",
+          "action": "idle",
+          "position": 1,
+          "facing": "right",
+          "_ground_offset": 0.0,
+          "speech_intervals": []
+        },
+        {
+          "id": "KEVIN",
+          "type": "humanoids/kevin",
+          "action": "idle",
+          "position": 3,
+          "facing": "left",
+          "_ground_offset": 0.0,
+          "speech_intervals": []
+        }
+      ],
+      "objects": [],
+      "shot": {
+        "target": "full_body",
+        "character": null
+      },
+      "narration": "",
+      "illustration_prompt": "",
+      "sound_effects": []
+    },
+    {
+      "scene": 19,
+      "script_scene": "juan_ultima_advertencia",
+      "start": 56.815,
+      "end": 60.034416666666665,
+      "duration": 3.2333333333333334,
+      "timeline_duration": 3.2194166666666675,
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "scene_type": "stick",
+      "background_mode": "asset",
+      "background": "honduras_house",
+      "fallback_background": "honduras_house",
+      "characters": [
+        {
+          "id": "JUAN",
+          "type": "humanoids/jhon_young_man",
+          "action": "speak_front_closeup",
+          "position": 2,
+          "facing": "right",
+          "_ground_offset": 0.0,
+          "speech_intervals": [
+            [
+              0.015000000000000568,
+              1.4549999999999983
+            ],
+            [
+              1.634999999999998,
+              2.934416666666664
+            ]
+          ]
+        }
+      ],
+      "objects": [],
+      "shot": {
+        "target": "face",
+        "character": "JUAN"
+      },
+      "narration": "¡Vení, pues, cara de pija! ¡Todavía no hemos terminado!",
+      "illustration_prompt": "",
+      "sound_effects": []
+    },
+    {
+      "scene": 20,
+      "script_scene": "kevin_saca_cuete",
+      "start": 60.034416666666665,
+      "end": 62.034416666666665,
+      "duration": 2.0,
+      "timeline_duration": 2.0,
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "scene_type": "stick",
+      "background_mode": "asset",
+      "background": "honduras_house",
+      "fallback_background": "honduras_house",
+      "characters": [
+        {
+          "id": "JUAN",
+          "type": "humanoids/jhon_young_man",
+          "action": "afraid",
+          "position": 1,
+          "facing": "right",
+          "_ground_offset": 0.0,
+          "speech_intervals": []
+        },
+        {
+          "id": "KEVIN",
+          "type": "humanoids/kevin",
+          "action": "shooting_a_gun",
+          "position": 3,
+          "facing": "left",
+          "_ground_offset": 0.0,
+          "speech_intervals": []
+        }
+      ],
+      "objects": [],
+      "shot": {
+        "target": "full_body",
+        "character": null
+      },
+      "narration": "",
+      "illustration_prompt": "",
+      "sound_effects": []
+    },
+    {
+      "scene": 21,
+      "script_scene": "juan_descubre",
+      "start": 62.034416666666665,
+      "end": 64.29741666666666,
+      "duration": 2.2666666666666666,
+      "timeline_duration": 2.262999999999998,
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "scene_type": "stick",
+      "background_mode": "asset",
+      "background": "honduras_house",
+      "fallback_background": "honduras_house",
+      "characters": [
+        {
+          "id": "JUAN",
+          "type": "humanoids/jhon_young_man",
+          "action": "speak_front_closeup",
+          "position": 2,
+          "facing": "right",
+          "_ground_offset": 0.0,
+          "speech_intervals": [
+            [
+              0.0010833333333337691,
+              0.561083333333336
+            ],
+            [
+              0.6210833333333312,
+              1.7210833333333326
+            ]
+          ]
+        }
+      ],
+      "objects": [],
+      "shot": {
+        "target": "face",
+        "character": "JUAN"
+      },
+      "narration": "¡No jodan, este maje anda un cuete!",
+      "illustration_prompt": "",
+      "sound_effects": []
+    },
+    {
+      "scene": 22,
+      "script_scene": "ana_suplica",
+      "start": 64.29741666666666,
+      "end": 66.31104166666667,
+      "duration": 2.0,
+      "timeline_duration": 2.0136250000000047,
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "scene_type": "stick",
+      "background_mode": "asset",
+      "background": "honduras_house",
+      "fallback_background": "honduras_house",
+      "characters": [
+        {
+          "id": "ANA",
+          "type": "humanoids/ana_young_woman",
+          "action": "speak_front_closeup",
+          "position": 2,
+          "facing": "right",
+          "_ground_offset": 0.0,
+          "speech_intervals": [
+            [
+              0.017416666666662195,
+              0.4374166666666639
+            ],
+            [
+              0.4974166666666662,
+              0.7974166666666633
+            ],
+            [
+              0.9374166666666639,
+              1.811041666666668
+            ]
+          ]
+        }
+      ],
+      "objects": [],
+      "shot": {
+        "target": "face",
+        "character": "ANA"
+      },
+      "narration": "¡Kevin, no! ¡Guardá esa mierda!",
+      "illustration_prompt": "",
+      "sound_effects": []
+    },
+    {
+      "scene": 23,
+      "script_scene": "disparo",
+      "start": 66.31104166666667,
+      "end": 67.81104166666667,
+      "duration": 1.5,
+      "timeline_duration": 1.5,
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "scene_type": "stick",
+      "background_mode": "asset",
+      "background": "honduras_house",
+      "fallback_background": "honduras_house",
+      "characters": [
+        {
+          "id": "JUAN",
+          "type": "humanoids/jhon_young_man",
+          "action": "fall",
+          "position": 1,
+          "facing": "right",
+          "_ground_offset": 0.0,
+          "speech_intervals": []
+        },
+        {
+          "id": "KEVIN",
+          "type": "humanoids/kevin",
+          "action": "shooting_a_gun",
+          "position": 3,
+          "facing": "left",
+          "_ground_offset": 0.0,
+          "speech_intervals": []
+        }
+      ],
+      "objects": [],
+      "shot": {
+        "target": "full_body",
+        "character": null
+      },
+      "narration": "",
+      "illustration_prompt": "",
+      "sound_effects": [
+        {
+          "name": "gun_bang",
+          "time": 0.5,
+          "volume": 0.7
+        }
+      ]
+    },
+    {
+      "scene": 24,
+      "script_scene": "juan_muerto",
+      "start": 67.81104166666667,
+      "end": 69.81104166666667,
+      "duration": 2.0,
+      "timeline_duration": 2.0,
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "scene_type": "stick",
+      "background_mode": "asset",
+      "background": "honduras_house",
+      "fallback_background": "honduras_house",
+      "characters": [
+        {
+          "id": "JUAN",
+          "type": "humanoids/jhon_young_man",
+          "action": "dying",
+          "position": 1,
+          "facing": "right",
+          "_ground_offset": 0.06,
+          "speech_intervals": []
+        },
+        {
+          "id": "ANA",
+          "type": "humanoids/ana_young_woman",
+          "action": "afraid",
+          "position": 2,
+          "facing": "right",
+          "_ground_offset": 0.0,
+          "speech_intervals": []
+        },
+        {
+          "id": "KEVIN",
+          "type": "humanoids/kevin",
+          "action": "idle",
+          "position": 3,
+          "facing": "left",
+          "_ground_offset": 0.06,
+          "speech_intervals": []
+        }
+      ],
+      "objects": [],
+      "shot": {
+        "target": "full_body",
+        "character": null
+      },
+      "narration": "",
+      "illustration_prompt": "",
+      "sound_effects": []
+    },
+    {
+      "scene": 25,
+      "script_scene": "ana_horror",
+      "start": 69.81104166666667,
+      "end": 73.54420833333333,
+      "duration": 3.7333333333333334,
+      "timeline_duration": 3.733166666666662,
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "scene_type": "stick",
+      "background_mode": "asset",
+      "background": "honduras_house",
+      "fallback_background": "honduras_house",
+      "characters": [
+        {
+          "id": "ANA",
+          "type": "humanoids/ana_young_woman",
+          "action": "speak_front_closeup",
+          "position": 2,
+          "facing": "right",
+          "_ground_offset": 0.0,
+          "speech_intervals": [
+            [
+              0.011041666666670835,
+              0.29104166666667197
+            ],
+            [
+              0.43104166666667254,
+              0.6910416666666777
+            ],
+            [
+              0.791041666666672,
+              3.4442083333333358
+            ]
+          ]
+        }
+      ],
+      "objects": [],
+      "shot": {
+        "target": "face",
+        "character": "ANA"
+      },
+      "narration": "¡No, Juan! ¡Kevin, hijo de puta, lo mataste! ¡Llamen una ambulancia!",
+      "illustration_prompt": "",
+      "sound_effects": []
+    },
+    {
+      "scene": 26,
+      "script_scene": "pablo_horror",
+      "start": 73.54420833333333,
+      "end": 78.98691666666667,
+      "duration": 5.466666666666667,
+      "timeline_duration": 5.442708333333343,
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "scene_type": "stick",
+      "background_mode": "asset",
+      "background": "honduras_house",
+      "fallback_background": "honduras_house",
+      "characters": [
+        {
+          "id": "PABLO",
+          "type": "humanoids/paul_old_man",
+          "action": "speak_front_closeup",
+          "position": 2,
+          "facing": "right",
+          "_ground_offset": 0.0,
+          "speech_intervals": [
+            [
+              0.19087500000000546,
+              1.1308750000000032
+            ],
+            [
+              1.4308750000000003,
+              3.1708749999999952
+            ],
+            [
+              3.2308749999999975,
+              3.5308749999999947
+            ],
+            [
+              3.7908749999999998,
+              5.15358333333333
+            ]
+          ]
+        }
+      ],
+      "objects": [],
+      "shot": {
+        "target": "face",
+        "character": "PABLO"
+      },
+      "narration": "¡A la gran puta! ¡Este maje mató al yerno enfrente de todos! ¡Llamen a la policía!",
+      "illustration_prompt": "",
+      "sound_effects": []
+    },
+    {
+      "scene": 27,
+      "script_scene": "tomas_telefono",
+      "start": 78.98691666666667,
+      "end": 80.48691666666667,
+      "duration": 1.5,
+      "timeline_duration": 1.5,
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "scene_type": "stick",
+      "background_mode": "asset",
+      "background": "honduras_house",
+      "fallback_background": "honduras_house",
+      "characters": [
+        {
+          "id": "TOMAS",
+          "type": "humanoids/tomy_teenager",
+          "action": "use_phone",
+          "position": 2,
+          "facing": "right",
+          "_ground_offset": 0.0,
+          "speech_intervals": []
+        }
+      ],
+      "objects": [],
+      "shot": {
+        "target": "full_body",
+        "character": null
+      },
+      "narration": "",
+      "illustration_prompt": "",
+      "sound_effects": []
+    },
+    {
+      "scene": 28,
+      "script_scene": "tomas_llamada",
+      "start": 80.48691666666667,
+      "end": 86.18170833333333,
+      "duration": 5.666666666666667,
+      "timeline_duration": 5.69479166666666,
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "scene_type": "stick",
+      "background_mode": "asset",
+      "background": "honduras_house",
+      "fallback_background": "honduras_house",
+      "characters": [
+        {
+          "id": "TOMAS",
+          "type": "humanoids/tomy_teenager",
+          "action": "speak_front_closeup",
+          "position": 2,
+          "facing": "right",
+          "_ground_offset": 0.0,
+          "speech_intervals": [
+            [
+              0.046916666666675155,
+              3.1069166666666774
+            ],
+            [
+              3.1669166666666797,
+              5.381708333333336
+            ]
+          ]
+        }
+      ],
+      "objects": [],
+      "shot": {
+        "target": "face",
+        "character": "TOMAS"
+      },
+      "narration": "¡Aló, policía! ¡Vengan rápido! ¡Aquí un maje acaba de matar a otro y todavía anda armado!",
+      "illustration_prompt": "",
+      "sound_effects": []
+    },
+    {
+      "scene": 29,
+      "script_scene": "kevin_nervioso",
+      "start": 86.18170833333333,
+      "end": 87.68170833333333,
+      "duration": 1.5,
+      "timeline_duration": 1.5,
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "scene_type": "stick",
+      "background_mode": "asset",
+      "background": "honduras_house",
+      "fallback_background": "honduras_house",
+      "characters": [
+        {
+          "id": "KEVIN",
+          "type": "humanoids/kevin",
+          "action": "afraid",
+          "position": 2,
+          "facing": "right",
+          "_ground_offset": 0.0,
+          "speech_intervals": []
+        }
+      ],
+      "objects": [],
+      "shot": {
+        "target": "full_body",
+        "character": null
+      },
+      "narration": "",
+      "illustration_prompt": "",
+      "sound_effects": []
+    },
+    {
+      "scene": 30,
+      "script_scene": "kevin_final",
+      "start": 87.68170833333333,
+      "end": 93.53375,
+      "duration": 5.866666666666666,
+      "timeline_duration": 5.852041666666665,
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "scene_type": "stick",
+      "background_mode": "asset",
+      "background": "honduras_house",
+      "fallback_background": "honduras_house",
+      "characters": [
+        {
+          "id": "KEVIN",
+          "type": "humanoids/kevin",
+          "action": "speak_front_closeup",
+          "position": 2,
+          "facing": "right",
+          "_ground_offset": 0.0,
+          "speech_intervals": [
+            [
+              0.23504166666666038,
+              1.0550416666666678
+            ],
+            [
+              1.395041666666657,
+              3.175041666666658
+            ],
+            [
+              3.2350416666666604,
+              3.6950416666666683
+            ],
+            [
+              4.0350416666666575,
+              5.467083333333321
+            ]
+          ]
+        }
+      ],
+      "objects": [],
+      "shot": {
+        "target": "face",
+        "character": "KEVIN"
+      },
+      "narration": "Maje... ¿qué hice? Yo solo quería venir a buscar a Ana. Ahora sí me metí en un pija de problema.",
+      "illustration_prompt": "",
+      "sound_effects": []
+    },
+    {
+      "scene": 31,
+      "script_scene": "tomas_cierre",
+      "start": 93.53375,
+      "end": 100.31329166666667,
+      "duration": 6.766666666666667,
+      "timeline_duration": 6.779541666666674,
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "scene_type": "stick",
+      "background_mode": "asset",
+      "background": "honduras_house",
+      "fallback_background": "honduras_house",
+      "characters": [
+        {
+          "id": "TOMAS",
+          "type": "humanoids/tomy_teenager",
+          "action": "speak_front_closeup",
+          "position": 2,
+          "facing": "right",
+          "_ground_offset": 0.0,
+          "speech_intervals": [
+            [
+              0.06041666666666856,
+              0.5604166666666686
+            ],
+            [
+              0.6204166666666708,
+              3.0804166666666646
+            ],
+            [
+              3.620416666666671,
+              6.479958333333329
+            ]
+          ]
+        }
+      ],
+      "objects": [],
+      "shot": {
+        "target": "face",
+        "character": "TOMAS"
+      },
+      "narration": "La raza, suscríbanse para la parte seis. Porque cuando llegue la policía, van a descubrir algo que ninguno de estos majes se imagina.",
+      "illustration_prompt": "",
+      "sound_effects": []
+    }
+  ],
+  "cast": [
+    {
+      "id": "ANA",
+      "name": "ANA",
+      "type": "humanoids/ana_young_woman"
+    },
+    {
+      "id": "JUAN",
+      "name": "JUAN",
+      "type": "humanoids/jhon_young_man"
+    },
+    {
+      "id": "PABLO",
+      "name": "PABLO",
+      "type": "humanoids/paul_old_man"
+    },
+    {
+      "id": "TOMAS",
+      "name": "TOMAS",
+      "type": "humanoids/tomy_teenager"
+    },
+    {
+      "id": "KEVIN",
+      "name": "KEVIN",
+      "type": "humanoids/kevin"
+    }
+  ],
+  "sync_mode": "tts_timeline",
+  "audio_duration": 100.313292,
+  "llm_provider": "openai",
+  "batch_size": 0
+}

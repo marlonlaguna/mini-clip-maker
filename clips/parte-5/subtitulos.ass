@@ -1,0 +1,39 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: TikTok,Arial,64,&H00FFFFFF,&H0000FFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,5,1,2,70,70,180,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+
+Dialogue: 0,0:00:00.00,0:00:04.12,TikTok,,0,0,0,,Mirá, cara de pija, te voy a dar tres segundos para que te largues de mi casa.
+Dialogue: 0,0:00:04.12,0:00:06.12,TikTok,,0,0,0,,Aquí no venís a faltarme el respeto.
+Dialogue: 0,0:00:06.12,0:00:07.59,TikTok,,0,0,0,,¿Y vos quién sos, maje?
+Dialogue: 0,0:00:07.59,0:00:10.92,TikTok,,0,0,0,,Ana ya te mandó a comer mierda, mejor aceptarlo y deja de estar jodiendo.
+Dialogue: 0,0:00:12.67,0:00:14.75,TikTok,,0,0,0,,Venía a decirme eso aquí enfrente pues.
+Dialogue: 0,0:00:14.75,0:00:16.76,TikTok,,0,0,0,,A ver si sos tan hombre como hablas.
+Dialogue: 0,0:00:16.76,0:00:19.07,TikTok,,0,0,0,,No me andé buscando, Juan, porque me vas a encontrar.
+Dialogue: 0,0:00:19.07,0:00:27.76,TikTok,,0,0,0,,La gran puta, sermó el vergüeo, estos majes se están dando con todo.
+Dialogue: 0,0:00:30.51,0:00:33.47,TikTok,,0,0,0,,¿Paren ya, cara se pija? ¿Van a terminar quebrando toda la casa?
+Dialogue: 0,0:00:35.96,0:00:37.60,TikTok,,0,0,0,,Ya estuvo bueno, jodidos.
+Dialogue: 0,0:00:37.64,0:00:40.64,TikTok,,0,0,0,,Se van a matar por una mujer, respete en esta casa, hombre.
+Dialogue: 0,0:00:42.47,0:00:45.64,TikTok,,0,0,0,,Somaje, vos no sabes con quién te estás metiendo.
+Dialogue: 0,0:00:45.64,0:00:47.64,TikTok,,0,0,0,,¿Ya me tenés a pija con tu show?
+Dialogue: 0,0:00:47.64,0:00:54.97,TikTok,,0,0,0,,Hola, ya está bajando del picacho.
+Dialogue: 0,0:00:56.78,0:00:58.38,TikTok,,0,0,0,,Vení pues, cara de pija.
+Dialogue: 0,0:00:58.38,0:01:02.02,TikTok,,0,0,0,,Todavía no hemos terminado.
+Dialogue: 0,0:01:02.02,0:01:04.01,TikTok,,0,0,0,,No jodan, este maje anda un cohete.
+Dialogue: 0,0:01:04.34,0:01:06.34,TikTok,,0,0,0,,Kevin, no, guarda esa mierda.
+Dialogue: 0,0:01:09.79,0:01:12.15,TikTok,,0,0,0,,No, Juan, Kevin, hijo de puta, lo mataste.
+Dialogue: 0,0:01:12.15,0:01:13.67,TikTok,,0,0,0,,Lamen una ambulancia.
+Dialogue: 0,0:01:13.67,0:01:17.31,TikTok,,0,0,0,,A la gran puta, este maje mató al hierno enfrente de todos.
+Dialogue: 0,0:01:17.34,0:01:18.87,TikTok,,0,0,0,,Lamen a la policía.
+Dialogue: 0,0:01:18.87,0:01:26.01,TikTok,,0,0,0,,Hablo, policía, vengan rápido, aquí un maje acaba de matar a otro y todavía anda armado.
+Dialogue: 0,0:01:27.87,0:01:28.95,TikTok,,0,0,0,,Son majes, ¿qué hice?
+Dialogue: 0,0:01:28.95,0:01:33.31,TikTok,,0,0,0,,Yo solo quería venir a buscar a Ana, ahora sí me metí en un pija de problemas.
+Dialogue: 0,0:01:33.31,0:01:40.15,TikTok,,0,0,0,,La parte 6, porque cuando llegue la policía, van a descubrir algo que ninguno de estos majes se imagina.

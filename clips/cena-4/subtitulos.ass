@@ -1,0 +1,54 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: TikTok,Arial,64,&H00FFFFFF,&H0000FFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,5,1,2,70,70,180,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+
+Dialogue: 0,0:00:00.00,0:00:04.58,TikTok,,0,0,0,,No jodas Ana, primero me entero de que andabas con mi tata y ahora salís con que la casa
+Dialogue: 0,0:00:04.58,0:00:05.58,TikTok,,0,0,0,,no es nuestra.
+Dialogue: 0,0:00:05.58,0:00:07.08,TikTok,,0,0,0,,¿Qué pija de vergueo?
+Dialogue: 0,0:00:07.08,0:00:11.30,TikTok,,0,0,0,,Comé mierda a vos Juan, te recuerdo que fuiste vos quien se metió con mi mejor amiga,
+Dialogue: 0,0:00:11.30,0:00:13.46,TikTok,,0,0,0,,no vengas a hacerte la víctima.
+Dialogue: 0,0:00:13.46,0:00:18.53,TikTok,,0,0,0,,Callense los dos, ya aparecen pleito de mercado, aquí lo que quiero saber es a nombre de
+Dialogue: 0,0:00:18.53,0:00:20.21,TikTok,,0,0,0,,quien está esa casa.
+Dialogue: 0,0:00:20.21,0:00:27.62,TikTok,,0,0,0,,Yo solo digo que si la casa queda a mi nombre les cobro alquiler a todos caras de pija.
+Dialogue: 0,0:00:27.62,0:00:32.78,TikTok,,0,0,0,,Todos mejor, devolvé las 5000 bolas que te robaste antes de andar hablando de propiedades.
+Dialogue: 0,0:00:32.78,0:00:37.29,TikTok,,0,0,0,,Pucha viejo, ya supera eso, ni que me hubiera robado el banco central.
+Dialogue: 0,0:00:37.29,0:00:43.17,TikTok,,0,0,0,,Tomás por cierto, te vendo mi celular en 3000 bolas, necesito pisto y vos andabas, buscando uno.
+Dialogue: 0,0:00:43.17,0:00:50.03,TikTok,,0,0,0,,A la gran puta Ana, ¿y por qué tenés un montón de mensajes de un mágis que se llama Kevin?
+Dialogue: 0,0:00:50.03,0:00:52.71,TikTok,,0,0,0,,Aquí dice, mi amor, ya voy para tu casa.
+Dialogue: 0,0:00:54.39,0:00:59.43,TikTok,,0,0,0,,Dame ese teléfono, cara de pija, te lo estoy vendiendo, no te di permiso de andar leyendo mis conversaciones.
+Dialogue: 0,0:00:59.88,0:01:01.56,TikTok,,0,0,0,,Kevin, ¿y quién putas es Kevin?
+Dialogue: 0,0:01:01.56,0:01:03.88,TikTok,,0,0,0,,Otro viejito que te paga la universidad, o que...
+Dialogue: 0,0:01:03.88,0:01:06.64,TikTok,,0,0,0,,¡No hombre, este Kevin parece joven!
+Dialogue: 0,0:01:06.64,0:01:11.68,TikTok,,0,0,0,,Ana ya cambió de patrocinador, ahora anda buscando uno con menos kilómetro.
+Dialogue: 0,0:01:11.68,0:01:14.04,TikTok,,0,0,0,,Estoy saliendo con Kevin, ¿y qué?
+Dialogue: 0,0:01:14.04,0:01:17.48,TikTok,,0,0,0,,Por lo menos él me trata bien y no se gasta mis ahorros con otra chavala.
+Dialogue: 0,0:01:17.48,0:01:21.87,TikTok,,0,0,0,,¡No jodas, todavía estamos casados Ana, y ya tenés otro maje viniendo a mi casa!
+Dialogue: 0,0:01:23.68,0:01:27.68,TikTok,,0,0,0,,Esta familia se fue a la mierda, antes los problemas se arreglaban hablando,
+Dialogue: 0,0:01:27.68,0:01:30.12,TikTok,,0,0,0,,ahora resulta que todos tienen amantes.
+Dialogue: 0,0:01:30.12,0:01:34.40,TikTok,,0,0,0,,Mirá, ¿quién habla el que tiene mujer en Tegus y familia en San Pedro Sula?
+Dialogue: 0,0:01:34.40,0:01:39.70,TikTok,,0,0,0,,Vos deberías dar clases de hipocresía.
+Dialogue: 0,0:01:39.70,0:01:41.59,TikTok,,0,0,0,,Y ahora, ¿quién putas viene a joder?
+Dialogue: 0,0:01:41.59,0:01:45.54,TikTok,,0,0,0,,Aquí ya no cabe otro problema.
+Dialogue: 0,0:01:45.54,0:01:46.51,TikTok,,0,0,0,,¿Qué onda, Raza?
+Dialogue: 0,0:01:46.51,0:01:50.46,TikTok,,0,0,0,,Soy Kevin, vine a buscar a Ana, porque ahora ella es mi nueva mujer. ¿Agún problema?
+Dialogue: 0,0:01:52.18,0:01:54.06,TikTok,,0,0,0,,¿Cómo que tu mujer, cara de pija?
+Dialogue: 0,0:01:54.06,0:01:55.18,TikTok,,0,0,0,,Esta es mi esposa.
+Dialogue: 0,0:01:55.18,0:01:57.95,TikTok,,0,0,0,,Salite de mi casa antes de que se arme un vergüejo.
+Dialogue: 0,0:01:57.95,0:02:01.51,TikTok,,0,0,0,,Somáje, tranquilo, Ana me dijo que ya estaban separados,
+Dialogue: 0,0:02:01.54,0:02:04.62,TikTok,,0,0,0,,y con esa pija de carácter que tenés, ahora entiendo por qué te dejo.
+Dialogue: 0,0:02:04.62,0:02:07.62,TikTok,,0,0,0,,Ya estuvo bueno, Kevin no tiene la culpa de nada, Juan.
+Dialogue: 0,0:02:07.62,0:02:09.43,TikTok,,0,0,0,,Vos empezaste todo este vergueo.
+Dialogue: 0,0:02:10.06,0:02:16.03,TikTok,,0,0,0,,Qué pija de cuadro, aquí ya tenemos al marido, al nuevo novio y al tata que fue su guardadí.
+Dialogue: 0,0:02:16.03,0:02:17.83,TikTok,,0,0,0,,Solo falta cobrar entrada.
+Dialogue: 0,0:02:18.83,0:02:22.75,TikTok,,0,0,0,,Bueno, Raza, si quieren saber cómo termina este pija de vergueo,
+Dialogue: 0,0:02:22.75,0:02:23.90,TikTok,,0,0,0,,suscríbanse al canal,
+Dialogue: 0,0:02:23.90,0:02:27.11,TikTok,,0,0,0,,porque esta familia está más loca que la gran puta y todavía falta lo peor.
