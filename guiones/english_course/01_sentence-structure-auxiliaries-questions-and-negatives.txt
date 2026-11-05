@@ -1,0 +1,135 @@
+[TITULO]
+01. Sentence Structure, Auxiliaries, Questions and Negatives | English B1–B2
+
+[MODO_VIDEO]
+stick
+
+[PORCENTAJE_MINIMO_STICK]
+100
+
+[PERMITIR_FONDOS_AUTOMATICOS]
+no
+
+[RESOLUCION]
+1920x1080
+
+[VOZ_QWEN]
+Vivian
+
+[MUSICA]
+none
+
+[USAR_EFECTOS_SONIDO]
+no
+
+[CAST]
+ANA = humanoids/ana_young_woman
+JHON = humanoids/jhon_young_man
+PAUL = humanoids/paul_old_man
+TOMY = humanoids/tomy_teenager
+
+[GUION]
+
+[ESCENA e01_intro | FONDO=office | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+Welcome to episode 1 of our English practice series. Today we are exploring sentence structure, auxiliaries, questions and negatives. What happens when a tiny word changes an entire sentence? Here is our situation: I am setting up a friendly language workshop. Imagine you're explaining this idea to a friend over coffee. We are not memorizing random words today. We are learning how a sentence changes its message. I will show you a real example, explain the choice, and give you a small challenge. Pause the video if you want more time to answer. Follow the yellow key phrases and the simple explanations in white.
+
+[TEXTO | CONTENIDO=TODAY'S TOPIC | X=0.50 | Y=0.10 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Sentence Structure, Auxiliaries, Questions and Negatives. | X=0.50 | Y=0.21 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=42 | COLOR=#FFFFFF | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA e01_p1_a | FONDO=office | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+Let's build on that with a different example. Our next idea is subject + verb + object. Listen to this example: Maya bought a ticket. In a common statement, the subject tells us who acts, the verb describes the action, and the object receives it. Be careful with a common mistake: Do not copy Spanish word order automatically; English normally keeps the subject before the verb. Say the correct example aloud: Maya bought a ticket. Now let us test this idea before we continue.
+
+[TEXTO | CONTENIDO=Subject + Verb + Object | X=0.50 | Y=0.10 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=In a common statement, the subject tells us who acts, the verb describes the action, and the object receives it. | X=0.50 | Y=0.21 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=42 | COLOR=#FFFFFF | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA e01_p1_q | FONDO=office | CAMARA=closeup | OBJETIVO=JHON]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.2]
+Ana, can I try? Who bought the ticket, and what did she buy? I want to make my own sentence.
+
+[ESCENA e01_p1_r | FONDO=classroom | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+Absolutely. Pause for a moment and speak your answer aloud. Try to keep the meaning clear and use the pattern we just practiced. One correct model is: Maya bought a ticket. If your first attempt was different, check the meaning and try again. That is how confidence grows.
+
+[ESCENA e01_p2_a | FONDO=classroom | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+Now, here is a detail people often miss. Our next idea is be and do. Listen to this example: She is ready. She does not work here. Be can describe states; do helps build negatives and questions with ordinary present-tense verbs. Be careful with a common mistake: Do not say she does not is ready or she doesn't works here. Say the correct example aloud: She is ready. She does not work here. Now let us test this idea before we continue.
+
+[TEXTO | CONTENIDO=Be and Do | X=0.50 | Y=0.10 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Be can describe states; do helps build negatives and questions with ordinary present-tense verbs. | X=0.50 | Y=0.21 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=42 | COLOR=#FFFFFF | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA e01_p2_q | FONDO=office | CAMARA=closeup | OBJETIVO=JHON]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.2]
+Ana, can I try? Which auxiliary belongs in each sentence? I want to make my own sentence.
+
+[ESCENA e01_p2_r | FONDO=classroom | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+Absolutely. Pause for a moment and speak your answer aloud. Try to keep the meaning clear and use the pattern we just practiced. One correct model is: She is ready. She does not work here. If your first attempt was different, check the meaning and try again. That is how confidence grows.
+
+[ESCENA e01_p3_a | FONDO=classroom | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+Time for a practical test. Our next idea is questions. Listen to this example: Did you call the hotel? Move the auxiliary before the subject. After did, use the base verb, call, not called. Be careful with a common mistake: Avoid did you called, even though the action happened yesterday. Say the correct example aloud: Did you call the hotel? Now let us test this idea before we continue.
+
+[TEXTO | CONTENIDO=Questions | X=0.50 | Y=0.10 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Move the auxiliary before the subject. | X=0.50 | Y=0.21 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=42 | COLOR=#FFFFFF | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA e01_p3_q | FONDO=office | CAMARA=closeup | OBJETIVO=JHON]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.2]
+Ana, can I try? Make a question about a booking last night. I want to make my own sentence.
+
+[ESCENA e01_p3_r | FONDO=classroom | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+Absolutely. Pause for a moment and speak your answer aloud. Try to keep the meaning clear and use the pattern we just practiced. One correct model is: Did you call the hotel? If your first attempt was different, check the meaning and try again. That is how confidence grows.
+
+[ESCENA e01_p4_a | FONDO=office | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+Let's make this useful in a real conversation. Our next idea is negatives. Listen to this example: I did not forget the address. Use did not plus the base form to deny a past action. Didn't is the natural short form. Be careful with a common mistake: Avoid I didn't forgot; the auxiliary already shows past time. Say the correct example aloud: I did not forget the address. Now let us test this idea before we continue.
+
+[TEXTO | CONTENIDO=Negatives | X=0.50 | Y=0.10 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Use did not plus the base form to deny a past action. | X=0.50 | Y=0.21 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=42 | COLOR=#FFFFFF | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA e01_p4_q | FONDO=office | CAMARA=closeup | OBJETIVO=JHON]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.2]
+Ana, can I try? Tell me something you didn't do this morning. I want to make my own sentence.
+
+[ESCENA e01_p4_r | FONDO=classroom | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+Absolutely. Pause for a moment and speak your answer aloud. Try to keep the meaning clear and use the pattern we just practiced. One correct model is: I did not forget the address. If your first attempt was different, check the meaning and try again. That is how confidence grows.
+
+[ESCENA e01_p5_a | FONDO=classroom | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+The next contrast is especially helpful. Our next idea is short answers. Listen to this example: Yes, I did. No, she isn't. Repeat the auxiliary in short answers instead of repeating the whole sentence. Be careful with a common mistake: Do not answer Yes, I called to every different question; listen for the auxiliary. Say the correct example aloud: Yes, I did. No, she isn't. Now let us test this idea before we continue.
+
+[TEXTO | CONTENIDO=Short Answers | X=0.50 | Y=0.10 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Repeat the auxiliary in short answers instead of repeating the whole sentence. | X=0.50 | Y=0.21 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=42 | COLOR=#FFFFFF | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA e01_p5_q | FONDO=office | CAMARA=closeup | OBJETIVO=JHON]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.2]
+Ana, can I try? How would you answer Did they arrive? I want to make my own sentence.
+
+[ESCENA e01_p5_r | FONDO=classroom | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+Absolutely. Pause for a moment and speak your answer aloud. Try to keep the meaning clear and use the pattern we just practiced. One correct model is: Yes, I did. No, she isn't. If your first attempt was different, check the meaning and try again. That is how confidence grows.
+
+[ESCENA e01_p6_a | FONDO=classroom | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+One more important piece of the puzzle. Our next idea is word order. Listen to this example: Where did you put the keys? Wh questions usually start with the question word, then auxiliary, subject, and main verb. Be careful with a common mistake: Avoid Where you put the keys in a standard direct question. Say the correct example aloud: Where did you put the keys? Now let us test this idea before we continue.
+
+[TEXTO | CONTENIDO=Word Order | X=0.50 | Y=0.10 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Wh questions usually start with the question word, then auxiliary, subject, and main verb. | X=0.50 | Y=0.21 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=42 | COLOR=#FFFFFF | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA e01_p6_q | FONDO=office | CAMARA=closeup | OBJETIVO=JHON]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.2]
+Ana, can I try? Ask where someone bought their laptop. I want to make my own sentence.
+
+[ESCENA e01_p6_r | FONDO=classroom | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+Absolutely. Pause for a moment and speak your answer aloud. Try to keep the meaning clear and use the pattern we just practiced. One correct model is: Where did you put the keys? If your first attempt was different, check the meaning and try again. That is how confidence grows.
+
+[ESCENA e01_recap | FONDO=office | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+Excellent work. We have covered six useful ideas today: subject + verb + object; be and do; questions; negatives; short answers; word order. The real goal is not memorizing a definition and forgetting it tomorrow. It is hearing a sentence and understanding why the speaker chose those words. For your final challenge, record yourself explaining two examples from this episode, without looking at the screen. Then listen to your recording. Is the meaning clear? Did you include the key structure? You can watch again and compare your version with the examples. Thanks for learning with me. If this lesson helped, subscribe for the next episode, and tell me in the comments which example you want to practice in a real conversation. See you soon.
+
+[TEXTO | CONTENIDO=YOUR TURN | X=0.50 | Y=0.10 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Practice two examples aloud. | X=0.50 | Y=0.21 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=42 | COLOR=#FFFFFF | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]

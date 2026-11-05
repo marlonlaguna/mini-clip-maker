@@ -1,0 +1,135 @@
+[TITULO]
+24. Connectors for Narrating, Contrasting and Arguing | English B1–B2
+
+[MODO_VIDEO]
+stick
+
+[PORCENTAJE_MINIMO_STICK]
+100
+
+[PERMITIR_FONDOS_AUTOMATICOS]
+no
+
+[RESOLUCION]
+1920x1080
+
+[VOZ_QWEN]
+Vivian
+
+[MUSICA]
+none
+
+[USAR_EFECTOS_SONIDO]
+no
+
+[CAST]
+ANA = humanoids/ana_young_woman
+JHON = humanoids/jhon_young_man
+PAUL = humanoids/paul_old_man
+TOMY = humanoids/tomy_teenager
+
+[GUION]
+
+[ESCENA e24_intro | FONDO=office | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+Welcome to episode 24 of our English practice series. Today we are exploring connectors for narrating, contrasting and arguing. Good ideas need bridges, not just a pile of sentences. Here is our situation: I presents a proposal for a greener community center. Welcome back. Today we're building confidence through clear examples and useful everyday situations. I'll explain the main patterns, point out a frequent mistake, and give you time to build your own sentence. You can listen first and repeat aloud the second time. Follow the yellow key phrases and the simple explanations in white.
+
+[TEXTO | CONTENIDO=TODAY'S TOPIC | X=0.50 | Y=0.10 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Connectors for Narrating, Contrasting and Arguing. | X=0.50 | Y=0.21 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=42 | COLOR=#FFFFFF | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA e24_p1_a | FONDO=office | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+Let's build on that with a different example. Our next idea is sequence. Listen to this example: First we collected ideas. Then we tested them. Sequence words help a listener follow events in order. Be careful with a common mistake: Avoid starting every sentence with and then. Say the correct example aloud: First we collected ideas. Then we tested them. Now let us test this idea before we continue.
+
+[TEXTO | CONTENIDO=Sequence | X=0.50 | Y=0.10 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Sequence words help a listener follow events in order. | X=0.50 | Y=0.21 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=42 | COLOR=#FFFFFF | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA e24_p1_q | FONDO=office | CAMARA=closeup | OBJETIVO=TOMY]
+[TOMY | ACCION=speak_front | VOZ=Ryan | PAUSA=0.2]
+Ana, can I try? Tell three stages of a project. I want to make my own sentence.
+
+[ESCENA e24_p1_r | FONDO=classroom | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+Absolutely. Pause for a moment and speak your answer aloud. Try to keep the meaning clear and use the pattern we just practiced. One correct model is: First we collected ideas. Then we tested them. If your first attempt was different, check the meaning and try again. That is how confidence grows.
+
+[ESCENA e24_p2_a | FONDO=classroom | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+Now, here is a detail people often miss. Our next idea is contrast. Listen to this example: The room is small, but it is bright. But and however signal contrasts, with different punctuation patterns. Be careful with a common mistake: Avoid joining two complete sentences with only a comma before however. Say the correct example aloud: The room is small, but it is bright. Now let us test this idea before we continue.
+
+[TEXTO | CONTENIDO=Contrast | X=0.50 | Y=0.10 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=But and however signal contrasts, with different punctuation patterns. | X=0.50 | Y=0.21 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=42 | COLOR=#FFFFFF | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA e24_p2_q | FONDO=office | CAMARA=closeup | OBJETIVO=TOMY]
+[TOMY | ACCION=speak_front | VOZ=Ryan | PAUSA=0.2]
+Ana, can I try? Give an advantage and a disadvantage. I want to make my own sentence.
+
+[ESCENA e24_p2_r | FONDO=classroom | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+Absolutely. Pause for a moment and speak your answer aloud. Try to keep the meaning clear and use the pattern we just practiced. One correct model is: The room is small, but it is bright. If your first attempt was different, check the meaning and try again. That is how confidence grows.
+
+[ESCENA e24_p3_a | FONDO=classroom | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+Time for a practical test. Our next idea is although. Listen to this example: Although it was raining, we continued. Although introduces a contrasting clause that can appear before or after the main clause. Be careful with a common mistake: Avoid although but in the same standard construction. Say the correct example aloud: Although it was raining, we continued. Now let us test this idea before we continue.
+
+[TEXTO | CONTENIDO=Although | X=0.50 | Y=0.10 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Although introduces a contrasting clause that can appear before or after the main clause. | X=0.50 | Y=0.21 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=42 | COLOR=#FFFFFF | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA e24_p3_q | FONDO=office | CAMARA=closeup | OBJETIVO=TOMY]
+[TOMY | ACCION=speak_front | VOZ=Ryan | PAUSA=0.2]
+Ana, can I try? Describe succeeding despite a problem. I want to make my own sentence.
+
+[ESCENA e24_p3_r | FONDO=classroom | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+Absolutely. Pause for a moment and speak your answer aloud. Try to keep the meaning clear and use the pattern we just practiced. One correct model is: Although it was raining, we continued. If your first attempt was different, check the meaning and try again. That is how confidence grows.
+
+[ESCENA e24_p4_a | FONDO=office | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+Let's make this useful in a real conversation. Our next idea is cause and effect. Listen to this example: We left early because the roads were busy. Because introduces a cause; therefore and as a result signal a consequence. Be careful with a common mistake: Avoid because and so both serving as the same link in one simple structure. Say the correct example aloud: We left early because the roads were busy. Now let us test this idea before we continue.
+
+[TEXTO | CONTENIDO=Cause and Effect | X=0.50 | Y=0.10 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Because introduces a cause; therefore and as a result signal a consequence. | X=0.50 | Y=0.21 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=42 | COLOR=#FFFFFF | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA e24_p4_q | FONDO=office | CAMARA=closeup | OBJETIVO=TOMY]
+[TOMY | ACCION=speak_front | VOZ=Ryan | PAUSA=0.2]
+Ana, can I try? Explain why a plan changed. I want to make my own sentence.
+
+[ESCENA e24_p4_r | FONDO=classroom | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+Absolutely. Pause for a moment and speak your answer aloud. Try to keep the meaning clear and use the pattern we just practiced. One correct model is: We left early because the roads were busy. If your first attempt was different, check the meaning and try again. That is how confidence grows.
+
+[ESCENA e24_p5_a | FONDO=classroom | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+The next contrast is especially helpful. Our next idea is examples. Listen to this example: For example, we could install better lighting. For example introduces evidence or an illustration rather than a new unsupported claim. Be careful with a common mistake: Do not give an example unrelated to the argument. Say the correct example aloud: For example, we could install better lighting. Now let us test this idea before we continue.
+
+[TEXTO | CONTENIDO=Examples | X=0.50 | Y=0.10 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=For example introduces evidence or an illustration rather than a new unsupported claim. | X=0.50 | Y=0.21 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=42 | COLOR=#FFFFFF | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA e24_p5_q | FONDO=office | CAMARA=closeup | OBJETIVO=TOMY]
+[TOMY | ACCION=speak_front | VOZ=Ryan | PAUSA=0.2]
+Ana, can I try? Support one opinion with an example. I want to make my own sentence.
+
+[ESCENA e24_p5_r | FONDO=classroom | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+Absolutely. Pause for a moment and speak your answer aloud. Try to keep the meaning clear and use the pattern we just practiced. One correct model is: For example, we could install better lighting. If your first attempt was different, check the meaning and try again. That is how confidence grows.
+
+[ESCENA e24_p6_a | FONDO=classroom | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+One more important piece of the puzzle. Our next idea is balanced opinion. Listen to this example: On the one hand, it costs more. On the other hand, it lasts longer. Balanced connectors let you examine competing considerations before concluding. Be careful with a common mistake: Avoid using on the other hand with no real contrast. Say the correct example aloud: On the one hand, it costs more. On the other hand, it lasts longer. Now let us test this idea before we continue.
+
+[TEXTO | CONTENIDO=Balanced Opinion | X=0.50 | Y=0.10 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Balanced connectors let you examine competing considerations before concluding. | X=0.50 | Y=0.21 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=42 | COLOR=#FFFFFF | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA e24_p6_q | FONDO=office | CAMARA=closeup | OBJETIVO=TOMY]
+[TOMY | ACCION=speak_front | VOZ=Ryan | PAUSA=0.2]
+Ana, can I try? Weigh two sides of one decision. I want to make my own sentence.
+
+[ESCENA e24_p6_r | FONDO=classroom | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+Absolutely. Pause for a moment and speak your answer aloud. Try to keep the meaning clear and use the pattern we just practiced. One correct model is: On the one hand, it costs more. On the other hand, it lasts longer. If your first attempt was different, check the meaning and try again. That is how confidence grows.
+
+[ESCENA e24_recap | FONDO=office | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+Excellent work. We have covered six useful ideas today: sequence; contrast; although; cause and effect; examples; balanced opinion. The real goal is not memorizing a definition and forgetting it tomorrow. It is hearing a sentence and understanding why the speaker chose those words. For your final challenge, record yourself explaining two examples from this episode, without looking at the screen. Then listen to your recording. Is the meaning clear? Did you include the key structure? You can watch again and compare your version with the examples. Thanks for learning with me. If this lesson helped, subscribe for the next episode, and tell me in the comments which example you want to practice in a real conversation. See you soon.
+
+[TEXTO | CONTENIDO=YOUR TURN | X=0.50 | Y=0.10 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Practice two examples aloud. | X=0.50 | Y=0.21 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=42 | COLOR=#FFFFFF | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]

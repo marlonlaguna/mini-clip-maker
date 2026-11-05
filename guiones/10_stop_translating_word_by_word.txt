@@ -1,0 +1,46 @@
+[TITULO]
+Stop Translating Word by Word in English
+
+[MODO_VIDEO]
+stick
+
+[PORCENTAJE_MINIMO_STICK]
+100
+
+[PERMITIR_FONDOS_AUTOMATICOS]
+no
+
+[RESOLUCION]
+1080x1920
+
+[MUSICA]
+none
+
+[USAR_EFECTOS_SONIDO]
+no
+
+[CAST]
+ANA = humanoids/ana_young_woman
+JHON = humanoids/jhon_young_man
+
+[GUION]
+
+[ESCENA 001_hook | FONDO=office | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.25]
+If you translate every word from Spanish, English will feel much harder than it needs to.
+
+[ESCENA 002_chunks | FONDO=office | CAMARA=closeup | OBJETIVO=JHON]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.25]
+Learn useful chunks instead: “That makes sense,” “It depends on,” and “I’m looking forward to it.”
+
+[ESCENA 003_explain | FONDO=office | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.25]
+Chunks help you speak faster because you don’t build every sentence from zero.
+
+[ESCENA 004_practice | FONDO=office | CAMARA=closeup | OBJETIVO=JHON]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.25]
+Pick one phrase and use it three times today.
+
+[ESCENA 005_subscribe | FONDO=office | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.25]
+Subscribe for more practical English you can use in real life.

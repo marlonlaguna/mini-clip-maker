@@ -1,0 +1,464 @@
+[TITULO]
+A Story from Last Week | Natural Past Simple Conversation | B1-B2
+
+[MODO_VIDEO]
+stick
+
+[PORCENTAJE_MINIMO_STICK]
+100
+
+[PERMITIR_FONDOS_AUTOMATICOS]
+no
+
+[RESOLUCION]
+1920x1080
+
+[MUSICA]
+none
+
+[USAR_EFECTOS_SONIDO]
+no
+
+[CAST]
+ANA = humanoids/ana_young_woman
+JHON = humanoids/jhon_young_man
+
+[GUION]
+
+[ESCENA s01_01 | FONDO=parque_central_hoduras | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.25]
+Juan! I almost didn't recognize you. When did you get back to town?
+[TEXTO | CONTENIDO=RECOGNIZE | X=0.50 | Y=0.08 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#102139E6 | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=30 | PADDING_Y=12]
+[TEXTO | CONTENIDO=To know someone when you see them. | X=0.50 | Y=0.19 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=40 | COLOR=#FFFFFF | FONDO=#102139DD | BORDE=#FFFFFF22 | GROSOR_BORDE=1 | RADIO=20 | PADDING_X=26 | PADDING_Y=12]
+
+[ESCENA s01_02 | FONDO=parque_central_hoduras | CAMARA=closeup | OBJETIVO=JHON]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.25]
+I returned last Saturday. I spent three months working in another city, and I missed this place more than I expected.
+[TEXTO | CONTENIDO=RETURNED | X=0.50 | Y=0.08 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#102139E6 | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=30 | PADDING_Y=12]
+[TEXTO | CONTENIDO=Came back to a place. | X=0.50 | Y=0.19 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=40 | COLOR=#FFFFFF | FONDO=#102139DD | BORDE=#FFFFFF22 | GROSOR_BORDE=1 | RADIO=20 | PADDING_X=26 | PADDING_Y=12]
+
+[ESCENA s01_03 | FONDO=parque_central_hoduras | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.25]
+That explains why you disappeared. I sent you two messages last month, but you never replied.
+[TEXTO | CONTENIDO=REPLIED | X=0.50 | Y=0.08 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#102139E6 | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=30 | PADDING_Y=12]
+[TEXTO | CONTENIDO=Answered a message. | X=0.50 | Y=0.19 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=40 | COLOR=#FFFFFF | FONDO=#102139DD | BORDE=#FFFFFF22 | GROSOR_BORDE=1 | RADIO=20 | PADDING_X=26 | PADDING_Y=12]
+
+[ESCENA s01_04 | FONDO=parque_central_hoduras | CAMARA=closeup | OBJETIVO=JHON]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.25]
+I know, and I'm sorry. My phone broke during the first week, and I lost several contacts before I replaced it.
+[TEXTO | CONTENIDO=REPLACED | X=0.50 | Y=0.08 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#102139E6 | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=30 | PADDING_Y=12]
+[TEXTO | CONTENIDO=Got a new one instead of the old one. | X=0.50 | Y=0.19 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=40 | COLOR=#FFFFFF | FONDO=#102139DD | BORDE=#FFFFFF22 | GROSOR_BORDE=1 | RADIO=20 | PADDING_X=26 | PADDING_Y=12]
+
+[ESCENA s01_05 | FONDO=parque_central_hoduras | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.25]
+Don't worry. I was busy too. I started a new job in March, and my schedule changed completely.
+[TEXTO | CONTENIDO=SCHEDULE | X=0.50 | Y=0.08 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#102139E6 | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=30 | PADDING_Y=12]
+[TEXTO | CONTENIDO=A plan showing when things happen. | X=0.50 | Y=0.19 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=40 | COLOR=#FFFFFF | FONDO=#102139DD | BORDE=#FFFFFF22 | GROSOR_BORDE=1 | RADIO=20 | PADDING_X=26 | PADDING_Y=12]
+
+[ESCENA s01_06 | FONDO=parque_central_hoduras | CAMARA=closeup | OBJETIVO=JHON]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.25]
+Really? What kind of job did you find? I remember you wanted something creative, not another office position.
+[TEXTO | CONTENIDO=POSITION | X=0.50 | Y=0.08 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#102139E6 | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=30 | PADDING_Y=12]
+[TEXTO | CONTENIDO=A job or role at work. | X=0.50 | Y=0.19 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=40 | COLOR=#FFFFFF | FONDO=#102139DD | BORDE=#FFFFFF22 | GROSOR_BORDE=1 | RADIO=20 | PADDING_X=26 | PADDING_Y=12]
+
+[ESCENA s01_07 | FONDO=parque_central_hoduras | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.25]
+I joined a small community project. We organized workshops, visited schools, and helped local families improve their gardens.
+[TEXTO | CONTENIDO=WORKSHOP | X=0.50 | Y=0.08 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#102139E6 | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=30 | PADDING_Y=12]
+[TEXTO | CONTENIDO=An event where people learn by doing. | X=0.50 | Y=0.19 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=40 | COLOR=#FFFFFF | FONDO=#102139DD | BORDE=#FFFFFF22 | GROSOR_BORDE=1 | RADIO=20 | PADDING_X=26 | PADDING_Y=12]
+
+[ESCENA s01_08 | FONDO=parque_central_hoduras | CAMARA=closeup | OBJETIVO=JHON]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.25]
+That sounds meaningful. Last year, I volunteered at a food bank. I met wonderful people and learned how much small actions mattered.
+[TEXTO | CONTENIDO=VOLUNTEERED | X=0.50 | Y=0.08 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#102139E6 | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=30 | PADDING_Y=12]
+[TEXTO | CONTENIDO=Worked to help without being paid. | X=0.50 | Y=0.19 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=40 | COLOR=#FFFFFF | FONDO=#102139DD | BORDE=#FFFFFF22 | GROSOR_BORDE=1 | RADIO=20 | PADDING_X=26 | PADDING_Y=12]
+
+[ESCENA s01_09 | FONDO=parque_central_hoduras | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.25]
+Actually, that's why I wanted to see you. Something unexpected happened during our last event, and I think you'll appreciate the story.
+[TEXTO | CONTENIDO=UNEXPECTED | X=0.50 | Y=0.08 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#102139E6 | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=30 | PADDING_Y=12]
+[TEXTO | CONTENIDO=Not planned or predicted. | X=0.50 | Y=0.19 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=40 | COLOR=#FFFFFF | FONDO=#102139DD | BORDE=#FFFFFF22 | GROSOR_BORDE=1 | RADIO=20 | PADDING_X=26 | PADDING_Y=12]
+
+[ESCENA s01_10 | FONDO=parque_central_hoduras | CAMARA=closeup | OBJETIVO=JHON]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.25]
+You have my attention. Let's find a quiet place to sit. I promised myself I would stop rushing everywhere after that trip.
+
+[ESCENA s02_01 | FONDO=honduras_house | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.25]
+We planned a neighborhood festival for Saturday. On Friday evening, the forecast looked perfect, so nobody worried about the weather.
+[TEXTO | CONTENIDO=FORECAST | X=0.50 | Y=0.08 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#102139E6 | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=30 | PADDING_Y=12]
+[TEXTO | CONTENIDO=A prediction about the weather. | X=0.50 | Y=0.19 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=40 | COLOR=#FFFFFF | FONDO=#102139DD | BORDE=#FFFFFF22 | GROSOR_BORDE=1 | RADIO=20 | PADDING_X=26 | PADDING_Y=12]
+
+[ESCENA s02_02 | FONDO=honduras_house | CAMARA=closeup | OBJETIVO=JHON]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.25]
+I can already guess what happened. Did the rain arrive just when the first guests showed up?
+
+[ESCENA s02_03 | FONDO=honduras_house | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.25]
+Exactly. The storm started at nine, twenty minutes before the opening. The wind knocked over two signs, and everyone ran inside.
+[TEXTO | CONTENIDO=STORM | X=0.50 | Y=0.08 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#102139E6 | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=30 | PADDING_Y=12]
+[TEXTO | CONTENIDO=Very bad weather with strong wind or rain. | X=0.50 | Y=0.19 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=40 | COLOR=#FFFFFF | FONDO=#102139DD | BORDE=#FFFFFF22 | GROSOR_BORDE=1 | RADIO=20 | PADDING_X=26 | PADDING_Y=12]
+
+[ESCENA s02_04 | FONDO=honduras_house | CAMARA=closeup | OBJETIVO=JHON]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.25]
+That sounds stressful. Who made the decision to move the event? I imagine the team had to act quickly.
+[TEXTO | CONTENIDO=DECISION | X=0.50 | Y=0.08 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#102139E6 | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=30 | PADDING_Y=12]
+[TEXTO | CONTENIDO=A choice someone made. | X=0.50 | Y=0.19 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=40 | COLOR=#FFFFFF | FONDO=#102139DD | BORDE=#FFFFFF22 | GROSOR_BORDE=1 | RADIO=20 | PADDING_X=26 | PADDING_Y=12]
+
+[ESCENA s02_05 | FONDO=honduras_house | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.25]
+Our coordinator stayed calm. She checked the school hall, called the principal, and asked whether we could use the building.
+[TEXTO | CONTENIDO=COORDINATOR | X=0.50 | Y=0.08 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#102139E6 | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=30 | PADDING_Y=12]
+[TEXTO | CONTENIDO=A person who organizes people and tasks. | X=0.50 | Y=0.19 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=40 | COLOR=#FFFFFF | FONDO=#102139DD | BORDE=#FFFFFF22 | GROSOR_BORDE=1 | RADIO=20 | PADDING_X=26 | PADDING_Y=12]
+
+[ESCENA s02_06 | FONDO=honduras_house | CAMARA=closeup | OBJETIVO=JHON]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.25]
+Did the principal agree? Schools usually have strict rules about opening their buildings on weekends.
+[TEXTO | CONTENIDO=AGREED | X=0.50 | Y=0.08 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#102139E6 | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=30 | PADDING_Y=12]
+[TEXTO | CONTENIDO=Said yes to an idea or request. | X=0.50 | Y=0.19 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=40 | COLOR=#FFFFFF | FONDO=#102139DD | BORDE=#FFFFFF22 | GROSOR_BORDE=1 | RADIO=20 | PADDING_X=26 | PADDING_Y=12]
+
+[ESCENA s02_07 | FONDO=honduras_house | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.25]
+He agreed immediately. A few parents carried chairs across the street, while the volunteers moved the tables and decorations.
+[TEXTO | CONTENIDO=DECORATIONS | X=0.50 | Y=0.08 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#102139E6 | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=30 | PADDING_Y=12]
+[TEXTO | CONTENIDO=Things used to make a place look attractive. | X=0.50 | Y=0.19 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=40 | COLOR=#FFFFFF | FONDO=#102139DD | BORDE=#FFFFFF22 | GROSOR_BORDE=1 | RADIO=20 | PADDING_X=26 | PADDING_Y=12]
+
+[ESCENA s02_08 | FONDO=honduras_house | CAMARA=closeup | OBJETIVO=JHON]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.25]
+So the festival continued indoors? I expected a complete disaster, but you somehow saved the day.
+[TEXTO | CONTENIDO=DISASTER | X=0.50 | Y=0.08 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#102139E6 | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=30 | PADDING_Y=12]
+[TEXTO | CONTENIDO=A very bad event or serious failure. | X=0.50 | Y=0.19 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=40 | COLOR=#FFFFFF | FONDO=#102139DD | BORDE=#FFFFFF22 | GROSOR_BORDE=1 | RADIO=20 | PADDING_X=26 | PADDING_Y=12]
+
+[ESCENA s02_09 | FONDO=honduras_house | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.25]
+We did, but we faced another problem. The electricity went out, and the musicians couldn't use their speakers.
+[TEXTO | CONTENIDO=ELECTRICITY | X=0.50 | Y=0.08 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#102139E6 | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=30 | PADDING_Y=12]
+[TEXTO | CONTENIDO=Power used for lights and machines. | X=0.50 | Y=0.19 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=40 | COLOR=#FFFFFF | FONDO=#102139DD | BORDE=#FFFFFF22 | GROSOR_BORDE=1 | RADIO=20 | PADDING_X=26 | PADDING_Y=12]
+
+[ESCENA s02_10 | FONDO=honduras_house | CAMARA=closeup | OBJETIVO=JHON]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.25]
+What did you do then? Did you cancel the music, or did someone find another solution?
+
+[ESCENA s02_11 | FONDO=honduras_house | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.25]
+A teenager borrowed an acoustic guitar from his uncle. He played one song, then everyone started singing. It became the best part.
+[TEXTO | CONTENIDO=ACOUSTIC | X=0.50 | Y=0.08 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#102139E6 | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=30 | PADDING_Y=12]
+[TEXTO | CONTENIDO=Making sound without electronic power. | X=0.50 | Y=0.19 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=40 | COLOR=#FFFFFF | FONDO=#102139DD | BORDE=#FFFFFF22 | GROSOR_BORDE=1 | RADIO=20 | PADDING_X=26 | PADDING_Y=12]
+
+[ESCENA s03_01 | FONDO=house_interior | CAMARA=closeup | OBJETIVO=JHON]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.25]
+That's a great ending. It reminds me of a presentation I gave at college. Everything went wrong before I even started.
+[TEXTO | CONTENIDO=PRESENTATION | X=0.50 | Y=0.08 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#102139E6 | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=30 | PADDING_Y=12]
+[TEXTO | CONTENIDO=A talk given to an audience. | X=0.50 | Y=0.19 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=40 | COLOR=#FFFFFF | FONDO=#102139DD | BORDE=#FFFFFF22 | GROSOR_BORDE=1 | RADIO=20 | PADDING_X=26 | PADDING_Y=12]
+
+[ESCENA s03_02 | FONDO=house_interior | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.25]
+What happened? You always looked so confident when you spoke in front of other people.
+[TEXTO | CONTENIDO=CONFIDENT | X=0.50 | Y=0.08 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#102139E6 | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=30 | PADDING_Y=12]
+[TEXTO | CONTENIDO=Sure of yourself and your abilities. | X=0.50 | Y=0.19 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=40 | COLOR=#FFFFFF | FONDO=#102139DD | BORDE=#FFFFFF22 | GROSOR_BORDE=1 | RADIO=20 | PADDING_X=26 | PADDING_Y=12]
+
+[ESCENA s03_03 | FONDO=house_interior | CAMARA=closeup | OBJETIVO=JHON]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.25]
+I prepared forty slides and practiced for two weeks. Then I arrived at the classroom and discovered that the projector didn't work.
+[TEXTO | CONTENIDO=DISCOVERED | X=0.50 | Y=0.08 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#102139E6 | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=30 | PADDING_Y=12]
+[TEXTO | CONTENIDO=Found out something new. | X=0.50 | Y=0.19 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=40 | COLOR=#FFFFFF | FONDO=#102139DD | BORDE=#FFFFFF22 | GROSOR_BORDE=1 | RADIO=20 | PADDING_X=26 | PADDING_Y=12]
+
+[ESCENA s03_04 | FONDO=house_interior | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.25]
+Forty slides? I would have panicked. Did you remember enough information to continue without them?
+
+[ESCENA s03_05 | FONDO=house_interior | CAMARA=closeup | OBJETIVO=JHON]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.25]
+At first, I froze. Then I drew three simple diagrams on the board and explained the project in my own words.
+[TEXTO | CONTENIDO=DIAGRAM | X=0.50 | Y=0.08 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#102139E6 | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=30 | PADDING_Y=12]
+[TEXTO | CONTENIDO=A drawing that explains something. | X=0.50 | Y=0.19 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=40 | COLOR=#FFFFFF | FONDO=#102139DD | BORDE=#FFFFFF22 | GROSOR_BORDE=1 | RADIO=20 | PADDING_X=26 | PADDING_Y=12]
+
+[ESCENA s03_06 | FONDO=house_interior | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.25]
+And what did your professor say? I hope the audience understood your explanation.
+[TEXTO | CONTENIDO=AUDIENCE | X=0.50 | Y=0.08 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#102139E6 | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=30 | PADDING_Y=12]
+[TEXTO | CONTENIDO=People who watch or listen to something. | X=0.50 | Y=0.19 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=40 | COLOR=#FFFFFF | FONDO=#102139DD | BORDE=#FFFFFF22 | GROSOR_BORDE=1 | RADIO=20 | PADDING_X=26 | PADDING_Y=12]
+
+[ESCENA s03_07 | FONDO=house_interior | CAMARA=closeup | OBJETIVO=JHON]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.25]
+She loved it. She said my original slides contained too much information and that my simple explanation was clearer.
+[TEXTO | CONTENIDO=CLEARER | X=0.50 | Y=0.08 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#102139E6 | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=30 | PADDING_Y=12]
+[TEXTO | CONTENIDO=Easier to understand. | X=0.50 | Y=0.19 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=40 | COLOR=#FFFFFF | FONDO=#102139DD | BORDE=#FFFFFF22 | GROSOR_BORDE=1 | RADIO=20 | PADDING_X=26 | PADDING_Y=12]
+
+[ESCENA s03_08 | FONDO=house_interior | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.25]
+That's funny. You prepared everything carefully, but you performed better after your entire plan failed.
+[TEXTO | CONTENIDO=PERFORMED | X=0.50 | Y=0.08 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#102139E6 | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=30 | PADDING_Y=12]
+[TEXTO | CONTENIDO=Did an activity or task. | X=0.50 | Y=0.19 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=40 | COLOR=#FFFFFF | FONDO=#102139DD | BORDE=#FFFFFF22 | GROSOR_BORDE=1 | RADIO=20 | PADDING_X=26 | PADDING_Y=12]
+
+[ESCENA s03_09 | FONDO=house_interior | CAMARA=closeup | OBJETIVO=JHON]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.25]
+Exactly. After that experience, I stopped depending on perfect conditions. I learned to prepare a backup plan.
+[TEXTO | CONTENIDO=BACKUP PLAN | X=0.50 | Y=0.08 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#102139E6 | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=30 | PADDING_Y=12]
+[TEXTO | CONTENIDO=A second plan used if the first fails. | X=0.50 | Y=0.19 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=40 | COLOR=#FFFFFF | FONDO=#102139DD | BORDE=#FFFFFF22 | GROSOR_BORDE=1 | RADIO=20 | PADDING_X=26 | PADDING_Y=12]
+
+[ESCENA s03_10 | FONDO=house_interior | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.25]
+I learned something similar at the festival. We didn't get the day we wanted, but we created a memory people loved.
+[TEXTO | CONTENIDO=MEMORY | X=0.50 | Y=0.08 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#102139E6 | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=30 | PADDING_Y=12]
+[TEXTO | CONTENIDO=Something you remember from the past. | X=0.50 | Y=0.19 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=40 | COLOR=#FFFFFF | FONDO=#102139DD | BORDE=#FFFFFF22 | GROSOR_BORDE=1 | RADIO=20 | PADDING_X=26 | PADDING_Y=12]
+
+[ESCENA s04_01 | FONDO=road | CAMARA=closeup | OBJETIVO=JHON]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.25]
+Speaking of unexpected events, I lost my backpack during my last trip. I thought someone stole it at the bus station.
+[TEXTO | CONTENIDO=BACKPACK | X=0.50 | Y=0.08 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#102139E6 | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=30 | PADDING_Y=12]
+[TEXTO | CONTENIDO=A bag carried on your back. | X=0.50 | Y=0.19 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=40 | COLOR=#FFFFFF | FONDO=#102139DD | BORDE=#FFFFFF22 | GROSOR_BORDE=1 | RADIO=20 | PADDING_X=26 | PADDING_Y=12]
+
+[ESCENA s04_02 | FONDO=road | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.25]
+That must have been frightening. What was inside? Please tell me you didn't lose your passport or your wallet.
+[TEXTO | CONTENIDO=WALLET | X=0.50 | Y=0.08 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#102139E6 | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=30 | PADDING_Y=12]
+[TEXTO | CONTENIDO=A small case for money and cards. | X=0.50 | Y=0.19 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=40 | COLOR=#FFFFFF | FONDO=#102139DD | BORDE=#FFFFFF22 | GROSOR_BORDE=1 | RADIO=20 | PADDING_X=26 | PADDING_Y=12]
+
+[ESCENA s04_03 | FONDO=road | CAMARA=closeup | OBJETIVO=JHON]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.25]
+My wallet was safe, but the bag contained my camera, a notebook, and a hard drive with months of photographs.
+[TEXTO | CONTENIDO=CONTAINED | X=0.50 | Y=0.08 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#102139E6 | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=30 | PADDING_Y=12]
+[TEXTO | CONTENIDO=Had something inside. | X=0.50 | Y=0.19 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=40 | COLOR=#FFFFFF | FONDO=#102139DD | BORDE=#FFFFFF22 | GROSOR_BORDE=1 | RADIO=20 | PADDING_X=26 | PADDING_Y=12]
+
+[ESCENA s04_04 | FONDO=road | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.25]
+Oh no. Did you report the loss? Sometimes the station staff collect bags that passengers leave behind.
+[TEXTO | CONTENIDO=REPORTED | X=0.50 | Y=0.08 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#102139E6 | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=30 | PADDING_Y=12]
+[TEXTO | CONTENIDO=Told someone officially about a problem. | X=0.50 | Y=0.19 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=40 | COLOR=#FFFFFF | FONDO=#102139DD | BORDE=#FFFFFF22 | GROSOR_BORDE=1 | RADIO=20 | PADDING_X=26 | PADDING_Y=12]
+
+[ESCENA s04_05 | FONDO=road | CAMARA=closeup | OBJETIVO=JHON]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.25]
+I visited the information desk. The employee checked a list, called security, and asked me to describe the bag.
+[TEXTO | CONTENIDO=DESCRIBE | X=0.50 | Y=0.08 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#102139E6 | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=30 | PADDING_Y=12]
+[TEXTO | CONTENIDO=Say what someone or something looks like. | X=0.50 | Y=0.19 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=40 | COLOR=#FFFFFF | FONDO=#102139DD | BORDE=#FFFFFF22 | GROSOR_BORDE=1 | RADIO=20 | PADDING_X=26 | PADDING_Y=12]
+
+[ESCENA s04_06 | FONDO=road | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.25]
+What did you tell her? I hope you remembered a detail that made your bag easy to identify.
+[TEXTO | CONTENIDO=IDENTIFY | X=0.50 | Y=0.08 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#102139E6 | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=30 | PADDING_Y=12]
+[TEXTO | CONTENIDO=Recognize exactly which one it is. | X=0.50 | Y=0.19 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=40 | COLOR=#FFFFFF | FONDO=#102139DD | BORDE=#FFFFFF22 | GROSOR_BORDE=1 | RADIO=20 | PADDING_X=26 | PADDING_Y=12]
+
+[ESCENA s04_07 | FONDO=road | CAMARA=closeup | OBJETIVO=JHON]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.25]
+I said it was black, with a blue tag and a tiny mountain sticker. She smiled and pointed toward a shelf behind her.
+[TEXTO | CONTENIDO=POINTED | X=0.50 | Y=0.08 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#102139E6 | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=30 | PADDING_Y=12]
+[TEXTO | CONTENIDO=Showed a direction with a finger. | X=0.50 | Y=0.19 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=40 | COLOR=#FFFFFF | FONDO=#102139DD | BORDE=#FFFFFF22 | GROSOR_BORDE=1 | RADIO=20 | PADDING_X=26 | PADDING_Y=12]
+
+[ESCENA s04_08 | FONDO=road | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.25]
+So they found it? That's amazing. Where was it all that time?
+
+[ESCENA s04_09 | FONDO=road | CAMARA=closeup | OBJETIVO=JHON]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.25]
+A driver found it on an empty seat and handed it in. I thanked him later, and he refused the reward I offered.
+[TEXTO | CONTENIDO=REWARD | X=0.50 | Y=0.08 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#102139E6 | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=30 | PADDING_Y=12]
+[TEXTO | CONTENIDO=Something given to thank someone for help. | X=0.50 | Y=0.19 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=40 | COLOR=#FFFFFF | FONDO=#102139DD | BORDE=#FFFFFF22 | GROSOR_BORDE=1 | RADIO=20 | PADDING_X=26 | PADDING_Y=12]
+
+[ESCENA s04_10 | FONDO=road | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.25]
+I love stories like that. Last month, a stranger returned my keys after I dropped them near the market.
+[TEXTO | CONTENIDO=STRANGER | X=0.50 | Y=0.08 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#102139E6 | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=30 | PADDING_Y=12]
+[TEXTO | CONTENIDO=A person you do not know. | X=0.50 | Y=0.19 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=40 | COLOR=#FFFFFF | FONDO=#102139DD | BORDE=#FFFFFF22 | GROSOR_BORDE=1 | RADIO=20 | PADDING_X=26 | PADDING_Y=12]
+
+[ESCENA s04_11 | FONDO=road | CAMARA=closeup | OBJETIVO=JHON]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.25]
+Those experiences changed my opinion. I met a few dishonest people, but I also met many who helped without expecting anything.
+[TEXTO | CONTENIDO=DISHONEST | X=0.50 | Y=0.08 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#102139E6 | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=30 | PADDING_Y=12]
+[TEXTO | CONTENIDO=Not honest or truthful. | X=0.50 | Y=0.19 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=40 | COLOR=#FFFFFF | FONDO=#102139DD | BORDE=#FFFFFF22 | GROSOR_BORDE=1 | RADIO=20 | PADDING_X=26 | PADDING_Y=12]
+
+[ESCENA s05_01 | FONDO=parque_central_hoduras | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.25]
+Can I ask you something personal? Why did you return? You once said you wanted to stay in that city permanently.
+[TEXTO | CONTENIDO=PERMANENTLY | X=0.50 | Y=0.08 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#102139E6 | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=30 | PADDING_Y=12]
+[TEXTO | CONTENIDO=For a long time, without plans to leave. | X=0.50 | Y=0.19 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=40 | COLOR=#FFFFFF | FONDO=#102139DD | BORDE=#FFFFFF22 | GROSOR_BORDE=1 | RADIO=20 | PADDING_X=26 | PADDING_Y=12]
+
+[ESCENA s05_02 | FONDO=parque_central_hoduras | CAMARA=closeup | OBJETIVO=JHON]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.25]
+I received a promotion in April, but it required longer hours. I earned more money and spent less time with the people I loved.
+[TEXTO | CONTENIDO=PROMOTION | X=0.50 | Y=0.08 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#102139E6 | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=30 | PADDING_Y=12]
+[TEXTO | CONTENIDO=A move to a higher position at work. | X=0.50 | Y=0.19 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=40 | COLOR=#FFFFFF | FONDO=#102139DD | BORDE=#FFFFFF22 | GROSOR_BORDE=1 | RADIO=20 | PADDING_X=26 | PADDING_Y=12]
+
+[ESCENA s05_03 | FONDO=parque_central_hoduras | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.25]
+That must have been a difficult choice. Did you speak to your manager before you decided to leave?
+
+[ESCENA s05_04 | FONDO=parque_central_hoduras | CAMARA=closeup | OBJETIVO=JHON]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.25]
+Yes. I explained my concerns, and she offered a different schedule. I tried it for two weeks, but the situation didn't improve.
+[TEXTO | CONTENIDO=CONCERNS | X=0.50 | Y=0.08 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#102139E6 | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=30 | PADDING_Y=12]
+[TEXTO | CONTENIDO=Things that make you feel worried. | X=0.50 | Y=0.19 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=40 | COLOR=#FFFFFF | FONDO=#102139DD | BORDE=#FFFFFF22 | GROSOR_BORDE=1 | RADIO=20 | PADDING_X=26 | PADDING_Y=12]
+
+[ESCENA s05_05 | FONDO=parque_central_hoduras | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.25]
+So you resigned? That took courage, especially after you worked hard to get the promotion.
+[TEXTO | CONTENIDO=RESIGNED | X=0.50 | Y=0.08 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#102139E6 | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=30 | PADDING_Y=12]
+[TEXTO | CONTENIDO=Left a job by your own choice. | X=0.50 | Y=0.19 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=40 | COLOR=#FFFFFF | FONDO=#102139DD | BORDE=#FFFFFF22 | GROSOR_BORDE=1 | RADIO=20 | PADDING_X=26 | PADDING_Y=12]
+
+[ESCENA s05_06 | FONDO=parque_central_hoduras | CAMARA=closeup | OBJETIVO=JHON]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.25]
+I did. I saved money during those months, and I realized that a higher salary didn't solve every problem.
+[TEXTO | CONTENIDO=SALARY | X=0.50 | Y=0.08 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#102139E6 | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=30 | PADDING_Y=12]
+[TEXTO | CONTENIDO=Money paid regularly for a job. | X=0.50 | Y=0.19 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=40 | COLOR=#FFFFFF | FONDO=#102139DD | BORDE=#FFFFFF22 | GROSOR_BORDE=1 | RADIO=20 | PADDING_X=26 | PADDING_Y=12]
+
+[ESCENA s05_07 | FONDO=parque_central_hoduras | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.25]
+How did your family react? Some people measure success only by how much money someone earns.
+[TEXTO | CONTENIDO=SUCCESS | X=0.50 | Y=0.08 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#102139E6 | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=30 | PADDING_Y=12]
+[TEXTO | CONTENIDO=Achieving something you wanted. | X=0.50 | Y=0.19 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=40 | COLOR=#FFFFFF | FONDO=#102139DD | BORDE=#FFFFFF22 | GROSOR_BORDE=1 | RADIO=20 | PADDING_X=26 | PADDING_Y=12]
+
+[ESCENA s05_08 | FONDO=parque_central_hoduras | CAMARA=closeup | OBJETIVO=JHON]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.25]
+My father worried at first. Then I explained what happened, and he told me a story about a job he left twenty years ago.
+[TEXTO | CONTENIDO=WORRIED | X=0.50 | Y=0.08 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#102139E6 | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=30 | PADDING_Y=12]
+[TEXTO | CONTENIDO=Felt nervous about a possible problem. | X=0.50 | Y=0.19 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=40 | COLOR=#FFFFFF | FONDO=#102139DD | BORDE=#FFFFFF22 | GROSOR_BORDE=1 | RADIO=20 | PADDING_X=26 | PADDING_Y=12]
+
+[ESCENA s05_09 | FONDO=parque_central_hoduras | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.25]
+What did he say? I bet his experience was different from what you expected.
+
+[ESCENA s05_10 | FONDO=parque_central_hoduras | CAMARA=closeup | OBJETIVO=JHON]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.25]
+He said he once missed my birthday because of work. He remembered the extra money, but he regretted missing that afternoon.
+[TEXTO | CONTENIDO=REGRETTED | X=0.50 | Y=0.08 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#102139E6 | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=30 | PADDING_Y=12]
+[TEXTO | CONTENIDO=Felt sorry about a past decision. | X=0.50 | Y=0.19 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=40 | COLOR=#FFFFFF | FONDO=#102139DD | BORDE=#FFFFFF22 | GROSOR_BORDE=1 | RADIO=20 | PADDING_X=26 | PADDING_Y=12]
+
+[ESCENA s05_11 | FONDO=parque_central_hoduras | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.25]
+That's powerful. I made a similar choice when I joined the community project. I accepted lower pay because I wanted meaningful work.
+[TEXTO | CONTENIDO=MEANINGFUL | X=0.50 | Y=0.08 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#102139E6 | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=30 | PADDING_Y=12]
+[TEXTO | CONTENIDO=Important and valuable to someone. | X=0.50 | Y=0.19 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=40 | COLOR=#FFFFFF | FONDO=#102139DD | BORDE=#FFFFFF22 | GROSOR_BORDE=1 | RADIO=20 | PADDING_X=26 | PADDING_Y=12]
+
+[ESCENA s06_01 | FONDO=office | CAMARA=closeup | OBJETIVO=JHON]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.25]
+You know what? Your festival story gave me an idea. I took hundreds of photographs during my travels, but I never showed them publicly.
+[TEXTO | CONTENIDO=PUBLICLY | X=0.50 | Y=0.08 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#102139E6 | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=30 | PADDING_Y=12]
+[TEXTO | CONTENIDO=Where other people can see something. | X=0.50 | Y=0.19 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=40 | COLOR=#FFFFFF | FONDO=#102139DD | BORDE=#FFFFFF22 | GROSOR_BORDE=1 | RADIO=20 | PADDING_X=26 | PADDING_Y=12]
+
+[ESCENA s06_02 | FONDO=office | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.25]
+You should organize a small exhibition. The community center hosted one last year, and more than a hundred visitors came.
+[TEXTO | CONTENIDO=EXHIBITION | X=0.50 | Y=0.08 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#102139E6 | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=30 | PADDING_Y=12]
+[TEXTO | CONTENIDO=An event where art or objects are displayed. | X=0.50 | Y=0.19 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=40 | COLOR=#FFFFFF | FONDO=#102139DD | BORDE=#FFFFFF22 | GROSOR_BORDE=1 | RADIO=20 | PADDING_X=26 | PADDING_Y=12]
+
+[ESCENA s06_03 | FONDO=office | CAMARA=closeup | OBJETIVO=JHON]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.25]
+I thought about that, but I worried that my pictures weren't interesting enough. I only photographed ordinary streets and people.
+[TEXTO | CONTENIDO=ORDINARY | X=0.50 | Y=0.08 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#102139E6 | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=30 | PADDING_Y=12]
+[TEXTO | CONTENIDO=Normal, not unusual. | X=0.50 | Y=0.19 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=40 | COLOR=#FFFFFF | FONDO=#102139DD | BORDE=#FFFFFF22 | GROSOR_BORDE=1 | RADIO=20 | PADDING_X=26 | PADDING_Y=12]
+
+[ESCENA s06_04 | FONDO=office | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.25]
+Ordinary places can tell wonderful stories. Remember the old bakery? You photographed it before the owner closed it.
+[TEXTO | CONTENIDO=BAKERY | X=0.50 | Y=0.08 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#102139E6 | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=30 | PADDING_Y=12]
+[TEXTO | CONTENIDO=A shop where bread and cakes are made or sold. | X=0.50 | Y=0.19 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=40 | COLOR=#FFFFFF | FONDO=#102139DD | BORDE=#FFFFFF22 | GROSOR_BORDE=1 | RADIO=20 | PADDING_X=26 | PADDING_Y=12]
+
+[ESCENA s06_05 | FONDO=office | CAMARA=closeup | OBJETIVO=JHON]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.25]
+You're right. I spoke to the owner that morning. She told me how her parents opened the bakery fifty years earlier.
+[TEXTO | CONTENIDO=OWNER | X=0.50 | Y=0.08 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#102139E6 | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=30 | PADDING_Y=12]
+[TEXTO | CONTENIDO=A person who has something. | X=0.50 | Y=0.19 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=40 | COLOR=#FFFFFF | FONDO=#102139DD | BORDE=#FFFFFF22 | GROSOR_BORDE=1 | RADIO=20 | PADDING_X=26 | PADDING_Y=12]
+
+[ESCENA s06_06 | FONDO=office | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.25]
+And you recorded her voice, didn't you? You could include short audio stories with the photographs.
+[TEXTO | CONTENIDO=RECORDED | X=0.50 | Y=0.08 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#102139E6 | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=30 | PADDING_Y=12]
+[TEXTO | CONTENIDO=Saved sound or video. | X=0.50 | Y=0.19 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=40 | COLOR=#FFFFFF | FONDO=#102139DD | BORDE=#FFFFFF22 | GROSOR_BORDE=1 | RADIO=20 | PADDING_X=26 | PADDING_Y=12]
+
+[ESCENA s06_07 | FONDO=office | CAMARA=closeup | OBJETIVO=JHON]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.25]
+I recorded the conversation on my phone. I also asked her permission before I shared anything online.
+[TEXTO | CONTENIDO=PERMISSION | X=0.50 | Y=0.08 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#102139E6 | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=30 | PADDING_Y=12]
+[TEXTO | CONTENIDO=Approval to do something. | X=0.50 | Y=0.19 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=40 | COLOR=#FFFFFF | FONDO=#102139DD | BORDE=#FFFFFF22 | GROSOR_BORDE=1 | RADIO=20 | PADDING_X=26 | PADDING_Y=12]
+
+[ESCENA s06_08 | FONDO=office | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.25]
+Great. We could ask the school to lend us its hall. The principal helped us before, and he enjoyed the festival.
+[TEXTO | CONTENIDO=LEND | X=0.50 | Y=0.08 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#102139E6 | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=30 | PADDING_Y=12]
+[TEXTO | CONTENIDO=Let someone use something temporarily. | X=0.50 | Y=0.19 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=40 | COLOR=#FFFFFF | FONDO=#102139DD | BORDE=#FFFFFF22 | GROSOR_BORDE=1 | RADIO=20 | PADDING_X=26 | PADDING_Y=12]
+
+[ESCENA s06_09 | FONDO=office | CAMARA=closeup | OBJETIVO=JHON]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.25]
+Let's do it. I'll choose the pictures tonight, and tomorrow I'll write short descriptions for each one.
+[TEXTO | CONTENIDO=DESCRIPTION | X=0.50 | Y=0.08 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#102139E6 | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=30 | PADDING_Y=12]
+[TEXTO | CONTENIDO=Words that explain what something is like. | X=0.50 | Y=0.19 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=40 | COLOR=#FFFFFF | FONDO=#102139DD | BORDE=#FFFFFF22 | GROSOR_BORDE=1 | RADIO=20 | PADDING_X=26 | PADDING_Y=12]
+
+[ESCENA s06_10 | FONDO=office | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.25]
+I'll contact the volunteers and check the available dates. Last time, we forgot to confirm the chairs, so let's avoid that mistake.
+[TEXTO | CONTENIDO=CONFIRM | X=0.50 | Y=0.08 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#102139E6 | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=30 | PADDING_Y=12]
+[TEXTO | CONTENIDO=Check that something is correct or arranged. | X=0.50 | Y=0.19 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=40 | COLOR=#FFFFFF | FONDO=#102139DD | BORDE=#FFFFFF22 | GROSOR_BORDE=1 | RADIO=20 | PADDING_X=26 | PADDING_Y=12]
+
+[ESCENA s07_01 | FONDO=office | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.25]
+I still can't believe the exhibition happened. Yesterday morning, we opened the doors at ten, and people arrived before we finished arranging the chairs.
+[TEXTO | CONTENIDO=ARRANGED | X=0.50 | Y=0.08 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#102139E6 | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=30 | PADDING_Y=12]
+[TEXTO | CONTENIDO=Put things in the right place or order. | X=0.50 | Y=0.19 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=40 | COLOR=#FFFFFF | FONDO=#102139DD | BORDE=#FFFFFF22 | GROSOR_BORDE=1 | RADIO=20 | PADDING_X=26 | PADDING_Y=12]
+
+[ESCENA s07_02 | FONDO=office | CAMARA=closeup | OBJETIVO=JHON]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.25]
+I felt nervous when the first visitors entered. Then a little girl asked about the mountain photograph, and I forgot my fear.
+[TEXTO | CONTENIDO=VISITORS | X=0.50 | Y=0.08 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#102139E6 | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=30 | PADDING_Y=12]
+[TEXTO | CONTENIDO=People who come to a place. | X=0.50 | Y=0.19 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=40 | COLOR=#FFFFFF | FONDO=#102139DD | BORDE=#FFFFFF22 | GROSOR_BORDE=1 | RADIO=20 | PADDING_X=26 | PADDING_Y=12]
+
+[ESCENA s07_03 | FONDO=office | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.25]
+I watched you explain why you took it. You described the early light, the quiet road, and the family you met nearby.
+[TEXTO | CONTENIDO=DESCRIBED | X=0.50 | Y=0.08 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#102139E6 | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=30 | PADDING_Y=12]
+[TEXTO | CONTENIDO=Explained what something was like. | X=0.50 | Y=0.19 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=40 | COLOR=#FFFFFF | FONDO=#102139DD | BORDE=#FFFFFF22 | GROSOR_BORDE=1 | RADIO=20 | PADDING_X=26 | PADDING_Y=12]
+
+[ESCENA s07_04 | FONDO=office | CAMARA=closeup | OBJETIVO=JHON]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.25]
+That family invited me for tea during my trip. I stayed for an hour, listened to their stories, and took one photograph outside.
+[TEXTO | CONTENIDO=INVITED | X=0.50 | Y=0.08 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#102139E6 | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=30 | PADDING_Y=12]
+[TEXTO | CONTENIDO=Asked someone to come somewhere. | X=0.50 | Y=0.19 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=40 | COLOR=#FFFFFF | FONDO=#102139DD | BORDE=#FFFFFF22 | GROSOR_BORDE=1 | RADIO=20 | PADDING_X=26 | PADDING_Y=12]
+
+[ESCENA s07_05 | FONDO=office | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.25]
+My favorite moment came later. The old bakery owner arrived, recognized her picture, and started laughing with her daughter.
+[TEXTO | CONTENIDO=RECOGNIZED | X=0.50 | Y=0.08 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#102139E6 | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=30 | PADDING_Y=12]
+[TEXTO | CONTENIDO=Knew someone or something from before. | X=0.50 | Y=0.19 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=40 | COLOR=#FFFFFF | FONDO=#102139DD | BORDE=#FFFFFF22 | GROSOR_BORDE=1 | RADIO=20 | PADDING_X=26 | PADDING_Y=12]
+
+[ESCENA s07_06 | FONDO=office | CAMARA=closeup | OBJETIVO=JHON]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.25]
+She told me she almost didn't come because she felt shy. Then she saw her story on the wall and called her sister.
+[TEXTO | CONTENIDO=SHY | X=0.50 | Y=0.08 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#102139E6 | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=30 | PADDING_Y=12]
+[TEXTO | CONTENIDO=Nervous or quiet around other people. | X=0.50 | Y=0.19 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=40 | COLOR=#FFFFFF | FONDO=#102139DD | BORDE=#FFFFFF22 | GROSOR_BORDE=1 | RADIO=20 | PADDING_X=26 | PADDING_Y=12]
+
+[ESCENA s07_07 | FONDO=office | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.25]
+We counted eighty-six visitors by lunchtime. I expected maybe twenty, so the turnout surprised me.
+[TEXTO | CONTENIDO=TURNOUT | X=0.50 | Y=0.08 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#102139E6 | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=30 | PADDING_Y=12]
+[TEXTO | CONTENIDO=The number of people who came to an event. | X=0.50 | Y=0.19 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=40 | COLOR=#FFFFFF | FONDO=#102139DD | BORDE=#FFFFFF22 | GROSOR_BORDE=1 | RADIO=20 | PADDING_X=26 | PADDING_Y=12]
+
+[ESCENA s07_08 | FONDO=office | CAMARA=closeup | OBJETIVO=JHON]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.25]
+And the visitors left thoughtful notes. One person wrote that the pictures reminded him of his childhood.
+[TEXTO | CONTENIDO=THOUGHTFUL | X=0.50 | Y=0.08 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#102139E6 | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=30 | PADDING_Y=12]
+[TEXTO | CONTENIDO=Showing care or careful thinking. | X=0.50 | Y=0.19 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=40 | COLOR=#FFFFFF | FONDO=#102139DD | BORDE=#FFFFFF22 | GROSOR_BORDE=1 | RADIO=20 | PADDING_X=26 | PADDING_Y=12]
+
+[ESCENA s07_09 | FONDO=office | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.25]
+What was the best thing you learned from the whole experience? Not about photography, but about yourself.
+
+[ESCENA s07_10 | FONDO=office | CAMARA=closeup | OBJETIVO=JHON]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.25]
+I learned that I didn't need a perfect plan to begin. I made a choice, asked for help, and discovered something worth sharing.
+[TEXTO | CONTENIDO=WORTH | X=0.50 | Y=0.08 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#102139E6 | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=30 | PADDING_Y=12]
+[TEXTO | CONTENIDO=Having value or importance. | X=0.50 | Y=0.19 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=40 | COLOR=#FFFFFF | FONDO=#102139DD | BORDE=#FFFFFF22 | GROSOR_BORDE=1 | RADIO=20 | PADDING_X=26 | PADDING_Y=12]
+
+[ESCENA s07_11 | FONDO=office | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.25]
+And I learned that good things often began with ordinary conversations. We met in the park, shared our stories, and created this together.
+
+[ESCENA s07_12 | FONDO=office | CAMARA=closeup | OBJETIVO=JHON]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.25]
+Exactly. Last week, I worried about starting over. Yesterday, I enjoyed every minute. Thanks for encouraging me, Ana.
+[TEXTO | CONTENIDO=ENCOURAGED | X=0.50 | Y=0.08 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#102139E6 | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=30 | PADDING_Y=12]
+[TEXTO | CONTENIDO=Gave someone confidence or hope. | X=0.50 | Y=0.19 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=40 | COLOR=#FFFFFF | FONDO=#102139DD | BORDE=#FFFFFF22 | GROSOR_BORDE=1 | RADIO=20 | PADDING_X=26 | PADDING_Y=12]
+
+[ESCENA s07_13 | FONDO=office | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.25]
+You're welcome, Juan. Let's get some coffee. We worked hard, and I think we earned a quiet afternoon.
+[TEXTO | CONTENIDO=EARNED | X=0.50 | Y=0.08 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#102139E6 | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=30 | PADDING_Y=12]
+[TEXTO | CONTENIDO=Deserved something because of effort. | X=0.50 | Y=0.19 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=40 | COLOR=#FFFFFF | FONDO=#102139DD | BORDE=#FFFFFF22 | GROSOR_BORDE=1 | RADIO=20 | PADDING_X=26 | PADDING_Y=12]

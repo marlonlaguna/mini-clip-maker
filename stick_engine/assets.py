@@ -12,6 +12,9 @@ from .utils import ASSETS_DIR
 CATEGORIES = ("humanoids", "non-humanoids", "objects")
 AUTO_FRAME_SIZES = frozenset({200, 400, 512, 1024})
 FRAME_SUFFIX = re.compile(r"^(?P<name>.+)@(?P<w>[1-9]\d*)x(?P<h>[1-9]\d*)$", re.I)
+# Ejemplo: speak_front_closeup_hospital@1024x1024.png.  No se limita a
+# "hospital": el último segmento es una variante elegida desde el guion.
+CLOSEUP_VARIANT = re.compile(r"^(?P<base>.+)_closeup_(?P<variant>[a-z][a-z0-9_]*)$", re.I)
 ALIASES = {
     "none": "idle", "stand": "idle", "walk_front": "front_walk",
     "walk_back": "back_walk", "walk_left": "walk", "walk_right": "walk",
@@ -170,7 +173,16 @@ class AssetLibrary:
             # exigen repetir configuración por personaje ni por resolución.
             for path in files.values():
                 logical, _ = self._sprite_name(path)
-                if logical.endswith("_closeup"):
+                closeup_variant = CLOSEUP_VARIANT.fullmatch(logical)
+                if closeup_variant:
+                    base, variant = closeup_variant["base"], closeup_variant["variant"].lower()
+                    source = base if base in declarations else ALIASES.get(base, base)
+                    if source in declarations:
+                        inherited = {k: v for k, v in declarations[source].items()
+                                     if k not in {"file", "frameSize", "movement", "closeup", "view", "forAction", "variant"}}
+                        declarations[logical] = {**inherited, "view": "portrait", "forAction": source,
+                                                 "variant": variant, **declarations.get(logical, {})}
+                elif logical.endswith("_closeup"):
                     base = logical[:-len("_closeup")]
                     source = base if base in declarations else ALIASES.get(base, base)
                     if source in declarations:
@@ -225,7 +237,14 @@ class AssetLibrary:
         if requested not in actions:
             requested = ALIASES.get(requested, requested)
         if requested not in actions:
-            raise ValueError(f"Acción {action_name!r} no disponible para {character_type}. Disponibles: {sorted(actions)}")
+            if "idle" in actions:
+                print(f"[WARN] Acción {action_name!r} no disponible para {character_type}; usando 'idle'.")
+                requested = "idle"
+            else:
+                raise ValueError(
+                    f"Acción {action_name!r} no disponible para {character_type} y no existe 'idle'. "
+                    f"Disponibles: {sorted(actions)}"
+                )
         return actions[requested]
 
     def default_action(self, character_type):
@@ -233,9 +252,31 @@ class AssetLibrary:
         actions = sorted(name for name, action in data.items() if action["view"] == "body") or sorted(data)
         return "idle" if "idle" in actions else actions[0]
 
-    def closeup_action(self, character_type, action_name):
+    def closeup_action(self, character_type, action_name, variant=None):
+        """Obtiene el retrato HD; ``variant`` solo cambia el archivo si existe.
+
+        La ausencia de una variante específica siempre conserva el primer
+        plano existente, por compatibilidad con characters antiguos.
+        """
         action = self.action(character_type, action_name)
         actions = self._character_data(character_type)["actions"]
+        requested_variant = str(variant or "").strip().lower()
+        if requested_variant:
+            candidates = []
+            if action.get("closeup"):
+                candidates.append(f"{action['closeup']}_{requested_variant}")
+            candidates.extend((
+                f"{action['name']}_closeup_{requested_variant}",
+                f"{action['name']}_{requested_variant}",
+            ))
+            source_name, _ = self._sprite_name(action["file"])
+            if source_name != action["name"]:
+                candidates.append(f"{source_name}_closeup_{requested_variant}")
+            if action["name"].startswith("speak_"):
+                candidates.append(f"speak_closeup_{requested_variant}")
+            for name in candidates:
+                if name in actions and actions[name]["view"] == "portrait":
+                    return name
         if action["view"] == "portrait":
             return action["name"]
         candidates = [action.get("closeup"), action["name"] + "_closeup"]

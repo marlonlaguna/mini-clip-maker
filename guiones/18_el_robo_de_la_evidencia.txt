@@ -1,0 +1,77 @@
+[TITULO]
+La cena de los hipócritas 18: El robo de la evidencia
+[MODO_VIDEO]
+stick
+[PORCENTAJE_MINIMO_STICK]
+100
+[PERMITIR_FONDOS_AUTOMATICOS]
+no
+[RESOLUCION]
+1080x1920
+[MUSICA]
+tense.mp3
+[VOLUMEN_MUSICA]
+0.045
+[USAR_EFECTOS_SONIDO]
+no
+[VOLUMEN_EFECTOS]
+0.20
+[MAX_EFECTOS_SONIDO]
+8
+[CAST]
+KEVIN = humanoids/kevin
+PABLO = humanoids/paul_old_man
+TOMAS = humanoids/tomy_teenager
+BRYAN = humanoids/el_bryan
+
+[GUION]
+[ESCENA 18_apertura | FONDO=los_dolores_mercados_honduras | DURACION=1.5 | CAMARA=normal]
+[TOMAS | ACCION=idle | POSICION=1]
+
+[ESCENA 18_01 | FONDO=los_dolores_mercados_honduras | CAMARA=closeup | OBJETIVO=TOMAS]
+[TOMAS | ACCION=speak_front | PAUSA=0.15]
+Traje el celular al mercado. Pablo dice que conoce un comprador.
+
+[ESCENA 18_02 | FONDO=los_dolores_mercados_honduras | CAMARA=closeup | OBJETIVO=PABLO]
+[PABLO | ACCION=speak_front | PAUSA=0.15]
+No es comprador, cipote. Es un inversionista de contenido viral.
+
+[ESCENA 18_03 | FONDO=los_dolores_mercados_honduras | CAMARA=closeup | OBJETIVO=BRYAN]
+[BRYAN | ACCION=speak_front | PAUSA=0.15]
+Soltá ese celular, cipote. Ese video está arruinando mi matrimonio.
+
+[ESCENA 18_04 | FONDO=los_dolores_mercados_honduras | CAMARA=closeup | OBJETIVO=TOMAS]
+[TOMAS | ACCION=speak_front | PAUSA=0.15]
+¡Bryan! ¡Vos sos la prueba viviente, maje! ¿Y ahora querés robarme el teléfono?
+
+[ESCENA 18_05 | FONDO=los_dolores_mercados_honduras | CAMARA=closeup | OBJETIVO=KEVIN]
+[KEVIN | ACCION=speak_front | PAUSA=0.15]
+¡Soltá ese celular! ¡Ya tenemos suficiente drama esta semana!
+
+[ESCENA 18_06 | FONDO=los_dolores_mercados_honduras | CAMARA=closeup | OBJETIVO=BRYAN]
+[BRYAN | ACCION=speak_front | PAUSA=0.15]
+Le ofrecí quinientos a Pablo por borrarlo. ¡Y el viejo me citó al mercado!
+
+[ESCENA 18_07 | FONDO=los_dolores_mercados_honduras | CAMARA=closeup | OBJETIVO=PABLO]
+[PABLO | ACCION=speak_front | PAUSA=0.15]
+¡Quinientos era el adelanto, maje! ¡Por la discreción cobro cinco mil!
+
+[ESCENA 18_08 | FONDO=los_dolores_mercados_honduras | CAMARA=closeup | OBJETIVO=TOMAS]
+[TOMAS | ACCION=speak_front | PAUSA=0.15]
+Da igual. La copia ya está en la nube y en TikTok.
+
+[ESCENA 18_09 | FONDO=los_dolores_mercados_honduras | CAMARA=closeup | OBJETIVO=BRYAN]
+[BRYAN | ACCION=speak_front | PAUSA=0.15]
+¡A la gran puta! ¿Entonces ni quitándote el celular se borra el video?
+
+[ESCENA 18_10 | FONDO=los_dolores_mercados_honduras | CAMARA=closeup | OBJETIVO=KEVIN]
+[KEVIN | ACCION=speak_front | PAUSA=0.15]
+Guardá las manos, Bryan. ¡Aquí nadie va a desaparecer las pruebas!
+
+[ESCENA 18_11 | FONDO=los_dolores_mercados_honduras | CAMARA=closeup | OBJETIVO=TOMAS]
+[TOMAS | ACCION=speak_front | PAUSA=0.15]
+Pablo, hay otro audio. Juan planeaba vender nuestra historia.
+
+[ESCENA 18_12 | FONDO=los_dolores_mercados_honduras | CAMARA=closeup | OBJETIVO=PABLO]
+[PABLO | ACCION=speak_front | PAUSA=0.15]
+Puta... entonces ese maje es mi competencia.

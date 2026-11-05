@@ -1,0 +1,1848 @@
+{
+  "schema_version": 1,
+  "speech_activity_version": 1,
+  "sample_rate": 24000,
+  "duration": 715.2986666666667,
+  "scenes": [
+    {
+      "id": "001",
+      "start": 0.0,
+      "end": 18.733333333333334
+    },
+    {
+      "id": "002",
+      "start": 18.733333333333334,
+      "end": 44.590833333333336
+    },
+    {
+      "id": "003",
+      "start": 44.590833333333336,
+      "end": 65.723375
+    },
+    {
+      "id": "004",
+      "start": 65.723375,
+      "end": 93.97304166666666
+    },
+    {
+      "id": "005",
+      "start": 93.97304166666666,
+      "end": 111.47054166666666
+    },
+    {
+      "id": "006",
+      "start": 111.47054166666666,
+      "end": 139.71591666666666
+    },
+    {
+      "id": "007",
+      "start": 139.71591666666666,
+      "end": 164.14341666666667
+    },
+    {
+      "id": "008",
+      "start": 164.14341666666667,
+      "end": 196.91233333333332
+    },
+    {
+      "id": "009",
+      "start": 196.91233333333332,
+      "end": 218.64566666666667
+    },
+    {
+      "id": "010",
+      "start": 218.64566666666667,
+      "end": 247.7
+    },
+    {
+      "id": "011",
+      "start": 247.7,
+      "end": 263.599625
+    },
+    {
+      "id": "012",
+      "start": 263.599625,
+      "end": 289.691875
+    },
+    {
+      "id": "013",
+      "start": 289.691875,
+      "end": 310.71504166666665
+    },
+    {
+      "id": "014",
+      "start": 310.71504166666665,
+      "end": 341.3502916666667
+    },
+    {
+      "id": "015",
+      "start": 341.3502916666667,
+      "end": 361.39779166666665
+    },
+    {
+      "id": "016",
+      "start": 361.39779166666665,
+      "end": 395.4872916666667
+    },
+    {
+      "id": "017",
+      "start": 395.4872916666667,
+      "end": 418.21166666666664
+    },
+    {
+      "id": "018",
+      "start": 418.21166666666664,
+      "end": 449.9135
+    },
+    {
+      "id": "019",
+      "start": 449.9135,
+      "end": 470.33733333333333
+    },
+    {
+      "id": "020",
+      "start": 470.33733333333333,
+      "end": 504.61041666666665
+    },
+    {
+      "id": "021",
+      "start": 504.61041666666665,
+      "end": 527.8018333333333
+    },
+    {
+      "id": "022",
+      "start": 527.8018333333333,
+      "end": 556.4934166666667
+    },
+    {
+      "id": "023",
+      "start": 556.4934166666667,
+      "end": 572.651875
+    },
+    {
+      "id": "024",
+      "start": 572.651875,
+      "end": 604.091125
+    },
+    {
+      "id": "025",
+      "start": 604.091125,
+      "end": 630.629875
+    },
+    {
+      "id": "026",
+      "start": 630.629875,
+      "end": 655.7660416666666
+    },
+    {
+      "id": "027",
+      "start": 655.7660416666666,
+      "end": 686.5925416666666
+    },
+    {
+      "id": "028",
+      "start": 686.5925416666666,
+      "end": 707.5678333333333
+    },
+    {
+      "id": "029",
+      "start": 707.5678333333333,
+      "end": 715.2986666666667
+    }
+  ],
+  "blocks": [
+    {
+      "speaker": "ANA",
+      "scene": "001",
+      "start": 0.0,
+      "end": 18.553333333333335,
+      "text": "Good morning, John. I'm Ana Martinez, the customer experience supervisor. Thanks for coming in. Did you have any trouble finding the building? The traffic had been particularly bad earlier, and a few candidates arrived later than they had expected.",
+      "speech_intervals": [
+        [
+          0.5,
+          1.8
+        ],
+        [
+          2.22,
+          5.36
+        ],
+        [
+          5.9,
+          7.08
+        ],
+        [
+          8.191583333333334,
+          8.731583333333333
+        ],
+        [
+          8.791583333333334,
+          9.571583333333333
+        ],
+        [
+          9.631583333333333,
+          10.651583333333333
+        ],
+        [
+          11.698708333333332,
+          14.678708333333333
+        ],
+        [
+          14.978708333333334,
+          18.318708333333333
+        ]
+      ]
+    },
+    {
+      "speaker": "JHON",
+      "scene": "002",
+      "start": 18.733333333333334,
+      "end": 44.410833333333336,
+      "text": "Good morning, Ana. It's a pleasure to meet you. Actually, I had left home a little earlier because I knew the roads could get busy. I got here about fifteen minutes ago, so I had enough time to check in and review my notes.",
+      "speech_intervals": [
+        [
+          19.193333333333335,
+          20.773333333333333
+        ],
+        [
+          21.033333333333335,
+          22.533333333333335
+        ],
+        [
+          23.433333333333334,
+          24.133333333333333
+        ],
+        [
+          24.393333333333334,
+          26.733333333333334
+        ],
+        [
+          26.793333333333337,
+          28.293333333333333
+        ],
+        [
+          28.353333333333335,
+          28.733333333333334
+        ],
+        [
+          33.23516666666667,
+          34.73516666666667
+        ],
+        [
+          35.555166666666665,
+          35.73516666666667
+        ],
+        [
+          35.79516666666667,
+          36.695166666666665
+        ],
+        [
+          37.555166666666665,
+          38.13516666666666
+        ],
+        [
+          38.51516666666667,
+          39.21516666666667
+        ],
+        [
+          39.39516666666667,
+          40.055166666666665
+        ],
+        [
+          40.71516666666667,
+          41.61516666666667
+        ],
+        [
+          41.67516666666667,
+          43.655166666666666
+        ]
+      ]
+    },
+    {
+      "speaker": "ANA",
+      "scene": "003",
+      "start": 44.590833333333336,
+      "end": 65.543375,
+      "text": "Excellent. Please, have a seat. Before we start, I'd like this to feel like a conversation rather than an interrogation. I looked through your resume yesterday. You spent almost three years supporting customers for a telecommunications company. Could you walk me through what you did there?",
+      "speech_intervals": [
+        [
+          44.810833333333335,
+          45.630833333333335
+        ],
+        [
+          46.090833333333336,
+          47.15083333333334
+        ],
+        [
+          47.61083333333334,
+          48.79083333333334
+        ],
+        [
+          48.97083333333334,
+          52.910833333333336
+        ],
+        [
+          53.854083333333335,
+          54.27408333333333
+        ],
+        [
+          54.33408333333333,
+          56.15408333333333
+        ],
+        [
+          56.45408333333333,
+          61.31408333333333
+        ],
+        [
+          62.49079166666667,
+          64.99079166666667
+        ]
+      ]
+    },
+    {
+      "speaker": "JHON",
+      "scene": "004",
+      "start": 65.723375,
+      "end": 93.79304166666667,
+      "text": "Of course. I started as a frontline agent handling billing questions, service interruptions, and account changes for customers in the United States. After about a year, I was promoted to senior agent. By then, I had already learned how to handle escalations, document complicated cases, and support newer colleagues during busy shifts.",
+      "speech_intervals": [
+        [
+          66.183375,
+          66.84337500000001
+        ],
+        [
+          68.04683333333332,
+          69.58683333333333
+        ],
+        [
+          69.72683333333333,
+          70.38683333333333
+        ],
+        [
+          70.44683333333333,
+          72.26683333333332
+        ],
+        [
+          72.40683333333334,
+          72.54683333333332
+        ],
+        [
+          72.60683333333333,
+          72.78683333333333
+        ],
+        [
+          73.00683333333333,
+          74.50683333333333
+        ],
+        [
+          74.80683333333333,
+          75.06683333333334
+        ],
+        [
+          75.12683333333334,
+          76.78683333333333
+        ],
+        [
+          76.84683333333334,
+          77.86683333333333
+        ],
+        [
+          77.96683333333333,
+          78.14683333333333
+        ],
+        [
+          79.32908333333333,
+          80.62908333333334
+        ],
+        [
+          80.76908333333334,
+          82.78908333333334
+        ],
+        [
+          84.03758333333333,
+          84.89758333333333
+        ],
+        [
+          85.11758333333334,
+          87.49758333333334
+        ],
+        [
+          87.59758333333333,
+          87.69758333333334
+        ],
+        [
+          88.19758333333334,
+          89.45758333333333
+        ],
+        [
+          89.55758333333334,
+          90.13758333333334
+        ],
+        [
+          90.43758333333334,
+          92.01758333333333
+        ],
+        [
+          92.07758333333334,
+          93.01758333333333
+        ],
+        [
+          93.11758333333334,
+          93.25758333333334
+        ]
+      ]
+    },
+    {
+      "speaker": "ANA",
+      "scene": "005",
+      "start": 93.97304166666666,
+      "end": 111.29054166666667,
+      "text": "What made you leave that position? I noticed there was a short gap between that job and your most recent role. I'm not concerned about the gap itself. I'd just like to understand what had happened and what you were looking for next.",
+      "speech_intervals": [
+        [
+          94.31304166666666,
+          94.73304166666667
+        ],
+        [
+          94.79304166666665,
+          96.85304166666666
+        ],
+        [
+          97.35304166666666,
+          99.41304166666666
+        ],
+        [
+          99.55304166666666,
+          100.85304166666666
+        ],
+        [
+          101.11304166666666,
+          101.77304166666666
+        ],
+        [
+          101.83304166666666,
+          102.77304166666666
+        ],
+        [
+          103.75741666666666,
+          105.81741666666666
+        ],
+        [
+          106.43741666666666,
+          108.77741666666667
+        ],
+        [
+          109.03741666666666,
+          110.41741666666667
+        ],
+        [
+          110.51741666666666,
+          110.69741666666667
+        ]
+      ]
+    },
+    {
+      "speaker": "JHON",
+      "scene": "006",
+      "start": 111.47054166666666,
+      "end": 139.53591666666668,
+      "text": "The company had lost a major client, and our department was restructured. Several teams were reduced, including mine. I had been considering a move into a more technical support environment anyway, so I used the next few months to improve my English and complete online courses in customer service systems. After that, I joined a smaller support team on a temporary contract.",
+      "speech_intervals": [
+        [
+          111.89054166666666,
+          114.15054166666667
+        ],
+        [
+          114.45054166666667,
+          116.35054166666666
+        ],
+        [
+          116.73054166666667,
+          118.39054166666666
+        ],
+        [
+          118.45054166666667,
+          119.59054166666667
+        ],
+        [
+          120.81291666666667,
+          126.07291666666667
+        ],
+        [
+          126.13291666666667,
+          127.99291666666667
+        ],
+        [
+          128.45291666666668,
+          128.91291666666666
+        ],
+        [
+          130.14041666666668,
+          130.72041666666667
+        ],
+        [
+          130.78041666666667,
+          133.44041666666666
+        ],
+        [
+          134.30041666666668,
+          136.36041666666668
+        ],
+        [
+          136.46041666666667,
+          136.72041666666667
+        ],
+        [
+          136.78041666666667,
+          138.52041666666668
+        ],
+        [
+          138.58041666666668,
+          138.80041666666668
+        ]
+      ]
+    },
+    {
+      "speaker": "ANA",
+      "scene": "007",
+      "start": 139.71591666666666,
+      "end": 163.96341666666666,
+      "text": "That makes sense. Let me ask about performance. At your previous company, what targets were you expected to meet? We track customer satisfaction, quality scores, attendance, and average handling time. Sometimes those metrics pull in different directions, so I'm interested in how you balanced them.",
+      "speech_intervals": [
+        [
+          140.33591666666666,
+          141.59591666666665
+        ],
+        [
+          142.25591666666665,
+          144.03591666666665
+        ],
+        [
+          144.33591666666666,
+          144.71591666666666
+        ],
+        [
+          144.77591666666666,
+          145.87591666666665
+        ],
+        [
+          146.25591666666665,
+          148.51591666666667
+        ],
+        [
+          149.50533333333334,
+          150.08533333333335
+        ],
+        [
+          150.18533333333335,
+          151.88533333333334
+        ],
+        [
+          152.14533333333335,
+          153.36533333333335
+        ],
+        [
+          153.50533333333334,
+          154.32533333333333
+        ],
+        [
+          154.38533333333334,
+          156.20533333333336
+        ],
+        [
+          157.01862500000001,
+          158.79862500000002
+        ],
+        [
+          158.898625,
+          160.678625
+        ],
+        [
+          161.13862500000002,
+          163.598625
+        ]
+      ]
+    },
+    {
+      "speaker": "JHON",
+      "scene": "008",
+      "start": 164.14341666666667,
+      "end": 196.73233333333334,
+      "text": "Our satisfaction target was eighty-five percent, and the quality target was ninety percent. During my last six months, I consistently exceeded both. My handling time had initially been higher than the team's average because I spent too long explaining every detail. Once my supervisor had pointed that out, I learned to be clearer without rushing customers.",
+      "speech_intervals": [
+        [
+          164.60341666666667,
+          165.42341666666667
+        ],
+        [
+          165.48341666666667,
+          167.22341666666668
+        ],
+        [
+          167.36341666666667,
+          167.66341666666668
+        ],
+        [
+          167.76341666666667,
+          168.22341666666668
+        ],
+        [
+          168.32341666666667,
+          169.34341666666666
+        ],
+        [
+          169.80341666666666,
+          170.50341666666668
+        ],
+        [
+          170.92341666666667,
+          172.38341666666668
+        ],
+        [
+          172.44341666666668,
+          173.82341666666667
+        ],
+        [
+          175.03991666666667,
+          176.69991666666667
+        ],
+        [
+          177.27991666666668,
+          179.29991666666666
+        ],
+        [
+          180.58845833333334,
+          184.36845833333334
+        ],
+        [
+          184.74845833333333,
+          185.36845833333334
+        ],
+        [
+          185.42845833333334,
+          185.68845833333333
+        ],
+        [
+          185.74845833333333,
+          188.20845833333334
+        ],
+        [
+          189.46908333333334,
+          192.40908333333334
+        ],
+        [
+          192.82908333333333,
+          196.20908333333333
+        ]
+      ]
+    },
+    {
+      "speaker": "ANA",
+      "scene": "009",
+      "start": 196.91233333333332,
+      "end": 218.46566666666666,
+      "text": "Can you give me a specific example of a difficult customer? I'd like to hear what the problem was, what you did, and how the situation ended. It doesn't have to be a perfect success story. In fact, I'm often more interested in what people learned when things went wrong.",
+      "speech_intervals": [
+        [
+          197.21233333333333,
+          200.75233333333333
+        ],
+        [
+          201.80033333333333,
+          203.18033333333332
+        ],
+        [
+          203.24033333333333,
+          204.18033333333332
+        ],
+        [
+          204.56033333333332,
+          205.30033333333333
+        ],
+        [
+          205.56033333333332,
+          207.22033333333331
+        ],
+        [
+          207.72033333333331,
+          209.06033333333332
+        ],
+        [
+          209.20033333333333,
+          210.70033333333333
+        ],
+        [
+          211.87095833333333,
+          212.33095833333334
+        ],
+        [
+          212.87095833333333,
+          215.21095833333334
+        ],
+        [
+          215.35095833333332,
+          216.25095833333333
+        ],
+        [
+          216.51095833333335,
+          216.77095833333334
+        ],
+        [
+          216.83095833333334,
+          218.13095833333333
+        ]
+      ]
+    },
+    {
+      "speaker": "JHON",
+      "scene": "010",
+      "start": 218.64566666666667,
+      "end": 247.52,
+      "text": "One evening, a customer called because his internet had been disconnected just before an important work presentation. He was furious. He said he had already spoken to two agents and neither had solved the issue. While he was explaining, I checked the account and discovered that a payment had been applied to the wrong service number.",
+      "speech_intervals": [
+        [
+          219.14566666666667,
+          219.68566666666666
+        ],
+        [
+          219.86566666666667,
+          220.32566666666668
+        ],
+        [
+          220.42566666666667,
+          220.84566666666666
+        ],
+        [
+          220.90566666666666,
+          221.56566666666666
+        ],
+        [
+          221.90566666666666,
+          226.16566666666668
+        ],
+        [
+          226.38566666666668,
+          226.48566666666667
+        ],
+        [
+          226.74566666666666,
+          228.56566666666666
+        ],
+        [
+          228.62566666666666,
+          229.96566666666666
+        ],
+        [
+          230.02566666666667,
+          231.32566666666668
+        ],
+        [
+          231.42566666666667,
+          232.56566666666666
+        ],
+        [
+          232.98566666666667,
+          233.68566666666666
+        ],
+        [
+          233.78566666666666,
+          234.28566666666666
+        ],
+        [
+          235.67045833333333,
+          239.01045833333333
+        ],
+        [
+          240.38958333333332,
+          242.48958333333334
+        ],
+        [
+          242.54958333333335,
+          242.84958333333333
+        ],
+        [
+          243.18958333333333,
+          246.88958333333332
+        ]
+      ]
+    },
+    {
+      "speaker": "ANA",
+      "scene": "011",
+      "start": 247.7,
+      "end": 263.419625,
+      "text": "That sounds stressful, especially because he had already lost confidence in the company. What did you say to him? And how did you avoid making a promise you might not have been able to keep?",
+      "speech_intervals": [
+        [
+          248.11999999999998,
+          250.22
+        ],
+        [
+          250.67999999999998,
+          253.45999999999998
+        ],
+        [
+          253.64,
+          254.66
+        ],
+        [
+          254.76,
+          255.57999999999998
+        ],
+        [
+          256.12,
+          257.62
+        ],
+        [
+          258.38425,
+          260.28425
+        ],
+        [
+          260.34425,
+          262.48425000000003
+        ],
+        [
+          262.54425000000003,
+          262.84425
+        ]
+      ]
+    },
+    {
+      "speaker": "JHON",
+      "scene": "012",
+      "start": 263.599625,
+      "end": 289.511875,
+      "text": "First, I acknowledged that we'd let him down. I didn't interrupt or blame the previous agents. I explained what I had found and told him I would contact billing while he remained on the line. I couldn't guarantee an immediate reconnection, so I gave him an honest estimate and kept updating him. The service was restored before the call ended.",
+      "speech_intervals": [
+        [
+          264.219625,
+          264.599625
+        ],
+        [
+          264.739625,
+          267.159625
+        ],
+        [
+          267.539625,
+          270.119625
+        ],
+        [
+          271.426625,
+          272.76662500000003
+        ],
+        [
+          272.866625,
+          273.286625
+        ],
+        [
+          273.62662500000005,
+          274.366625
+        ],
+        [
+          274.426625,
+          277.726625
+        ],
+        [
+          278.799125,
+          281.539125
+        ],
+        [
+          281.839125,
+          283.979125
+        ],
+        [
+          284.07912500000003,
+          285.339125
+        ],
+        [
+          286.50766666666664,
+          288.88766666666663
+        ]
+      ]
+    },
+    {
+      "speaker": "ANA",
+      "scene": "013",
+      "start": 289.691875,
+      "end": 310.53504166666664,
+      "text": "Good. You took ownership without pretending you controlled everything. Now, tell me about a mistake you made. Everyone makes them, particularly when they're learning new systems. What matters is whether you recognized the problem and changed your approach afterward.",
+      "speech_intervals": [
+        [
+          290.111875,
+          290.811875
+        ],
+        [
+          291.231875,
+          294.97187499999995
+        ],
+        [
+          295.351875,
+          295.931875
+        ],
+        [
+          296.351875,
+          297.571875
+        ],
+        [
+          297.631875,
+          298.21187499999996
+        ],
+        [
+          299.501375,
+          301.001375
+        ],
+        [
+          301.221375,
+          304.001375
+        ],
+        [
+          304.807875,
+          307.067875
+        ],
+        [
+          307.16787500000004,
+          307.747875
+        ],
+        [
+          308.007875,
+          310.187875
+        ]
+      ]
+    },
+    {
+      "speaker": "JHON",
+      "scene": "014",
+      "start": 310.71504166666665,
+      "end": 341.1702916666667,
+      "text": "Early in my career, I misunderstood a customer's request and changed the wrong feature on her account. I had assumed I knew what she wanted instead of confirming it. She called back, understandably upset. I corrected the change, documented the incident, and apologized. Since then, I've always repeated the requested action before submitting anything that affects an account.",
+      "speech_intervals": [
+        [
+          311.21504166666665,
+          312.47504166666664
+        ],
+        [
+          312.77504166666665,
+          315.3150416666667
+        ],
+        [
+          315.3750416666667,
+          315.47504166666664
+        ],
+        [
+          315.73504166666663,
+          317.07504166666666
+        ],
+        [
+          317.17504166666663,
+          318.47504166666664
+        ],
+        [
+          319.6662083333334,
+          323.64620833333333
+        ],
+        [
+          323.86620833333336,
+          324.76620833333334
+        ],
+        [
+          324.82620833333334,
+          326.24620833333336
+        ],
+        [
+          327.3880416666667,
+          329.1680416666667
+        ],
+        [
+          329.6280416666667,
+          331.36804166666667
+        ],
+        [
+          331.5080416666667,
+          332.6080416666667
+        ],
+        [
+          333.9150833333333,
+          334.81508333333335
+        ],
+        [
+          334.99508333333335,
+          335.25508333333335
+        ],
+        [
+          335.39508333333333,
+          339.61508333333336
+        ],
+        [
+          339.7150833333333,
+          340.25508333333335
+        ],
+        [
+          340.31508333333335,
+          340.57508333333334
+        ]
+      ]
+    },
+    {
+      "speaker": "ANA",
+      "scene": "015",
+      "start": 341.3502916666667,
+      "end": 361.21779166666664,
+      "text": "I appreciate that answer. Let's talk about feedback. Have you ever disagreed with a team leader's evaluation? For example, suppose a quality analyst marked down a call even though you believed you had followed the procedure. How would you have handled that?",
+      "speech_intervals": [
+        [
+          341.9702916666667,
+          343.75029166666667
+        ],
+        [
+          344.2902916666667,
+          345.7902916666667
+        ],
+        [
+          346.2902916666667,
+          349.4702916666667
+        ],
+        [
+          350.5554166666667,
+          351.3354166666667
+        ],
+        [
+          351.8354166666667,
+          352.41541666666666
+        ],
+        [
+          352.5154166666667,
+          353.7354166666667
+        ],
+        [
+          353.7954166666667,
+          354.6954166666667
+        ],
+        [
+          355.0754166666667,
+          356.8154166666667
+        ],
+        [
+          356.8754166666667,
+          358.09541666666667
+        ],
+        [
+          359.112625,
+          360.732625
+        ]
+      ]
+    },
+    {
+      "speaker": "JHON",
+      "scene": "016",
+      "start": 361.39779166666665,
+      "end": 395.3072916666667,
+      "text": "That actually happened. A call was marked down because I hadn't read a required disclosure word for word. I thought my explanation had covered the same information, but the policy required exact wording. I asked for a coaching session, listened to the recording, and realized the analyst was right. Afterward, I created a checklist, and my compliance scores improved.",
+      "speech_intervals": [
+        [
+          361.8577916666666,
+          362.2377916666666
+        ],
+        [
+          362.33779166666665,
+          363.87779166666667
+        ],
+        [
+          364.37779166666667,
+          365.6777916666666
+        ],
+        [
+          365.7377916666666,
+          367.7977916666666
+        ],
+        [
+          367.89779166666665,
+          369.59779166666664
+        ],
+        [
+          369.65779166666664,
+          370.27779166666664
+        ],
+        [
+          371.5323333333333,
+          374.9923333333333
+        ],
+        [
+          375.6123333333333,
+          376.6723333333333
+        ],
+        [
+          376.7323333333333,
+          378.8323333333333
+        ],
+        [
+          380.02183333333335,
+          380.76183333333336
+        ],
+        [
+          380.90183333333334,
+          381.8818333333333
+        ],
+        [
+          381.9418333333333,
+          382.96183333333335
+        ],
+        [
+          383.58183333333335,
+          385.2418333333333
+        ],
+        [
+          385.54183333333333,
+          386.72183333333334
+        ],
+        [
+          386.78183333333334,
+          388.6818333333333
+        ],
+        [
+          389.82737499999996,
+          390.607375
+        ],
+        [
+          390.94737499999997,
+          392.287375
+        ],
+        [
+          392.627375,
+          394.64737499999995
+        ]
+      ]
+    },
+    {
+      "speaker": "ANA",
+      "scene": "017",
+      "start": 395.4872916666667,
+      "end": 418.0316666666667,
+      "text": "Imagine our systems went down during a busy shift. Customers had been waiting for several minutes, and your supervisor couldn't tell you when access would return. What would you do while the outage continued? I'm looking for judgment, not a technical fix you wouldn't be authorized to perform.",
+      "speech_intervals": [
+        [
+          395.7872916666667,
+          399.3672916666667
+        ],
+        [
+          400.81712500000003,
+          403.717125
+        ],
+        [
+          404.097125,
+          407.99712500000004
+        ],
+        [
+          409.12808333333334,
+          411.4680833333333
+        ],
+        [
+          412.12808333333334,
+          413.50808333333333
+        ],
+        [
+          413.84808333333336,
+          414.86808333333335
+        ],
+        [
+          414.92808333333335,
+          415.2680833333333
+        ],
+        [
+          415.36808333333335,
+          417.54808333333335
+        ]
+      ]
+    },
+    {
+      "speaker": "JHON",
+      "scene": "018",
+      "start": 418.21166666666664,
+      "end": 449.7335,
+      "text": "I'd follow the outage procedure, verify the approved message, and avoid inventing a restoration time. I'd explain the limitation calmly and record whatever information the backup process allowed. If a customer had an urgent safety-related issue, I'd follow the escalation protocol. At my last job, we experienced something similar, and regular updates helped reduce repeat calls.",
+      "speech_intervals": [
+        [
+          418.6716666666666,
+          421.13166666666666
+        ],
+        [
+          421.27166666666665,
+          422.29166666666663
+        ],
+        [
+          422.35166666666663,
+          423.45166666666665
+        ],
+        [
+          423.87166666666667,
+          426.77166666666665
+        ],
+        [
+          427.9918333333333,
+          430.89183333333335
+        ],
+        [
+          430.95183333333335,
+          433.65183333333334
+        ],
+        [
+          434.82349999999997,
+          436.0835
+        ],
+        [
+          436.14349999999996,
+          437.9235
+        ],
+        [
+          438.14349999999996,
+          438.4035
+        ],
+        [
+          438.4635,
+          440.4035
+        ],
+        [
+          441.65883333333335,
+          442.83883333333335
+        ],
+        [
+          442.8988333333333,
+          442.9988333333333
+        ],
+        [
+          443.17883333333333,
+          444.15883333333335
+        ],
+        [
+          444.2588333333333,
+          445.1188333333333
+        ],
+        [
+          445.77883333333335,
+          447.1988333333333
+        ],
+        [
+          447.4588333333333,
+          449.15883333333335
+        ]
+      ]
+    },
+    {
+      "speaker": "ANA",
+      "scene": "019",
+      "start": 449.9135,
+      "end": 470.1573333333333,
+      "text": "Let's switch to privacy. Have you ever had someone ask for information they weren't authorized to receive? Our agents sometimes deal with relatives or coworkers who sound convincing, but we can't disclose account details without proper verification.",
+      "speech_intervals": [
+        [
+          450.3735,
+          451.2335
+        ],
+        [
+          451.2935,
+          451.9135
+        ],
+        [
+          452.3735,
+          453.9935
+        ],
+        [
+          454.0535,
+          456.6735
+        ],
+        [
+          457.710375,
+          463.330375
+        ],
+        [
+          463.830375,
+          464.050375
+        ],
+        [
+          464.110375,
+          466.650375
+        ],
+        [
+          466.75037499999996,
+          467.13037499999996
+        ],
+        [
+          468.323625,
+          469.663625
+        ]
+      ]
+    },
+    {
+      "speaker": "JHON",
+      "scene": "020",
+      "start": 470.33733333333333,
+      "end": 504.43041666666664,
+      "text": "Yes. A caller once claimed to be the account holder's manager and insisted that he needed access immediately. He knew the customer's name and address, but he couldn't pass verification. I politely explained that I couldn't share account information. He became irritated, yet I stayed consistent and offered the approved alternatives. My supervisor later confirmed I'd followed the correct procedure.",
+      "speech_intervals": [
+        [
+          470.7973333333333,
+          471.2973333333333
+        ],
+        [
+          471.7973333333333,
+          474.9773333333333
+        ],
+        [
+          475.2373333333333,
+          477.8573333333333
+        ],
+        [
+          479.10116666666664,
+          482.0011666666666
+        ],
+        [
+          482.0611666666666,
+          482.20116666666667
+        ],
+        [
+          482.5011666666666,
+          484.08116666666666
+        ],
+        [
+          484.14116666666666,
+          484.64116666666666
+        ],
+        [
+          485.30116666666663,
+          490.1211666666666
+        ],
+        [
+          491.44983333333334,
+          493.02983333333333
+        ],
+        [
+          493.44983333333334,
+          494.86983333333336
+        ],
+        [
+          495.04983333333337,
+          496.98983333333337
+        ],
+        [
+          497.04983333333337,
+          497.18983333333335
+        ],
+        [
+          498.32762499999995,
+          502.82762499999995
+        ],
+        [
+          502.967625,
+          503.82762499999995
+        ]
+      ]
+    },
+    {
+      "speaker": "ANA",
+      "scene": "021",
+      "start": 504.61041666666665,
+      "end": 527.6218333333334,
+      "text": "That's reassuring. Now, our campaign supports customers across different time zones. Some shifts include evenings and weekends, especially during seasonal peaks. In your previous roles, how did you manage a changing schedule, and what did you do when the workload became overwhelming?",
+      "speech_intervals": [
+        [
+          505.03041666666667,
+          506.25041666666664
+        ],
+        [
+          506.7104166666667,
+          507.2104166666667
+        ],
+        [
+          507.43041666666664,
+          508.69041666666664
+        ],
+        [
+          508.79041666666666,
+          509.09041666666667
+        ],
+        [
+          509.1504166666667,
+          509.93041666666664
+        ],
+        [
+          509.99041666666665,
+          511.81041666666664
+        ],
+        [
+          512.98125,
+          513.68125
+        ],
+        [
+          513.74125,
+          514.40125
+        ],
+        [
+          514.4612500000001,
+          516.08125
+        ],
+        [
+          516.4612500000001,
+          518.60125
+        ],
+        [
+          519.6519166666667,
+          520.1119166666667
+        ],
+        [
+          520.1719166666667,
+          521.2719166666667
+        ],
+        [
+          521.6119166666667,
+          523.8319166666666
+        ],
+        [
+          524.1319166666667,
+          527.3119166666667
+        ]
+      ]
+    },
+    {
+      "speaker": "JHON",
+      "scene": "022",
+      "start": 527.8018333333333,
+      "end": 556.3134166666666,
+      "text": "I worked rotating shifts for nearly two years, so I'm familiar with that routine. During peak periods, I'd prioritize the issue in front of me rather than worry about the entire queue. I also used short breaks to reset. There were days when I'd handled back-to-back calls for hours, but I still made sure my notes were accurate.",
+      "speech_intervals": [
+        [
+          528.2618333333334,
+          531.7618333333334
+        ],
+        [
+          532.4218333333333,
+          532.8418333333333
+        ],
+        [
+          532.9018333333333,
+          534.6818333333333
+        ],
+        [
+          536.0836666666667,
+          536.9436666666667
+        ],
+        [
+          537.0836666666667,
+          539.8636666666666
+        ],
+        [
+          539.9236666666666,
+          543.3836666666666
+        ],
+        [
+          543.5236666666666,
+          543.7836666666666
+        ],
+        [
+          544.6036666666666,
+          546.0636666666667
+        ],
+        [
+          546.1236666666666,
+          546.5036666666666
+        ],
+        [
+          546.5636666666667,
+          547.2636666666666
+        ],
+        [
+          548.4320833333334,
+          552.4120833333334
+        ],
+        [
+          552.7120833333333,
+          552.9320833333334
+        ],
+        [
+          553.3120833333334,
+          555.7720833333333
+        ]
+      ]
+    },
+    {
+      "speaker": "ANA",
+      "scene": "023",
+      "start": 556.4934166666667,
+      "end": 572.471875,
+      "text": "Before we finish, I'd like to know why this particular position appealed to you. You've worked in both customer service and technical support. What would you like to be doing a year from now if you joined our team?",
+      "speech_intervals": [
+        [
+          556.9134166666666,
+          558.2534166666667
+        ],
+        [
+          558.4734166666667,
+          559.8934166666667
+        ],
+        [
+          559.9534166666667,
+          561.2534166666667
+        ],
+        [
+          561.3534166666667,
+          562.2534166666667
+        ],
+        [
+          563.1628333333334,
+          564.4628333333334
+        ],
+        [
+          564.5628333333334,
+          565.7828333333334
+        ],
+        [
+          565.8428333333334,
+          567.3828333333333
+        ],
+        [
+          568.0428333333334,
+          570.5828333333334
+        ],
+        [
+          570.6428333333334,
+          571.9428333333334
+        ]
+      ]
+    },
+    {
+      "speaker": "JHON",
+      "scene": "024",
+      "start": 572.651875,
+      "end": 603.911125,
+      "text": "I applied because your team seems to invest in training rather than expecting agents to figure everything out alone. In my last position, I enjoyed helping new hires and solving issues that required patience. If I joined, I'd want to become a reliable senior agent first. Eventually, I'd be interested in quality assurance or coaching, provided I'd earned that opportunity.",
+      "speech_intervals": [
+        [
+          573.111875,
+          578.8518750000001
+        ],
+        [
+          578.911875,
+          580.611875
+        ],
+        [
+          581.9017083333333,
+          587.6417083333333
+        ],
+        [
+          589.0587083333332,
+          593.9587083333333
+        ],
+        [
+          594.0187083333333,
+          594.2787083333333
+        ],
+        [
+          595.622625,
+          596.602625
+        ],
+        [
+          596.9026250000001,
+          598.5226250000001
+        ],
+        [
+          598.582625,
+          600.362625
+        ],
+        [
+          600.742625,
+          601.6426250000001
+        ],
+        [
+          601.862625,
+          603.242625
+        ]
+      ]
+    },
+    {
+      "speaker": "ANA",
+      "scene": "025",
+      "start": 604.091125,
+      "end": 630.449875,
+      "text": "Thank you. That's a realistic goal. Do you have any questions for me? Candidates sometimes feel they should avoid difficult questions, but I think it's important that you understand the role before accepting an offer.",
+      "speech_intervals": [
+        [
+          604.271125,
+          604.8111250000001
+        ],
+        [
+          605.4311250000001,
+          607.0511250000001
+        ],
+        [
+          607.4311250000001,
+          609.091125
+        ],
+        [
+          609.7203333333333,
+          611.1803333333332
+        ],
+        [
+          611.5203333333333,
+          612.3803333333333
+        ],
+        [
+          612.4403333333333,
+          613.4203333333332
+        ],
+        [
+          613.5203333333333,
+          615.0603333333332
+        ],
+        [
+          615.1203333333333,
+          615.6603333333333
+        ],
+        [
+          616.1603333333333,
+          616.8603333333333
+        ],
+        [
+          617.1203333333333,
+          619.2603333333333
+        ],
+        [
+          619.3203333333333,
+          620.4603333333333
+        ],
+        [
+          620.9203333333332,
+          621.2603333333333
+        ],
+        [
+          621.3203333333333,
+          625.7403333333333
+        ],
+        [
+          626.1203333333333,
+          626.6203333333333
+        ],
+        [
+          626.9203333333332,
+          627.9403333333332
+        ],
+        [
+          629.1559166666667,
+          629.8959166666667
+        ]
+      ]
+    },
+    {
+      "speaker": "JHON",
+      "scene": "026",
+      "start": 630.629875,
+      "end": 655.5860416666667,
+      "text": "Yes, two questions, if that's all right. How was success measured during the first ninety days? And when new agents struggled, what kind of support did the team usually provide? At my previous company, the strongest agents weren't always the fastest learners, but they were the ones who received useful coaching.",
+      "speech_intervals": [
+        [
+          631.089875,
+          631.589875
+        ],
+        [
+          631.889875,
+          633.589875
+        ],
+        [
+          634.009875,
+          635.7898749999999
+        ],
+        [
+          635.849875,
+          636.869875
+        ],
+        [
+          638.0701666666666,
+          640.2901666666667
+        ],
+        [
+          640.7501666666667,
+          643.9701666666667
+        ],
+        [
+          645.5356666666667,
+          647.2756666666667
+        ],
+        [
+          647.4556666666667,
+          650.9156666666667
+        ],
+        [
+          651.1756666666666,
+          651.7156666666667
+        ],
+        [
+          652.0556666666666,
+          654.9556666666667
+        ]
+      ]
+    },
+    {
+      "speaker": "ANA",
+      "scene": "027",
+      "start": 655.7660416666666,
+      "end": 686.4125416666667,
+      "text": "Those are good questions. During training, we focus on attendance, knowledge checks, and communication. Once agents start taking calls, quality matters more than speed. New hires receive weekly coaching, and we review recorded calls together. We've found that people improve faster when feedback is specific and respectful. We should have an update on your application by Friday.",
+      "speech_intervals": [
+        [
+          656.1860416666666,
+          656.8860416666666
+        ],
+        [
+          656.9460416666666,
+          657.6860416666666
+        ],
+        [
+          658.1860416666666,
+          659.0860416666667
+        ],
+        [
+          659.3460416666667,
+          662.2860416666666
+        ],
+        [
+          662.4260416666666,
+          663.7260416666667
+        ],
+        [
+          664.5815416666667,
+          667.0015416666666
+        ],
+        [
+          667.3815416666666,
+          669.5615416666667
+        ],
+        [
+          669.8615416666667,
+          672.4415416666667
+        ],
+        [
+          672.6215416666666,
+          673.7215416666667
+        ],
+        [
+          673.7815416666667,
+          675.2015416666667
+        ],
+        [
+          676.0435833333333,
+          677.0235833333334
+        ],
+        [
+          677.0835833333333,
+          677.9435833333333
+        ],
+        [
+          678.0035833333334,
+          678.6635833333333
+        ],
+        [
+          678.8035833333333,
+          679.5835833333333
+        ],
+        [
+          679.6435833333334,
+          680.5035833333334
+        ],
+        [
+          680.8035833333333,
+          681.5035833333334
+        ],
+        [
+          681.6035833333334,
+          681.9035833333334
+        ],
+        [
+          682.6835833333333,
+          683.6635833333333
+        ],
+        [
+          683.7235833333333,
+          685.9035833333334
+        ]
+      ]
+    },
+    {
+      "speaker": "JHON",
+      "scene": "028",
+      "start": 686.5925416666666,
+      "end": 707.3878333333333,
+      "text": "Thank you, Ana. I appreciate how clearly you've explained the expectations. This conversation has helped me understand the role much better. Whatever happens, I'm glad we had the chance to speak. I look forward to hearing from you, and I hope you have a great rest of your day.",
+      "speech_intervals": [
+        [
+          687.1725416666667,
+          687.9925416666666
+        ],
+        [
+          688.5725416666667,
+          692.0725416666667
+        ],
+        [
+          692.1325416666666,
+          692.7925416666667
+        ],
+        [
+          693.3725416666666,
+          694.9925416666666
+        ],
+        [
+          695.0525416666667,
+          697.2325416666666
+        ],
+        [
+          698.5170416666667,
+          699.6170416666666
+        ],
+        [
+          699.7970416666667,
+          701.6970416666667
+        ],
+        [
+          702.2370416666666,
+          702.6170416666666
+        ],
+        [
+          702.7570416666667,
+          704.0570416666667
+        ],
+        [
+          704.5570416666667,
+          706.7770416666667
+        ]
+      ]
+    },
+    {
+      "speaker": "ANA",
+      "scene": "029",
+      "start": 707.5678333333333,
+      "end": 715.2986666666667,
+      "text": "Thank you, John. It was a pleasure meeting you. Take care, and enjoy the rest of your day.",
+      "speech_intervals": [
+        [
+          708.0678333333333,
+          709.0478333333333
+        ],
+        [
+          709.4678333333333,
+          709.6078333333332
+        ],
+        [
+          709.6678333333333,
+          709.9678333333333
+        ],
+        [
+          710.1078333333332,
+          711.3678333333332
+        ],
+        [
+          711.9478333333333,
+          712.2478333333332
+        ],
+        [
+          712.3078333333333,
+          714.7278333333333
+        ]
+      ]
+    }
+  ]
+}

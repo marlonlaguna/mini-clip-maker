@@ -1,0 +1,135 @@
+[TITULO]
+08. Present Perfect versus Past Simple | English B1–B2
+
+[MODO_VIDEO]
+stick
+
+[PORCENTAJE_MINIMO_STICK]
+100
+
+[PERMITIR_FONDOS_AUTOMATICOS]
+no
+
+[RESOLUCION]
+1920x1080
+
+[VOZ_QWEN]
+Vivian
+
+[MUSICA]
+none
+
+[USAR_EFECTOS_SONIDO]
+no
+
+[CAST]
+ANA = humanoids/ana_young_woman
+JHON = humanoids/jhon_young_man
+PAUL = humanoids/paul_old_man
+TOMY = humanoids/tomy_teenager
+
+[GUION]
+
+[ESCENA e08_intro | FONDO=office | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+Welcome to episode 8 of our English practice series. Today we are exploring present perfect versus past simple. Have you ever visited a place that changed your opinion? Here is our situation: I compares life experiences with a specific weekend trip. Welcome back. Today we're building confidence through clear examples and useful everyday situations. I'll explain the main patterns, point out a frequent mistake, and give you time to build your own sentence. You can listen first and repeat aloud the second time. Follow the yellow key phrases and the simple explanations in white.
+
+[TEXTO | CONTENIDO=TODAY'S TOPIC | X=0.50 | Y=0.10 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Present Perfect versus Past Simple. | X=0.50 | Y=0.21 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=42 | COLOR=#FFFFFF | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA e08_p1_a | FONDO=office | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+Let's build on that with a different example. Our next idea is life experience. Listen to this example: I have visited Rome twice. Present perfect connects an experience to the present without specifying an exact finished past time. Be careful with a common mistake: Avoid I have visited Rome yesterday; yesterday normally calls for past simple. Say the correct example aloud: I have visited Rome twice. Now let us test this idea before we continue.
+
+[TEXTO | CONTENIDO=Life Experience | X=0.50 | Y=0.10 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Present perfect connects an experience to the present without specifying an exact finished past time. | X=0.50 | Y=0.21 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=42 | COLOR=#FFFFFF | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA e08_p1_q | FONDO=office | CAMARA=closeup | OBJETIVO=PAUL]
+[PAUL | ACCION=speak_front | VOZ=Ryan | PAUSA=0.2]
+Ana, can I try? Ask someone whether they have ever travelled alone. I want to make my own sentence.
+
+[ESCENA e08_p1_r | FONDO=classroom | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+Absolutely. Pause for a moment and speak your answer aloud. Try to keep the meaning clear and use the pattern we just practiced. One correct model is: I have visited Rome twice. If your first attempt was different, check the meaning and try again. That is how confidence grows.
+
+[ESCENA e08_p2_a | FONDO=classroom | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+Now, here is a detail people often miss. Our next idea is finished time. Listen to this example: I visited Rome in 2022. Past simple fits a completed event tied to a finished time period. Be careful with a common mistake: Avoid switching to present perfect merely because the experience still matters. Say the correct example aloud: I visited Rome in 2022. Now let us test this idea before we continue.
+
+[TEXTO | CONTENIDO=Finished Time | X=0.50 | Y=0.10 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Past simple fits a completed event tied to a finished time period. | X=0.50 | Y=0.21 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=42 | COLOR=#FFFFFF | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA e08_p2_q | FONDO=office | CAMARA=closeup | OBJETIVO=PAUL]
+[PAUL | ACCION=speak_front | VOZ=Ryan | PAUSA=0.2]
+Ana, can I try? Tell me where you went last summer. I want to make my own sentence.
+
+[ESCENA e08_p2_r | FONDO=classroom | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+Absolutely. Pause for a moment and speak your answer aloud. Try to keep the meaning clear and use the pattern we just practiced. One correct model is: I visited Rome in 2022. If your first attempt was different, check the meaning and try again. That is how confidence grows.
+
+[ESCENA e08_p3_a | FONDO=classroom | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+Time for a practical test. Our next idea is unfinished period. Listen to this example: I have read three books this month. Present perfect can express results within a period that is still continuing. Be careful with a common mistake: If this month has ended, past simple may be more natural. Say the correct example aloud: I have read three books this month. Now let us test this idea before we continue.
+
+[TEXTO | CONTENIDO=Unfinished Period | X=0.50 | Y=0.10 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Present perfect can express results within a period that is still continuing. | X=0.50 | Y=0.21 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=42 | COLOR=#FFFFFF | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA e08_p3_q | FONDO=office | CAMARA=closeup | OBJETIVO=PAUL]
+[PAUL | ACCION=speak_front | VOZ=Ryan | PAUSA=0.2]
+Ana, can I try? Say something you have achieved this week. I want to make my own sentence.
+
+[ESCENA e08_p3_r | FONDO=classroom | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+Absolutely. Pause for a moment and speak your answer aloud. Try to keep the meaning clear and use the pattern we just practiced. One correct model is: I have read three books this month. If your first attempt was different, check the meaning and try again. That is how confidence grows.
+
+[ESCENA e08_p4_a | FONDO=office | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+Let's make this useful in a real conversation. Our next idea is already and yet. Listen to this example: I have already sent the email. Have you sent yours yet? Already often marks a result sooner than expected; yet often appears in questions and negatives. Be careful with a common mistake: Avoid treating yet as a past-tense marker. Say the correct example aloud: I have already sent the email. Have you sent yours yet? Now let us test this idea before we continue.
+
+[TEXTO | CONTENIDO=Already and Yet | X=0.50 | Y=0.10 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Already often marks a result sooner than expected; yet often appears in questions and negatives. | X=0.50 | Y=0.21 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=42 | COLOR=#FFFFFF | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA e08_p4_q | FONDO=office | CAMARA=closeup | OBJETIVO=PAUL]
+[PAUL | ACCION=speak_front | VOZ=Ryan | PAUSA=0.2]
+Ana, can I try? Ask whether a friend has finished a task. I want to make my own sentence.
+
+[ESCENA e08_p4_r | FONDO=classroom | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+Absolutely. Pause for a moment and speak your answer aloud. Try to keep the meaning clear and use the pattern we just practiced. One correct model is: I have already sent the email. Have you sent yours yet? If your first attempt was different, check the meaning and try again. That is how confidence grows.
+
+[ESCENA e08_p5_a | FONDO=classroom | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+The next contrast is especially helpful. Our next idea is been and gone. Listen to this example: She's been to Paris. She's gone to Paris. Been to often means she visited and returned; gone to suggests she is still there or on the way. Be careful with a common mistake: Do not use the two expressions interchangeably when her current location matters. Say the correct example aloud: She's been to Paris. She's gone to Paris. Now let us test this idea before we continue.
+
+[TEXTO | CONTENIDO=Been and Gone | X=0.50 | Y=0.10 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Been to often means she visited and returned; gone to suggests she is still there or on the way. | X=0.50 | Y=0.21 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=42 | COLOR=#FFFFFF | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA e08_p5_q | FONDO=office | CAMARA=closeup | OBJETIVO=PAUL]
+[PAUL | ACCION=speak_front | VOZ=Ryan | PAUSA=0.2]
+Ana, can I try? Explain the difference for a coworker. I want to make my own sentence.
+
+[ESCENA e08_p5_r | FONDO=classroom | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+Absolutely. Pause for a moment and speak your answer aloud. Try to keep the meaning clear and use the pattern we just practiced. One correct model is: She's been to Paris. She's gone to Paris. If your first attempt was different, check the meaning and try again. That is how confidence grows.
+
+[ESCENA e08_p6_a | FONDO=classroom | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+One more important piece of the puzzle. Our next idea is experience follow-up. Listen to this example: Have you tried sushi? Yes, I tried it last Saturday. Open with present perfect for general experience, then use past simple for a specific event. Be careful with a common mistake: Avoid sticking with present perfect when you give a definite past time. Say the correct example aloud: Have you tried sushi? Yes, I tried it last Saturday. Now let us test this idea before we continue.
+
+[TEXTO | CONTENIDO=Experience Follow-up | X=0.50 | Y=0.10 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Open with present perfect for general experience, then use past simple for a specific event. | X=0.50 | Y=0.21 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=42 | COLOR=#FFFFFF | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA e08_p6_q | FONDO=office | CAMARA=closeup | OBJETIVO=PAUL]
+[PAUL | ACCION=speak_front | VOZ=Ryan | PAUSA=0.2]
+Ana, can I try? Ask and answer your own travel question. I want to make my own sentence.
+
+[ESCENA e08_p6_r | FONDO=classroom | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+Absolutely. Pause for a moment and speak your answer aloud. Try to keep the meaning clear and use the pattern we just practiced. One correct model is: Have you tried sushi? Yes, I tried it last Saturday. If your first attempt was different, check the meaning and try again. That is how confidence grows.
+
+[ESCENA e08_recap | FONDO=office | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+Excellent work. We have covered six useful ideas today: life experience; finished time; unfinished period; already and yet; been and gone; experience follow-up. The real goal is not memorizing a definition and forgetting it tomorrow. It is hearing a sentence and understanding why the speaker chose those words. For your final challenge, record yourself explaining two examples from this episode, without looking at the screen. Then listen to your recording. Is the meaning clear? Did you include the key structure? You can watch again and compare your version with the examples. Thanks for learning with me. If this lesson helped, subscribe for the next episode, and tell me in the comments which example you want to practice in a real conversation. See you soon.
+
+[TEXTO | CONTENIDO=YOUR TURN | X=0.50 | Y=0.10 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Practice two examples aloud. | X=0.50 | Y=0.21 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=42 | COLOR=#FFFFFF | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]

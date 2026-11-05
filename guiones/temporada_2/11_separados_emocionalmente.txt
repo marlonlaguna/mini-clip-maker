@@ -1,0 +1,79 @@
+[TITULO]
+La cena de los hipócritas 11: Separados emocionalmente
+[MODO_VIDEO]
+stick
+[PORCENTAJE_MINIMO_STICK]
+100
+[PERMITIR_FONDOS_AUTOMATICOS]
+no
+[RESOLUCION]
+1080x1920
+[MUSICA]
+tense.mp3
+[VOLUMEN_MUSICA]
+0.045
+[USAR_EFECTOS_SONIDO]
+no
+[VOLUMEN_EFECTOS]
+0.20
+[MAX_EFECTOS_SONIDO]
+8
+[CAST]
+ANA = humanoids/ana_young_woman
+BRYAN = humanoids/el_bryan
+
+[GUION]
+[ESCENA 11_apertura | FONDO=cuarto_bryan | DURACION=1.5 | CAMARA=normal]
+[ANA | ACCION=idle | POSICION=1]
+
+[ESCENA 11_01 | FONDO=cuarto_bryan | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | PAUSA=0.15]
+¡¿Tu esposa?! ¡Bryan, yo no soy ninguna roba maridos!
+
+[ESCENA 11_02 | FONDO=cuarto_bryan | CAMARA=closeup | OBJETIVO=BRYAN]
+[BRYAN | ACCION=speak_front | PAUSA=0.15]
+Tranquila, mami. Nosotros ya estamos separados emocionalmente.
+
+[ESCENA 11_03 | FONDO=cuarto_bryan | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | PAUSA=0.15]
+¡Eso mismo decía Juan! ¡Qué asco me dan los hombres!
+
+[ESCENA 11_04 | FONDO=cuarto_bryan | CAMARA=closeup | OBJETIVO=BRYAN]
+[BRYAN | ACCION=speak_front | PAUSA=0.15]
+Si querés, te acompaño al rapidito. No hay problema.
+
+[ESCENA 11_05 | FONDO=cuarto_bryan | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | PAUSA=0.15]
+¡Esperate! Tampoco he dicho que me quiero ir. Explicate bien.
+
+[ESCENA 11_06 | FONDO=cuarto_bryan | CAMARA=closeup | OBJETIVO=BRYAN]
+[BRYAN | ACCION=speak_front | PAUSA=0.15]
+Vivimos juntos, pero el amor se terminó. Solo compartimos el cuarto.
+
+[ESCENA 11_07 | FONDO=cuarto_bryan | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | PAUSA=0.15]
+¿El mismo cuarto? ¡Eso suena bastante matrimonial, maje!
+
+[ESCENA 11_08 | FONDO=cuarto_bryan | CAMARA=closeup | OBJETIVO=BRYAN]
+[BRYAN | ACCION=speak_front | PAUSA=0.15]
+Es que alquilar otro sale caro. Vos sabés cómo está el país.
+
+[ESCENA 11_09 | FONDO=cuarto_bryan | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | PAUSA=0.15]
+Bueno... no voy a juzgar una situación que no conozco.
+
+[ESCENA 11_10 | FONDO=cuarto_bryan | CAMARA=closeup | OBJETIVO=BRYAN]
+[BRYAN | ACCION=speak_front | PAUSA=0.15]
+Esa es mi mami. Te prometo que sos especial.
+
+[ESCENA 11_11 | FONDO=cuarto_bryan | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | PAUSA=0.15]
+Solo me quedo por apoyo emocional. Y porque ya es tarde.
+
+[ESCENA 11_12 | FONDO=cuarto_bryan | CAMARA=closeup | OBJETIVO=BRYAN]
+[BRYAN | ACCION=speak_front | PAUSA=0.15]
+Pucha. Mi mujer acaba de escribir que regresa mañana temprano.
+
+[ESCENA 11_13 | FONDO=cuarto_bryan | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | PAUSA=0.15]
+¡¿Mañana?! ¡Entonces tenemos que hablar rapidito, Bryan!

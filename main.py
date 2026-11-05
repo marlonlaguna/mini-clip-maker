@@ -4,8 +4,6 @@ import json
 import unicodedata
 import subprocess
 import inspect
-import tempfile
-from contextvars import ContextVar
 from pathlib import Path
 
 from generar_guion import generar_guion
@@ -15,16 +13,9 @@ from generar_imagenes import generar_imagenes
 from generar_video import generar_video
 
 from stick_engine import generar_stick_scenes
-from guion_audio import formatear_guion_audio, limpiar_guion_audio
-from clip_logger import ClipRunLogger
-from guion_escenas import parse_cast, preparar_guion_visual
-from stick_engine.assets import AssetLibrary
-from instalar_actualizacion import retirar_archivos_obsoletos
 
 
 BASE_DIR = Path(__file__).resolve().parent
-retirar_archivos_obsoletos(BASE_DIR)
-_ACTIVE_CLIP_LOGGER = ContextVar("active_clip_logger", default=None)
 
 CLIPS_DIR = BASE_DIR / "clips"
 MUSICA_DIR = BASE_DIR / "musica"
@@ -146,30 +137,32 @@ def parsear_guion_configurado(
     texto: str
 ) -> dict:
 
-    # Acepta tanto [GUION] en su propia línea como [GUION] seguido de
-    # contenido en la misma línea.
-    texto = re.sub(
-        r"(?mi)^\[GUION\][ \t]+",
-        "[GUION]\n",
-        texto,
-        count=1,
+    # [GUION] contiene escenas, personajes y dialogos con sus propias
+    # etiquetas [ESCENA ...] y [PERSONAJE | ACCION=...]. Por tanto,
+    # NO debe procesarse con el parser de secciones globales.
+    marcador_guion = re.search(
+        r"(?im)^[ \t]*\[GUION\][ \t]*$",
+        texto
     )
+    if marcador_guion is None:
+        raise ValueError(
+            "El archivo no contiene la sección [GUION]."
+        )
 
-    # Las cabeceras de voz tienen un separador "|" y pertenecen al cuerpo
-    # de [GUION], no son secciones de configuración como [TITULO].
+    cabecera = texto[:marcador_guion.start()]
+    cuerpo_guion = texto[marcador_guion.end():].strip()
+    if not cuerpo_guion:
+        raise ValueError(
+            "La sección [GUION] está vacía. Agrega escenas y diálogos."
+        )
+
     patron = re.compile(
-        r"(?ms)^\[([^\]]+)\][ \t]*\n"
+        r"(?ms)^\[([^\]]+)\]\s*\n"
         r"(.*?)"
-        r"(?=^\[(?![^\]\n]*\|)[^\]]+\][ \t]*$|\Z)"
+        r"(?=^\[[^\]]+\]\s*$|\Z)"
     )
 
-    guion_match = re.search(r"(?mi)^\[GUION\][ \t]*(?:\r?\n|$)", texto)
-    if guion_match is None:
-        raise ValueError("El archivo no contiene la sección [GUION].")
-    # Solo la cabecera global se interpreta como configuración. ESCENA y
-    # [peter] dentro de GUION pertenecen al guion, incluso sin separador '|'.
-    cabecera = texto[:guion_match.start()]
-    secciones = {"GUION": texto[guion_match.end():].strip()}
+    secciones = {"GUION": cuerpo_guion}
     personajes = {}
 
     for match in patron.finditer(cabecera):
@@ -252,12 +245,6 @@ def parsear_guion_configurado(
         "MODO_VIDEO",
         MODO_VIDEO_DEFAULT
     ).lower()
-
-    voz_qwen = _valor_simple(
-        secciones,
-        "VOZ_QWEN",
-        "Ryan"
-    ) or "Ryan"
 
     if modo_video not in {
         "image",
@@ -422,7 +409,6 @@ def parsear_guion_configurado(
         "personajes": personajes,
         "cast": _valor_simple(secciones, "CAST", ""),
         "modo_video": modo_video,
-        "voz_qwen": voz_qwen,
         "porcentaje_minimo_stick": porcentaje_minimo_stick,
         "permitir_fondos_automaticos": permitir_fondos_automaticos,
         "usar_efectos_sonido": usar_efectos_sonido,
@@ -430,6 +416,7 @@ def parsear_guion_configurado(
         "max_efectos_sonido": max_efectos_sonido,
         "imagen_final": imagen_final,
         "duracion_imagen_final": duracion_imagen_final,
+        "subtitulos_karaoke": _valor_simple(secciones, "SUBTITULOS_KARAOKE", "no").strip().casefold() in {"si", "sí", "s", "yes", "true", "1"},
         "guion": secciones[
             "GUION"
         ].strip(),
@@ -481,21 +468,16 @@ def guardar_config(
             ""
         ),
 
-        "cast": config.get("cast", {}),
-
         "personajes": config.get(
             "personajes",
             {}
         ),
 
+        "cast": config.get("cast", ""),
+
         "modo_video": config.get(
             "modo_video",
             MODO_VIDEO_DEFAULT
-        ),
-
-        "voz_qwen": config.get(
-            "voz_qwen",
-            "Ryan"
         ),
 
         "porcentaje_minimo_stick": config.get(
@@ -528,6 +510,8 @@ def guardar_config(
             ""
         ),
 
+        "subtitulos_karaoke": bool(config.get("subtitulos_karaoke", False)),
+
         "duracion_imagen_final": config.get(
             "duracion_imagen_final",
             4.0
@@ -546,15 +530,35 @@ def guardar_config(
 
 def _llamar_generar_audio(
     ruta_guion: Path,
-    ruta_audio: Path,
-    voz_qwen: str = "Ryan",
+    ruta_audio: Path
 ):
-    return generar_audio(
-        ruta_guion=ruta_guion,
-        ruta_audio=ruta_audio,
-        voz=voz_qwen,
-    )
 
+    try:
+
+        firma = inspect.signature(
+            generar_audio
+        )
+
+        params = firma.parameters
+
+        if (
+            "ruta_guion" in params
+            and
+            "ruta_audio" in params
+        ):
+
+            return generar_audio(
+                ruta_guion=ruta_guion,
+                ruta_audio=ruta_audio
+            )
+
+    except Exception:
+        pass
+
+    return generar_audio(
+        ruta_guion,
+        ruta_audio
+    )
 
 
 def _llamar_generar_subtitulos(
@@ -595,35 +599,6 @@ def _generar_guion_prompt(
     prompt: str,
     duracion: int
 ) -> str:
-
-    # La implementación actual escribe el texto limpio en un archivo.
-    # Las etiquetas de voz se agregan localmente después de esa respuesta.
-    try:
-        parametros = inspect.signature(generar_guion).parameters
-    except (TypeError, ValueError):
-        parametros = {}
-
-    if "ruta_salida" in parametros:
-        with tempfile.TemporaryDirectory(prefix="mini-clip-guion-") as temporal:
-            ruta_temporal = Path(temporal) / "guion.txt"
-            resultado = generar_guion(
-                prompt_video=f"Título: {titulo}\n\n{prompt}",
-                duracion_segundos=duracion,
-                ruta_salida=ruta_temporal,
-            )
-            if isinstance(resultado, Path):
-                return resultado.read_text(encoding="utf-8").strip()
-            if isinstance(resultado, str):
-                try:
-                    ruta_generada = Path(resultado)
-                    if ruta_generada.is_file():
-                        return ruta_generada.read_text(encoding="utf-8").strip()
-                except OSError:
-                    pass
-                if ruta_temporal.is_file():
-                    return ruta_temporal.read_text(encoding="utf-8").strip()
-                return resultado.strip()
-            return ruta_temporal.read_text(encoding="utf-8").strip()
 
     intentos = [
 
@@ -728,7 +703,7 @@ def resolver_archivo_guion(
     )
 
 
-def _crear_clip_sin_log(
+def crear_clip(
     modo: str,
     titulo: str,
     contenido: str,
@@ -828,11 +803,10 @@ def _crear_clip_sin_log(
             "personajes":
                 {},
 
+            "cast": "",
+
             "modo_video":
                 MODO_VIDEO_DEFAULT,
-
-            "voz_qwen":
-                "Ryan",
 
             "porcentaje_minimo_stick":
                 70.0,
@@ -880,40 +854,9 @@ def _crear_clip_sin_log(
         exist_ok=True
     )
 
-    bitacora = _ACTIVE_CLIP_LOGGER.get()
-    try:
-        if (
-            bitacora is None
-            or bitacora.clip_dir.resolve() != ruta_clip.resolve()
-        ):
-            if bitacora is not None:
-                bitacora.finish("relocated")
-            bitacora = ClipRunLogger(
-                ruta_clip,
-                title=config.get("titulo", slug),
-                mode=modo,
-                input_value=contenido,
-                duration_target=(
-                    int(duracion_prompt)
-                    if duracion_prompt is not None
-                    else None
-                ),
-            )
-            _ACTIVE_CLIP_LOGGER.set(bitacora)
-        print(f"[LOG] Registro de generación: {bitacora.path.resolve()}")
-    except Exception as log_exc:
-        bitacora = None
-        _ACTIVE_CLIP_LOGGER.set(None)
-        print(f"[LOG] ERROR: no pude iniciar log.json: {log_exc}")
-
     ruta_guion = (
         ruta_clip
         / "guion.txt"
-    )
-
-    ruta_guion_limpio = (
-        ruta_clip
-        / "guion_limpio.txt"
     )
 
     ruta_config = (
@@ -946,45 +889,8 @@ def _crear_clip_sin_log(
         / "video.mp4"
     )
 
-    efectos_sonido = listar_efectos_sonido()
-    if config["modo_video"] in {"stick", "mixed"}:
-        assets = AssetLibrary()
-        cast = parse_cast(config.get("cast") or config.get("personajes", {}), assets)
-        if not cast:
-            raise ValueError("Los modos stick/mixed requieren [CAST], por ejemplo: peter = jhon")
-        config["personajes"] = cast
-        config["cast"] = cast
-        original = guion
-        guion, cambios = preparar_guion_visual(
-            guion, cast, assets,
-            list(efectos_sonido) if config.get("usar_efectos_sonido", True) else [],
-            config.get("max_efectos_sonido", 8),
-            modo_video=config["modo_video"],
-            porcentaje_minimo_stick=config.get("porcentaje_minimo_stick", 70),
-        )
-        ruta_clip.joinpath("guion_original.txt").write_text(original, encoding="utf-8")
-        if modo == "guion":
-            prefijo = re.split(r"(?mi)^\[GUION\]", texto, maxsplit=1)[0]
-        else:
-            prefijo = f"[TITULO]\n{config['titulo']}\n\n[MODO_VIDEO]\n{config['modo_video']}\n\n"
-        ruta_clip.joinpath("guion_adaptado.txt").write_text(prefijo + "[GUION]\n" + guion, encoding="utf-8")
-        ruta_clip.joinpath("cambios_recursos.json").write_text(json.dumps(cambios, ensure_ascii=False, indent=2), encoding="utf-8")
-
-    guion_limpio = limpiar_guion_audio(guion)
-    guion_audio = formatear_guion_audio(
-        guion,
-        voz_default=config.get("voz_qwen", "Ryan"),
-    )
-    config["guion"] = guion_limpio
-
-    # El archivo editable para locución lleva las etiquetas; las herramientas
-    # visuales reciben un archivo limpio para no ver instrucciones de audio.
     ruta_guion.write_text(
-        guion_audio,
-        encoding="utf-8"
-    )
-    ruta_guion_limpio.write_text(
-        guion_limpio,
+        guion.strip(),
         encoding="utf-8"
     )
 
@@ -1007,15 +913,10 @@ def _crear_clip_sin_log(
         "[MAIN] Generando audio..."
     )
 
-    ruta_audio.with_suffix(".timeline.json").unlink(missing_ok=True)
     _llamar_generar_audio(
         ruta_guion=ruta_guion,
-        ruta_audio=ruta_audio,
-        voz_qwen=config.get("voz_qwen", "Ryan"),
+        ruta_audio=ruta_audio
     )
-
-    timeline_path = ruta_audio.with_suffix(".timeline.json")
-    audio_timeline = json.loads(timeline_path.read_text(encoding="utf-8")) if timeline_path.is_file() else None
 
     duracion_real = (
         obtener_duracion_audio(
@@ -1042,21 +943,21 @@ def _crear_clip_sin_log(
         )
     )
 
-    segmentos_whisper = None
+    segmentos_subtitulos = None
 
     if ruta_segmentos.exists():
 
         try:
 
-            segmentos_whisper = json.loads(
+            segmentos_subtitulos = json.loads(
                 ruta_segmentos.read_text(
                     encoding="utf-8"
                 )
             )
 
             print(
-                f"[MAIN] Segmentos Whisper: "
-                f"{len(segmentos_whisper)}"
+                f"[MAIN] Segmentos del guion: "
+                f"{len(segmentos_subtitulos)}"
             )
 
         except Exception as exc:
@@ -1068,7 +969,7 @@ def _crear_clip_sin_log(
                 f"anterior. Detalle: {exc}"
             )
 
-            segmentos_whisper = None
+            segmentos_subtitulos = None
 
     efectos_sonido = listar_efectos_sonido()
 
@@ -1101,14 +1002,19 @@ def _crear_clip_sin_log(
         clips_stick = (
             generar_stick_scenes(
 
-                guion=guion,
+                # El worker Qwen recibe solo las escenas, pero el motor
+                # STICK necesita tambien la cabecera [CAST].
+                guion=(
+                    "[CAST]\n" + config["cast"].strip() + "\n\n[GUION]\n" + guion
+                    if config.get("cast", "").strip() else guion
+                ),
 
                 duracion_segundos=(
                     duracion_real
                 ),
 
                 segmentos=(
-                    segmentos_whisper
+                    segmentos_subtitulos
                 ),
 
                 ruta_clip=(
@@ -1176,12 +1082,7 @@ def _crear_clip_sin_log(
                         "max_efectos_sonido",
                         8
                     )
-                ),
-
-                personajes_config=(
-                    config.get("personajes", {})
-                ),
-                audio_timeline=audio_timeline,
+                )
             )
         )
 
@@ -1199,7 +1100,7 @@ def _crear_clip_sin_log(
 
         generar_imagenes(
             ruta_guion=(
-                ruta_guion_limpio
+                ruta_guion
             ),
 
             duracion_segundos=(
@@ -1264,66 +1165,6 @@ def _crear_clip_sin_log(
     )
 
     return ruta_video
-
-
-def crear_clip(
-    modo: str,
-    titulo: str,
-    contenido: str,
-    duracion_prompt=None,
-):
-    """Run clip generation and retain a per-folder snapshot for analysis."""
-    token = _ACTIVE_CLIP_LOGGER.set(None)
-    bitacora = None
-
-    # Abrir la bitácora desde el punto de entrada. Así queda registrada
-    # incluso una falla al generar el guion antes de preparar el clip.
-    titulo_log = titulo.strip() or Path(str(contenido)).stem or "clip"
-    ruta_log = CLIPS_DIR / slugify(titulo_log)
-
-    try:
-        bitacora = ClipRunLogger(
-            ruta_log,
-            title=titulo_log,
-            mode=modo,
-            input_value=contenido,
-            duration_target=(
-                int(duracion_prompt)
-                if duracion_prompt is not None
-                else None
-            ),
-        )
-        _ACTIVE_CLIP_LOGGER.set(bitacora)
-        print(f"[LOG] Registro de generación: {bitacora.path.resolve()}")
-
-        resultado = _crear_clip_sin_log(
-            modo=modo,
-            titulo=titulo,
-            contenido=contenido,
-            duracion_prompt=duracion_prompt,
-        )
-    except BaseException as exc:
-        bitacora = _ACTIVE_CLIP_LOGGER.get()
-        try:
-            if bitacora is not None:
-                bitacora.finish("failed", error=exc)
-                print(f"[LOG] Artefactos del fallo guardados en: {bitacora.path.resolve()}")
-        except Exception as log_exc:
-            print(f"[LOG] No pude completar log.json: {log_exc}")
-        raise
-    else:
-        bitacora = _ACTIVE_CLIP_LOGGER.get()
-        try:
-            if bitacora is not None:
-                bitacora.finish("completed")
-        except Exception as log_exc:
-            print(f"[LOG] No pude completar log.json: {log_exc}")
-        else:
-            if bitacora is not None:
-                print(f"[LOG] Artefactos guardados en: {bitacora.path.resolve()}")
-        return resultado
-    finally:
-        _ACTIVE_CLIP_LOGGER.reset(token)
 
 
 def mostrar_uso():

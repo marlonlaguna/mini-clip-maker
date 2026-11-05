@@ -5,9 +5,11 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 from .assets import AssetLibrary
+from .text_overlay import compose_overlay
 from .animation import actor_layout, resolve_facings, sprite_focus_bounds, sprite_sheet_scale
 from .utils import parse_color, clamp, smoothstep
 from .shots import normalize_shot, prepare_closeup, closeup_sample, portrait_layout, speech_sample
+from .camera import camera_state, world_size
 
 
 # ============================================================
@@ -128,6 +130,8 @@ class StickRenderer:
         # PERSONAJES
         # --------------------------------------------------------
 
+        text_overlay = compose_overlay(width, height, scene.get("text_overlays", [])) if scene.get("text_overlays") else None
+
         characters = list(
             scene.get(
                 "characters",
@@ -153,19 +157,9 @@ class StickRenderer:
         # BACKGROUND
         # --------------------------------------------------------
 
-        background = (
-            self.assets
-            .background(
-                scene["background"]
-            )
-            .resize(
-                (
-                    width,
-                    height
-                ),
-                Image.Resampling.LANCZOS
-            )
-        )
+        background_source = self.assets.background(scene["background"])
+        world_width, world_height = world_size(background_source.size, width, height)
+        background = background_source.resize((world_width, world_height), Image.Resampling.LANCZOS)
 
         count = len(
             characters
@@ -179,7 +173,7 @@ class StickRenderer:
 
         slots = self._slot_centers(
             count,
-            width
+            world_width
         )
 
         ground_y = int(
@@ -229,7 +223,8 @@ class StickRenderer:
         shot_character = shot["character"]
         if shot["target"] != "full_body" and not shot_character and prepared_characters:
             shot_character = prepared_characters[0]["spec"].get("id")
-        closeup = prepare_closeup(self.assets, prepared_characters, shot, shot_character)
+        closeup = prepare_closeup(self.assets, prepared_characters, shot, shot_character,
+                                  variant=scene.get("variant"))
 
         # --------------------------------------------------------
         # OUTPUT
@@ -325,6 +320,7 @@ class StickRenderer:
 
                 frame = background.copy()
                 camera_focus = None
+                target_rects = {}
                 portrait = closeup_sample(self.assets, closeup, t)
 
                 # -----------------------------------------------
@@ -338,7 +334,7 @@ class StickRenderer:
                     sample = speech_sample(self.assets, char_type, prepared["action_name"], spec, t)
                     frame_size = sample[0].size
                     x, y, aw, ah, actor_scale = actor_layout(
-                        spec, action, t, width, height, duration, slots[index], ground_y, scale, frame_size,
+                        spec, action, t, world_width, height, duration, slots[index], ground_y, scale, frame_size,
                     )
                     actor, focus_bounds = self._render_character(
                         char_type, prepared["action_name"], prepared["color"], t, actor_scale,
@@ -348,6 +344,7 @@ class StickRenderer:
                         sample=sample,
                     )
                     x, y = round(x), round(y)
+                    target_rects[spec.get("id")] = (x, y, aw, ah)
                     if detail_shot and focus_bounds:
                         left, top, right, bottom = focus_bounds
                         zoom = clamp(min(width * 0.78 / max(1, right-left), height * 0.58 / max(1, bottom-top)), 1, 5)
@@ -358,7 +355,7 @@ class StickRenderer:
                     if spec.get("emotion") and not replaced:
                         self._draw_emotion(
                             frame=frame, emotion_name=str(spec["emotion"]), actor_x=x, actor_y=y,
-                            actor_width=actor.width, actor_scale=actor_scale, frame_width=width,
+                            actor_width=actor.width, actor_scale=actor_scale, frame_width=world_width,
                         )
 
                 # -----------------------------------------------
@@ -381,24 +378,34 @@ class StickRenderer:
                             frame=frame,
                             obj=obj,
                             t=t,
-                            width=width,
+                            width=world_width,
                             height=height,
                             scene_duration=duration
                         )
 
-                if camera_focus:
+                camera = scene.get("camera", {})
+                if camera.get("mode", "normal") != "normal":
+                    center_x, center_y, zoom = camera_state(
+                        camera, t, duration, world_width, world_height, width, height, target_rects,
+                    )
+                elif camera_focus:
                     center_x, center_y, zoom = camera_focus
+                else:
+                    center_x, center_y, zoom = camera_state(
+                        camera, t, duration, world_width, world_height, width, height, target_rects,
+                    )
+                if zoom is not None:
                     crop_width = width / zoom
                     crop_height = height / zoom
                     center_x = clamp(
                         center_x,
                         crop_width / 2.0,
-                        width - crop_width / 2.0,
+                        world_width - crop_width / 2.0,
                     )
                     center_y = clamp(
                         center_y,
                         crop_height / 2.0,
-                        height - crop_height / 2.0,
+                        world_height - crop_height / 2.0,
                     )
                     frame = frame.crop((
                         center_x - crop_width / 2.0,
@@ -418,6 +425,9 @@ class StickRenderer:
                     frame.alpha_composite(image, (round(x), round(y)))
                     if spec.get("emotion"):
                         self._draw_emotion(frame, str(spec["emotion"]), x, y, w, w / 454.0, width)
+
+                if text_overlay is not None:
+                    frame.alpha_composite(text_overlay)
 
                 proc.stdin.write(
                     frame.tobytes()

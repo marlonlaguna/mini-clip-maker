@@ -27,7 +27,7 @@
       "mode": "hold"
     },
     "cry": {
-      "mode": "hold"
+      "mode": "loop"
     },
     "dancing": {
       "mode": "hold"

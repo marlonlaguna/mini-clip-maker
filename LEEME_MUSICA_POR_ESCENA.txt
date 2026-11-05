@@ -1,0 +1,31 @@
+MUSICA POR ESCENA - MINI CLIP MAKER
+====================================
+
+Copiar el contenido de este paquete sobre la raíz de Mini Clip Maker.
+
+La sección global sigue igual y es la música inicial:
+
+[MUSICA]
+misterius.mp3
+
+[VOLUMEN_MUSICA]
+0.04
+
+Para cambiarla desde el inicio de una escena, usar MUSICA dentro del encabezado:
+
+[ESCENA pelea | FONDO=honduras_house | MUSICA=tension.mp3]
+
+El nuevo archivo debe existir en la carpeta musica/.
+
+Para ajustar únicamente el volumen de esa pista:
+
+[ESCENA pelea | FONDO=honduras_house | MUSICA=tension.mp3 | VOLUMEN_MUSICA=0.07]
+
+Para detener la música desde esa escena:
+
+[ESCENA silencio | FONDO=hospital_escuela | MUSICA=none | DURACION=1.5]
+
+Si una escena no declara MUSICA, conserva la pista anterior.
+Cada cambio comienza desde el inicio de la nueva canción y aplica un fundido
+corto para evitar cortes bruscos. Los guiones viejos, sin MUSICA por escena,
+siguen usando la música global sin cambios.

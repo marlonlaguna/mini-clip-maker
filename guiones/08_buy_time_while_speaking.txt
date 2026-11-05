@@ -1,0 +1,46 @@
+[TITULO]
+What to Say When You Need Time to Think in English
+
+[MODO_VIDEO]
+stick
+
+[PORCENTAJE_MINIMO_STICK]
+100
+
+[PERMITIR_FONDOS_AUTOMATICOS]
+no
+
+[RESOLUCION]
+1080x1920
+
+[MUSICA]
+none
+
+[USAR_EFECTOS_SONIDO]
+no
+
+[CAST]
+ANA = humanoids/ana_young_woman
+JHON = humanoids/jhon_young_man
+
+[GUION]
+
+[ESCENA 001_hook | FONDO=office | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.25]
+Need time to think in English? Don’t panic or say “umm” ten times.
+
+[ESCENA 002_phrase_one | FONDO=office | CAMARA=closeup | OBJETIVO=JHON]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.25]
+Use: “That’s a good question. Let me think for a moment.”
+
+[ESCENA 003_phrase_two | FONDO=office | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.25]
+Or say, “Let me make sure I understand.” It gives you time and keeps the conversation moving.
+
+[ESCENA 004_explain | FONDO=office | CAMARA=closeup | OBJETIVO=JHON]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.25]
+You don’t need perfect English. You need useful phrases ready when you need them.
+
+[ESCENA 005_subscribe | FONDO=office | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.25]
+Follow for more short lessons that build real speaking confidence.

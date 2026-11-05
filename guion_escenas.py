@@ -13,9 +13,16 @@ import re
 HEADER = re.compile(r"^\[(.*)\]\s*(.*)$")
 SCENE = re.compile(r"(?mi)^\[ESCENA(?:\s|\||\])")
 NARRATORS = {"narrador", "narrator", "narracion", "voz_en_off"}
-SCENE_FIELDS = {"FONDO", "SFX", "DURACION", "PLANO", "TIPO", "PROMPT", "OBJETOS"}
+
+SCENE_FIELDS = {"FONDO", "SFX", "DURACION", "PLANO", "CAMARA", "OBJETIVO", "VARIANTE", "TIPO", "PROMPT", "OBJETOS"}
 ACTOR_FIELDS = {"ACCION", "MIRA", "POSICION", "EMOCION", "ESCALA", "X", "Y",
                 "MOVIMIENTO", "VELOCIDAD", "VOZ", "INSTRUCCION", "PAUSA"}
+
+
+def validate_text_overlay(fields):
+    """Importación diferida para evitar el ciclo guion_escenas -> stick_engine -> storyboard."""
+    from stick_engine.text_overlay import validate_text_overlay as _validate
+    return _validate(fields)
 
 
 def number(value, label, minimum=0.0):
@@ -26,6 +33,16 @@ def number(value, label, minimum=0.0):
     if not math.isfinite(result) or result < minimum:
         raise ValueError(f"{label} debe ser finito y >= {minimum}")
     return result
+
+
+def visual_variant(value):
+    """Nombre seguro de una variante visual opcional de primer plano."""
+    name = str(value or "").strip().lower()
+    if not name:
+        return ""
+    if not re.fullmatch(r"[a-z][a-z0-9_]*", name):
+        raise ValueError("VARIANTE usa letras minúsculas, números y _: por ejemplo hospital o golpeado")
+    return name
 
 
 def split_header(value):
@@ -102,6 +119,12 @@ def parse_scenes(text):
                 scene = {"id": sid, "fields": fields, "entries": []}
                 scenes.append(scene)
                 entry = None
+            elif name.upper() == "TEXTO":
+                if scene is None:
+                    raise ValueError("TEXTO debe declararse dentro de una ESCENA")
+                validate_text_overlay(fields)
+                scene.setdefault("texts", []).append(fields)
+                entry = None
             else:
                 if scene is None:
                     raise ValueError("Las intervenciones deben estar dentro de [ESCENA ...]")
@@ -131,6 +154,9 @@ def serialize_scenes(scenes):
             lines.append(f"[{entry['speaker']}{fields}]")
             if entry["text"]:
                 lines.append(entry["text"])
+        for overlay in scene.get("texts", []):
+            fields = "".join(f" | {k}={v}" for k, v in overlay.items())
+            lines.append(f"[TEXTO{fields}]")
         lines.append("")
     return "\n".join(lines).strip() + "\n"
 
@@ -219,12 +245,15 @@ def scene_characters(scene, cast, assets):
 
 
 def validate_scenes(scenes, cast, assets, sounds=None, validate_resources=True, max_sfx=8):
+    from stick_engine.camera import normalize_camera
     if not scenes:
         raise ValueError("El guion no tiene escenas")
     total_sfx = 0
     for scene in scenes:
         fields = scene["fields"]
         scene_characters(scene, cast, assets)
+        for overlay in scene.get("texts", []):
+            validate_text_overlay(overlay)
         if fields.get("TIPO", "stick").lower() not in {"stick", "illustration"}:
             raise ValueError("TIPO debe ser stick o illustration")
         objects = json.loads(fields.get("OBJETOS", "[]"))
@@ -244,6 +273,16 @@ def validate_scenes(scenes, cast, assets, sounds=None, validate_resources=True, 
                 raise ValueError(f"Escena {scene['id']}: el personaje del PLANO no está presente: {name}")
         elif shot != "full_body":
             raise ValueError("PLANO usa face:peter, head:peter, torso:peter o full_body")
+        camera = normalize_camera({"mode": fields.get("CAMARA", "normal"), "target": fields.get("OBJETIVO", "")})
+        if camera["mode"] in {"seguimiento", "closeup", "contrapicado", "zoom_in"}:
+            if not camera["target"]:
+                raise ValueError(f"Escena {scene['id']}: CAMARA={camera['mode']} requiere OBJETIVO=personaje")
+            if camera["target"] not in {c["id"] for c in scene_characters(scene, cast, assets)}:
+                raise ValueError(f"Escena {scene['id']}: OBJETIVO no está presente: {camera['target']}")
+        variant = visual_variant(fields.get("VARIANTE", ""))
+        is_portrait = target in {"face", "head"} or camera["mode"] == "closeup"
+        if variant and not is_portrait:
+            raise ValueError(f"Escena {scene['id']}: VARIANTE requiere PLANO=face:personaje o CAMARA=closeup")
         for entry in scene["entries"]:
             if "PAUSA" in entry["fields"]:
                 pause = number(entry["fields"]["PAUSA"], "PAUSA")
@@ -283,6 +322,14 @@ def preparar_guion_visual(guion, cast, assets, efectos_disponibles, max_efectos=
     if modo_video != "mixed" and any(s["fields"].get("TIPO") == "illustration" for s in original):
         raise ValueError("TIPO=illustration solo está disponible en modo mixed")
     auto_mixed = {s["id"] for s in original if "TIPO" not in s["fields"] and "PROMPT" not in s["fields"]} if modo_video == "mixed" else set()
+
+    # Do not ask an LLM to rewrite already valid, fully specified scripts.
+    # This prevents truncation and broken headings in long educational episodes.
+    if modo_video != "mixed" and all(scene["fields"].get("FONDO") for scene in original):
+        validate_scenes(original, cast, assets, efectos_disponibles, max_sfx=max_efectos)
+        print("[GUION] Fondos y recursos validados. Se conserva el guion sin adaptacion IA.")
+        return serialize_scenes(original), []
+
     if not assets.backgrounds():
         raise ValueError("No hay fondos disponibles; añade PNG a assets/backgrounds")
     resources = {**assets.compact_catalog(cast.values()), "cast_fijo": cast,
@@ -335,6 +382,7 @@ def storyboard_from_script(guion, cast, assets, duration, width, height, fps, ti
                            sounds=None, max_sfx=8, modo_video="stick", minimum_stick=70):
     from stick_engine.animation import resolve_facings
     from stick_engine.shots import SHOT_TARGETS, normalize_shot
+    from stick_engine.camera import normalize_camera
     scenes = parse_scenes(guion)
     validate_scenes(scenes, cast, assets, sounds, max_sfx=max_sfx)
     times = {str(s["id"]): s for s in (timeline or {}).get("scenes", [])}
@@ -370,6 +418,10 @@ def storyboard_from_script(guion, cast, assets, duration, width, height, fps, ti
                         [[max(0.0, float(a) - render_start), min(count / float(fps), float(b) - render_start)]
                          for a, b in intervals if float(b) > render_start and float(a) < render_start + count / float(fps)])
         target, _, name = fields.get("PLANO", "full_body").partition(":")
+        camera = normalize_camera({"mode": fields.get("CAMARA", "normal"), "target": fields.get("OBJETIVO", "")})
+        # closeup es el atajo cinematográfico de PLANO=face:personaje.
+        if camera["mode"] == "closeup":
+            target, name = "face", camera["target"]
         if target not in SHOT_TARGETS:
             raise ValueError(f"PLANO inválido: {target}")
         kind = fields.get("TIPO", "stick").lower()
@@ -382,8 +434,10 @@ def storyboard_from_script(guion, cast, assets, duration, width, height, fps, ti
                        "duration": count / float(fps), "timeline_duration": end - start,
                        "width": width, "height": height, "fps": fps,
                        "scene_type": kind, "background_mode": "asset", "background": fields["FONDO"],
-                       "fallback_background": fields["FONDO"], "characters": chars, "objects": objects,
+                       "fallback_background": fields["FONDO"], "characters": chars, "objects": objects, "text_overlays": scene.get("texts", []),
                        "shot": normalize_shot({"target": target, "character": name.strip()}),
+                       "camera": camera,
+                       "variant": visual_variant(fields.get("VARIANTE", "")) or None,
                        "narration": "\n".join(e["text"] for e in scene["entries"] if e["text"]),
                        "illustration_prompt": fields.get("PROMPT", ""),
                        "sound_effects": [{**s, "time": min(s["time"], max(0, count / fps - 0.05))} for s in parse_sfx(fields.get("SFX", ""))]})

@@ -20,6 +20,7 @@ from guion_escenas import (parse_cast, parse_scenes, serialize_scenes, preparar_
                           storyboard_from_script, explicit_script, validate_scenes)
 from guion_audio import parsear_bloques_audio, limpiar_guion_audio, formatear_guion_audio
 from audio_timeline import assemble_audio
+from stick_engine.camera import camera_state, normalize_camera, world_size
 
 
 def strip(path, count=3):
@@ -35,6 +36,7 @@ def assets(tmp_path):
     folder = base / "characters" / "humanoids" / "hero"
     folder.mkdir(parents=True)
     config = {"defaults": {"fps": 13}, "actions": {"idle": {"mode": "loop"},
+        "speak_front": {"mode": "loop"},
         "walk": {"mode": "loop", "movement": {"direction": "facing", "speed": 26}},
         "fall": {"mode": "hold"}, "point": {"mode": "once"}}}
     (folder.parent / "actions.json").write_text(json.dumps(config))
@@ -117,6 +119,38 @@ def test_explicit_orientation_and_actual_positions():
     chars = [{"position":1,"x":.8},{"position":2,"x":.2}]
     assert [c["facing"] for c in resolve_facings(chars)] == ["left","right"]
     assert resolve_facings([{"position":1,"facing":"left"}])[0]["facing"] == "left"
+
+
+def test_camera_modes_panorama_and_script_shortcuts(assets):
+    assert world_size((2880, 1920), 1080, 1920) == (2880, 1920)
+    assert world_size((1080, 1920), 1080, 1920) == (1080, 1920)
+    start = camera_state("panoramica", 0, 4, 2880, 1920, 1080, 1920)
+    end = camera_state("panoramica", 4, 4, 2880, 1920, 1080, 1920)
+    assert start[0] == 540 and end[0] == 2340
+    target = {"peter": (1800, 900, 200, 500)}
+    assert camera_state({"mode":"seguimiento", "target":"peter"}, 1, 4, 2880, 1920, 1080, 1920, target)[0] > 1500
+    assert camera_state({"mode":"zoom_in", "target":"peter"}, 4, 4, 2880, 1920, 1080, 1920, target)[2] > 1
+    assert normalize_camera("closeup")["mode"] == "closeup"
+    cast = parse_cast("peter=hero", assets)
+    script = "[ESCENA 1 | FONDO=room | DURACION=1 | CAMARA=closeup | OBJETIVO=peter]\n[peter | ACCION=idle]\n"
+    board = storyboard_from_script(script, cast, assets, 1, 320, 568, 30)
+    scene = board["storyboard"][0]
+    assert scene["camera"] == {"mode": "closeup", "target": "peter"}
+    assert scene["shot"] == {"target": "face", "character": "peter"}
+
+
+def test_script_selects_an_optional_closeup_variant(assets):
+    folder = assets._character_dir("hero")
+    Image.new("RGBA", (1024, 1024), "#abc123").save(folder / "idle_closeup_hospital@1024x1024.png")
+    Image.new("RGBA", (1024 * 2, 1024), "#123abc").save(folder / "speak_front_closeup_hospital@1024x1024.png")
+    assets.clear_cache()
+    assert assets.closeup_action("hero", "idle", variant="hospital") == "idle_closeup_hospital"
+    assert assets.closeup_action("hero", "speak_front", variant="hospital") == "speak_front_closeup_hospital"
+    cast = parse_cast("peter=hero", assets)
+    script = ("[ESCENA 1 | FONDO=room | DURACION=1 | CAMARA=closeup | OBJETIVO=peter | VARIANTE=hospital]\\n"
+              "[peter | ACCION=idle]\\n")
+    scene = storyboard_from_script(script, cast, assets, 1, 320, 568, 30)["storyboard"][0]
+    assert scene["variant"] == "hospital"
 
 
 def test_motion_is_independent_of_frame_rate(assets):

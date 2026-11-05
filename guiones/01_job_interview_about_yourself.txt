@@ -1,0 +1,46 @@
+[TITULO]
+Can You Answer This Interview Question in English?
+
+[MODO_VIDEO]
+stick
+
+[PORCENTAJE_MINIMO_STICK]
+100
+
+[PERMITIR_FONDOS_AUTOMATICOS]
+no
+
+[RESOLUCION]
+1080x1920
+
+[MUSICA]
+none
+
+[USAR_EFECTOS_SONIDO]
+no
+
+[CAST]
+ANA = humanoids/ana_young_woman
+JHON = humanoids/jhon_young_man
+
+[GUION]
+
+[ESCENA 001_hook | FONDO=office | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.25]
+Could you pass a job interview in English without memorizing a perfect answer? Try this.
+
+[ESCENA 002_structure | FONDO=office | CAMARA=closeup | OBJETIVO=JHON]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.25]
+Use a simple structure: your role, your strongest skill, and one result.
+
+[ESCENA 003_example | FONDO=office | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.25]
+For example: I’m a backend developer. I build reliable APIs, and recently I improved response times.
+
+[ESCENA 004_payoff | FONDO=office | CAMARA=closeup | OBJETIVO=JHON]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.25]
+Clear, specific, and honest. That’s stronger than listing every technology you’ve ever touched.
+
+[ESCENA 005_subscribe | FONDO=office | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.25]
+Practice your answer out loud, then subscribe for more job interview English challenges.

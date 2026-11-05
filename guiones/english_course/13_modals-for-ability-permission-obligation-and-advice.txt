@@ -1,0 +1,135 @@
+[TITULO]
+13. Modals for Ability, Permission, Obligation and Advice | English B1–B2
+
+[MODO_VIDEO]
+stick
+
+[PORCENTAJE_MINIMO_STICK]
+100
+
+[PERMITIR_FONDOS_AUTOMATICOS]
+no
+
+[RESOLUCION]
+1920x1080
+
+[VOZ_QWEN]
+Vivian
+
+[MUSICA]
+none
+
+[USAR_EFECTOS_SONIDO]
+no
+
+[CAST]
+ANA = humanoids/ana_young_woman
+JHON = humanoids/jhon_young_man
+PAUL = humanoids/paul_old_man
+TOMY = humanoids/tomy_teenager
+
+[GUION]
+
+[ESCENA e13_intro | FONDO=office | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+Welcome to episode 13 of our English practice series. Today we are exploring modals for ability, permission, obligation and advice. Small modal verbs can make a request polite or a rule strict. Here is our situation: I coaches a new volunteer on a busy first day. Imagine you're explaining this idea to a friend over coffee. We are not memorizing random words today. We are learning how a sentence changes its message. I will show you a real example, explain the choice, and give you a small challenge. Pause the video if you want more time to answer. Follow the yellow key phrases and the simple explanations in white.
+
+[TEXTO | CONTENIDO=TODAY'S TOPIC | X=0.50 | Y=0.10 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Modals for Ability, Permission, Obligation and Advice. | X=0.50 | Y=0.21 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=42 | COLOR=#FFFFFF | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA e13_p1_a | FONDO=office | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+Let's build on that with a different example. Our next idea is ability. Listen to this example: I can swim. I could swim when I was six. Can describes present ability and could can describe general past ability. Be careful with a common mistake: Avoid can to swim; modals take the base verb. Say the correct example aloud: I can swim. I could swim when I was six. Now let us test this idea before we continue.
+
+[TEXTO | CONTENIDO=Ability | X=0.50 | Y=0.10 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Can describes present ability and could can describe general past ability. | X=0.50 | Y=0.21 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=42 | COLOR=#FFFFFF | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA e13_p1_q | FONDO=office | CAMARA=closeup | OBJETIVO=JHON]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.2]
+Ana, can I try? Name one skill you can do well. I want to make my own sentence.
+
+[ESCENA e13_p1_r | FONDO=classroom | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+Absolutely. Pause for a moment and speak your answer aloud. Try to keep the meaning clear and use the pattern we just practiced. One correct model is: I can swim. I could swim when I was six. If your first attempt was different, check the meaning and try again. That is how confidence grows.
+
+[ESCENA e13_p2_a | FONDO=classroom | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+Now, here is a detail people often miss. Our next idea is permission. Listen to this example: May I leave early? Could I ask a question? May and could often sound polite when asking permission. Be careful with a common mistake: Do not assume could always means past ability. Say the correct example aloud: May I leave early? Could I ask a question? Now let us test this idea before we continue.
+
+[TEXTO | CONTENIDO=Permission | X=0.50 | Y=0.10 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=May and could often sound polite when asking permission. | X=0.50 | Y=0.21 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=42 | COLOR=#FFFFFF | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA e13_p2_q | FONDO=office | CAMARA=closeup | OBJETIVO=JHON]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.2]
+Ana, can I try? Make a respectful request. I want to make my own sentence.
+
+[ESCENA e13_p2_r | FONDO=classroom | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+Absolutely. Pause for a moment and speak your answer aloud. Try to keep the meaning clear and use the pattern we just practiced. One correct model is: May I leave early? Could I ask a question? If your first attempt was different, check the meaning and try again. That is how confidence grows.
+
+[ESCENA e13_p3_a | FONDO=classroom | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+Time for a practical test. Our next idea is obligation. Listen to this example: You must wear a badge. You have to sign in. Must and have to often express obligation, with differences in emphasis and source. Be careful with a common mistake: Avoid adding to after must. Say the correct example aloud: You must wear a badge. You have to sign in. Now let us test this idea before we continue.
+
+[TEXTO | CONTENIDO=Obligation | X=0.50 | Y=0.10 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Must and have to often express obligation, with differences in emphasis and source. | X=0.50 | Y=0.21 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=42 | COLOR=#FFFFFF | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA e13_p3_q | FONDO=office | CAMARA=closeup | OBJETIVO=JHON]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.2]
+Ana, can I try? Explain a rule in a library. I want to make my own sentence.
+
+[ESCENA e13_p3_r | FONDO=classroom | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+Absolutely. Pause for a moment and speak your answer aloud. Try to keep the meaning clear and use the pattern we just practiced. One correct model is: You must wear a badge. You have to sign in. If your first attempt was different, check the meaning and try again. That is how confidence grows.
+
+[ESCENA e13_p4_a | FONDO=office | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+Let's make this useful in a real conversation. Our next idea is prohibition. Listen to this example: You mustn't enter this room. Mustn't means prohibited, not simply unnecessary. Be careful with a common mistake: Don't confuse mustn't with don't have to. Say the correct example aloud: You mustn't enter this room. Now let us test this idea before we continue.
+
+[TEXTO | CONTENIDO=Prohibition | X=0.50 | Y=0.10 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Mustn't means prohibited, not simply unnecessary. | X=0.50 | Y=0.21 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=42 | COLOR=#FFFFFF | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA e13_p4_q | FONDO=office | CAMARA=closeup | OBJETIVO=JHON]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.2]
+Ana, can I try? Explain something forbidden at an airport. I want to make my own sentence.
+
+[ESCENA e13_p4_r | FONDO=classroom | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+Absolutely. Pause for a moment and speak your answer aloud. Try to keep the meaning clear and use the pattern we just practiced. One correct model is: You mustn't enter this room. If your first attempt was different, check the meaning and try again. That is how confidence grows.
+
+[ESCENA e13_p5_a | FONDO=classroom | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+The next contrast is especially helpful. Our next idea is no obligation. Listen to this example: You don't have to bring a laptop. Don't have to means there is no requirement, but you still may choose to do it. Be careful with a common mistake: Avoid translating it as must not. Say the correct example aloud: You don't have to bring a laptop. Now let us test this idea before we continue.
+
+[TEXTO | CONTENIDO=No Obligation | X=0.50 | Y=0.10 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Don't have to means there is no requirement, but you still may choose to do it. | X=0.50 | Y=0.21 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=42 | COLOR=#FFFFFF | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA e13_p5_q | FONDO=office | CAMARA=closeup | OBJETIVO=JHON]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.2]
+Ana, can I try? Tell a volunteer what is optional. I want to make my own sentence.
+
+[ESCENA e13_p5_r | FONDO=classroom | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+Absolutely. Pause for a moment and speak your answer aloud. Try to keep the meaning clear and use the pattern we just practiced. One correct model is: You don't have to bring a laptop. If your first attempt was different, check the meaning and try again. That is how confidence grows.
+
+[ESCENA e13_p6_a | FONDO=classroom | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+One more important piece of the puzzle. Our next idea is advice. Listen to this example: You should rest. You ought to drink water. Should and ought to give recommendations rather than strict commands. Be careful with a common mistake: Avoid should to rest; use should plus base verb. Say the correct example aloud: You should rest. You ought to drink water. Now let us test this idea before we continue.
+
+[TEXTO | CONTENIDO=Advice | X=0.50 | Y=0.10 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Should and ought to give recommendations rather than strict commands. | X=0.50 | Y=0.21 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=42 | COLOR=#FFFFFF | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA e13_p6_q | FONDO=office | CAMARA=closeup | OBJETIVO=JHON]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.2]
+Ana, can I try? Give a friend gentle advice. I want to make my own sentence.
+
+[ESCENA e13_p6_r | FONDO=classroom | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+Absolutely. Pause for a moment and speak your answer aloud. Try to keep the meaning clear and use the pattern we just practiced. One correct model is: You should rest. You ought to drink water. If your first attempt was different, check the meaning and try again. That is how confidence grows.
+
+[ESCENA e13_recap | FONDO=office | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+Excellent work. We have covered six useful ideas today: ability; permission; obligation; prohibition; no obligation; advice. The real goal is not memorizing a definition and forgetting it tomorrow. It is hearing a sentence and understanding why the speaker chose those words. For your final challenge, record yourself explaining two examples from this episode, without looking at the screen. Then listen to your recording. Is the meaning clear? Did you include the key structure? You can watch again and compare your version with the examples. Thanks for learning with me. If this lesson helped, subscribe for the next episode, and tell me in the comments which example you want to practice in a real conversation. See you soon.
+
+[TEXTO | CONTENIDO=YOUR TURN | X=0.50 | Y=0.10 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Practice two examples aloud. | X=0.50 | Y=0.21 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=42 | COLOR=#FFFFFF | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]

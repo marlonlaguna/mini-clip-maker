@@ -7,9 +7,11 @@ import moderngl
 from PIL import Image, ImageDraw, ImageFont
 
 from .assets import AssetLibrary
+from .text_overlay import compose_overlay
 from .animation import actor_layout, resolve_facings, sprite_focus_bounds, sprite_sheet_scale
 from .utils import clamp, parse_color, smoothstep
 from .shots import normalize_shot, prepare_closeup, closeup_sample, portrait_layout, speech_sample
+from .camera import camera_state, world_size
 
 
 # 1.0 = resolución nativa.
@@ -259,6 +261,9 @@ class StickRendererGPU:
             )
         )
 
+        overlay_image = compose_overlay(width, height, scene.get("text_overlays", [])) if scene.get("text_overlays") else None
+        overlay_texture = self._pil_to_texture(overlay_image) if overlay_image is not None else None
+
         characters = list(
             scene.get(
                 "characters",
@@ -282,6 +287,9 @@ class StickRendererGPU:
         )
         characters = resolve_facings(characters)
 
+        background_image = self.assets.background(scene["background"])
+        world_width, world_height = world_size(background_image.size, width, height)
+
         count = len(
             characters
         )
@@ -297,7 +305,7 @@ class StickRendererGPU:
         slots = (
             self._slot_centers(
                 count,
-                width
+                world_width
             )
         )
 
@@ -363,7 +371,8 @@ class StickRendererGPU:
         shot_character = shot["character"]
         if shot["target"] != "full_body" and not shot_character and prepared_characters:
             shot_character = prepared_characters[0]["spec"].get("id")
-        closeup = prepare_closeup(self.assets, prepared_characters, shot, shot_character)
+        closeup = prepare_closeup(self.assets, prepared_characters, shot, shot_character,
+                                  variant=scene.get("variant"))
         base_actor_scale = actor_scale
 
         # --------------------------------------------------------
@@ -544,11 +553,21 @@ class StickRendererGPU:
                 )
 
                 camera_center = (
-                    width / 2.0,
+                    world_width / 2.0,
                     height / 2.0,
                 )
                 camera_zoom = 1.0
                 portrait = closeup_sample(self.assets, closeup, t)
+                target_rects = {}
+
+                for prepared in prepared_characters:
+                    spec, action, char_type = prepared["spec"], prepared["action"], prepared["char_type"]
+                    sprite = speech_sample(self.assets, char_type, prepared["action_name"], spec, t)[0]
+                    x, y, aw, ah, _ = actor_layout(
+                        spec, action, t, world_width, height, duration, slots[prepared["index"]], ground_y,
+                        base_actor_scale, sprite.size,
+                    )
+                    target_rects[spec.get("id")] = (x, y, aw, ah)
 
                 if shot["target"] != "full_body":
                     target = next((item for item in prepared_characters if item["spec"].get("id") == shot_character), None)
@@ -556,7 +575,7 @@ class StickRendererGPU:
                         spec, action, char_type = target["spec"], target["action"], target["char_type"]
                         sprite, effective = speech_sample(self.assets, char_type, target["action_name"], spec, t)
                         x, y, aw, ah, actor_scale = actor_layout(
-                            spec, action, t, width, height, duration, slots[target["index"]], ground_y,
+                            spec, action, t, world_width, height, duration, slots[target["index"]], ground_y,
                             base_actor_scale, sprite.size,
                         )
                         focus = sprite_focus_bounds(shot["target"], sprite.width, sprite.height, image=sprite, view=effective["view"])
@@ -566,7 +585,14 @@ class StickRendererGPU:
                             camera_zoom = clamp(min(width * 0.78 / max(1, (right-left)*factor), height * 0.58 / max(1, (bottom-top)*factor)), 1, 5)
                             camera_center = (x+(left+right)/2*factor, y+(top+bottom)/2*factor)
                             cw, ch = width / camera_zoom, height / camera_zoom
-                            camera_center = (clamp(camera_center[0],cw/2,width-cw/2),clamp(camera_center[1],ch/2,height-ch/2))
+                            camera_center = (clamp(camera_center[0],cw/2,world_width-cw/2),clamp(camera_center[1],ch/2,height-ch/2))
+
+                camera = scene.get("camera", {})
+                if camera.get("mode", "normal") != "normal":
+                    camera_center_x, camera_center_y, camera_zoom = camera_state(
+                        camera, t, duration, world_width, world_height, width, height, target_rects,
+                    )
+                    camera_center = (camera_center_x, camera_center_y)
 
                 self.program["u_camera_center"].value = camera_center
                 self.program["u_camera_zoom"].value = camera_zoom
@@ -594,9 +620,7 @@ class StickRendererGPU:
 
                     y=0.0,
 
-                    width=float(
-                        width
-                    ),
+                    width=float(world_width),
 
                     height=float(
                         height
@@ -615,13 +639,13 @@ class StickRendererGPU:
                         continue
                     sprite = speech_sample(self.assets, char_type, prepared["action_name"], spec, t)[0]
                     x, y, aw, ah, actor_scale = actor_layout(
-                        spec, action, t, width, height, duration, slots[prepared["index"]], ground_y,
+                        spec, action, t, world_width, height, duration, slots[prepared["index"]], ground_y,
                         base_actor_scale, sprite.size,
                     )
                     self._draw_texture_rect(texture=self._sheet_frame_texture(char_type, sprite), x=x, y=y, width=aw, height=ah)
                     if spec.get("emotion"):
                         self._draw_emotion(emotion_name=str(spec["emotion"]), actor_x=x, actor_y=y,
-                                           actor_width=aw, actor_scale=actor_scale, frame_width=width)
+                                           actor_width=aw, actor_scale=actor_scale, frame_width=world_width)
 
                 # ------------------------------------------------
                 # EMOJIS
@@ -649,7 +673,7 @@ class StickRendererGPU:
 
                             t=t,
 
-                            width=width,
+                            width=world_width,
 
                             height=height,
 
@@ -668,6 +692,12 @@ class StickRendererGPU:
                     self._draw_texture_rect(self._sheet_frame_texture(target["char_type"], image), x, y, w, h)
                     if spec.get("emotion"):
                         self._draw_emotion(str(spec["emotion"]), x, y, w, w / 454.0, width)
+
+                if overlay_texture is not None:
+                    # La capa informativa no sigue la cámara: se dibuja fija sobre el video.
+                    self.program["u_camera_center"].value = (width / 2.0, height / 2.0)
+                    self.program["u_camera_zoom"].value = 1.0
+                    self._draw_texture_rect(overlay_texture, 0, 0, width, height)
 
                 # ------------------------------------------------
                 # GPU -> FFMPEG

@@ -1,0 +1,135 @@
+[TITULO]
+09. Present Perfect Simple versus Continuous | English B1–B2
+
+[MODO_VIDEO]
+stick
+
+[PORCENTAJE_MINIMO_STICK]
+100
+
+[PERMITIR_FONDOS_AUTOMATICOS]
+no
+
+[RESOLUCION]
+1920x1080
+
+[VOZ_QWEN]
+Vivian
+
+[MUSICA]
+none
+
+[USAR_EFECTOS_SONIDO]
+no
+
+[CAST]
+ANA = humanoids/ana_young_woman
+JHON = humanoids/jhon_young_man
+PAUL = humanoids/paul_old_man
+TOMY = humanoids/tomy_teenager
+
+[GUION]
+
+[ESCENA e09_intro | FONDO=office | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+Welcome to episode 9 of our English practice series. Today we are exploring present perfect simple versus continuous. Results and ongoing effort can describe the same day in different ways. Here is our situation: I works on a photography project and tracks her progress. Imagine you're explaining this idea to a friend over coffee. We are not memorizing random words today. We are learning how a sentence changes its message. I will show you a real example, explain the choice, and give you a small challenge. Pause the video if you want more time to answer. Follow the yellow key phrases and the simple explanations in white.
+
+[TEXTO | CONTENIDO=TODAY'S TOPIC | X=0.50 | Y=0.10 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Present Perfect Simple versus Continuous. | X=0.50 | Y=0.21 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=42 | COLOR=#FFFFFF | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA e09_p1_a | FONDO=office | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+Let's build on that with a different example. Our next idea is completed result. Listen to this example: I have edited ten photos. Present perfect simple often focuses on the completed amount or result. Be careful with a common mistake: Do not use continuous when the number completed is the main point. Say the correct example aloud: I have edited ten photos. Now let us test this idea before we continue.
+
+[TEXTO | CONTENIDO=Completed Result | X=0.50 | Y=0.10 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Present perfect simple often focuses on the completed amount or result. | X=0.50 | Y=0.21 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=42 | COLOR=#FFFFFF | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA e09_p1_q | FONDO=office | CAMARA=closeup | OBJETIVO=TOMY]
+[TOMY | ACCION=speak_front | VOZ=Ryan | PAUSA=0.2]
+Ana, can I try? Say how many pages you have read. I want to make my own sentence.
+
+[ESCENA e09_p1_r | FONDO=classroom | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+Absolutely. Pause for a moment and speak your answer aloud. Try to keep the meaning clear and use the pattern we just practiced. One correct model is: I have edited ten photos. If your first attempt was different, check the meaning and try again. That is how confidence grows.
+
+[ESCENA e09_p2_a | FONDO=classroom | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+Now, here is a detail people often miss. Our next idea is ongoing activity. Listen to this example: I have been editing photos all morning. Present perfect continuous emphasizes the activity and how long it has continued. Be careful with a common mistake: Avoid saying have been edit; use been plus verb ing. Say the correct example aloud: I have been editing photos all morning. Now let us test this idea before we continue.
+
+[TEXTO | CONTENIDO=Ongoing Activity | X=0.50 | Y=0.10 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Present perfect continuous emphasizes the activity and how long it has continued. | X=0.50 | Y=0.21 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=42 | COLOR=#FFFFFF | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA e09_p2_q | FONDO=office | CAMARA=closeup | OBJETIVO=TOMY]
+[TOMY | ACCION=speak_front | VOZ=Ryan | PAUSA=0.2]
+Ana, can I try? Explain what you have been doing today. I want to make my own sentence.
+
+[ESCENA e09_p2_r | FONDO=classroom | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+Absolutely. Pause for a moment and speak your answer aloud. Try to keep the meaning clear and use the pattern we just practiced. One correct model is: I have been editing photos all morning. If your first attempt was different, check the meaning and try again. That is how confidence grows.
+
+[ESCENA e09_p3_a | FONDO=classroom | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+Time for a practical test. Our next idea is duration. Listen to this example: She has been practicing for two hours. For gives a length of time and since marks a starting point. Be careful with a common mistake: Avoid since two hours when you mean a duration. Say the correct example aloud: She has been practicing for two hours. Now let us test this idea before we continue.
+
+[TEXTO | CONTENIDO=Duration | X=0.50 | Y=0.10 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=For gives a length of time and since marks a starting point. | X=0.50 | Y=0.21 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=42 | COLOR=#FFFFFF | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA e09_p3_q | FONDO=office | CAMARA=closeup | OBJETIVO=TOMY]
+[TOMY | ACCION=speak_front | VOZ=Ryan | PAUSA=0.2]
+Ana, can I try? Describe a hobby using for or since. I want to make my own sentence.
+
+[ESCENA e09_p3_r | FONDO=classroom | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+Absolutely. Pause for a moment and speak your answer aloud. Try to keep the meaning clear and use the pattern we just practiced. One correct model is: She has been practicing for two hours. If your first attempt was different, check the meaning and try again. That is how confidence grows.
+
+[ESCENA e09_p4_a | FONDO=office | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+Let's make this useful in a real conversation. Our next idea is visible result. Listen to this example: Your hands are dirty. Have you been gardening? The continuous form often explains a present sign of recent activity. Be careful with a common mistake: Don't assume the action must still be happening at this exact moment. Say the correct example aloud: Your hands are dirty. Have you been gardening? Now let us test this idea before we continue.
+
+[TEXTO | CONTENIDO=Visible Result | X=0.50 | Y=0.10 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=The continuous form often explains a present sign of recent activity. | X=0.50 | Y=0.21 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=42 | COLOR=#FFFFFF | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA e09_p4_q | FONDO=office | CAMARA=closeup | OBJETIVO=TOMY]
+[TOMY | ACCION=speak_front | VOZ=Ryan | PAUSA=0.2]
+Ana, can I try? Explain why someone is covered in paint. I want to make my own sentence.
+
+[ESCENA e09_p4_r | FONDO=classroom | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+Absolutely. Pause for a moment and speak your answer aloud. Try to keep the meaning clear and use the pattern we just practiced. One correct model is: Your hands are dirty. Have you been gardening? If your first attempt was different, check the meaning and try again. That is how confidence grows.
+
+[ESCENA e09_p5_a | FONDO=classroom | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+The next contrast is especially helpful. Our next idea is stative exception. Listen to this example: I've known Jhon for five years. Stative verbs such as know normally use the simple form, even with duration. Be careful with a common mistake: Avoid I've been knowing Jhon. Say the correct example aloud: I've known Jhon for five years. Now let us test this idea before we continue.
+
+[TEXTO | CONTENIDO=Stative Exception | X=0.50 | Y=0.10 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Stative verbs such as know normally use the simple form, even with duration. | X=0.50 | Y=0.21 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=42 | COLOR=#FFFFFF | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA e09_p5_q | FONDO=office | CAMARA=closeup | OBJETIVO=TOMY]
+[TOMY | ACCION=speak_front | VOZ=Ryan | PAUSA=0.2]
+Ana, can I try? Describe how long you have known a friend. I want to make my own sentence.
+
+[ESCENA e09_p5_r | FONDO=classroom | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+Absolutely. Pause for a moment and speak your answer aloud. Try to keep the meaning clear and use the pattern we just practiced. One correct model is: I've known Jhon for five years. If your first attempt was different, check the meaning and try again. That is how confidence grows.
+
+[ESCENA e09_p6_a | FONDO=classroom | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+One more important piece of the puzzle. Our next idea is contrast. Listen to this example: I've written the report. I've been writing the report. The simple sentence suggests a result; the continuous sentence highlights time or process and may not mean it is finished. Be careful with a common mistake: Do not assume both sentences promise completion. Say the correct example aloud: I've written the report. I've been writing the report. Now let us test this idea before we continue.
+
+[TEXTO | CONTENIDO=Contrast | X=0.50 | Y=0.10 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=The simple sentence suggests a result; the continuous sentence highlights time or process and may not mean it... | X=0.50 | Y=0.21 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=42 | COLOR=#FFFFFF | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA e09_p6_q | FONDO=office | CAMARA=closeup | OBJETIVO=TOMY]
+[TOMY | ACCION=speak_front | VOZ=Ryan | PAUSA=0.2]
+Ana, can I try? Compare the two ideas in a real workplace. I want to make my own sentence.
+
+[ESCENA e09_p6_r | FONDO=classroom | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+Absolutely. Pause for a moment and speak your answer aloud. Try to keep the meaning clear and use the pattern we just practiced. One correct model is: I've written the report. I've been writing the report. If your first attempt was different, check the meaning and try again. That is how confidence grows.
+
+[ESCENA e09_recap | FONDO=office | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+Excellent work. We have covered six useful ideas today: completed result; ongoing activity; duration; visible result; stative exception; contrast. The real goal is not memorizing a definition and forgetting it tomorrow. It is hearing a sentence and understanding why the speaker chose those words. For your final challenge, record yourself explaining two examples from this episode, without looking at the screen. Then listen to your recording. Is the meaning clear? Did you include the key structure? You can watch again and compare your version with the examples. Thanks for learning with me. If this lesson helped, subscribe for the next episode, and tell me in the comments which example you want to practice in a real conversation. See you soon.
+
+[TEXTO | CONTENIDO=YOUR TURN | X=0.50 | Y=0.10 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Practice two examples aloud. | X=0.50 | Y=0.21 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=42 | COLOR=#FFFFFF | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]

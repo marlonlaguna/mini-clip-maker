@@ -1,0 +1,76 @@
+[TITULO]
+La cena de los hipócritas 12: La esposa es Karen Kimberly
+[MODO_VIDEO]
+stick
+[PORCENTAJE_MINIMO_STICK]
+100
+[PERMITIR_FONDOS_AUTOMATICOS]
+no
+[RESOLUCION]
+1080x1920
+[MUSICA]
+tense.mp3
+[VOLUMEN_MUSICA]
+0.045
+[USAR_EFECTOS_SONIDO]
+no
+[VOLUMEN_EFECTOS]
+0.20
+[MAX_EFECTOS_SONIDO]
+8
+[CAST]
+ANA = humanoids/ana_young_woman
+BRYAN = humanoids/el_bryan
+KAREN = humanoids/karen_kimberly
+
+[GUION]
+[ESCENA 12_apertura | FONDO=cuarto_bryan | DURACION=1.5 | CAMARA=normal]
+[BRYAN | ACCION=idle | POSICION=1]
+
+[ESCENA 12_01 | FONDO=cuarto_bryan | CAMARA=closeup | OBJETIVO=BRYAN]
+[BRYAN | ACCION=speak_front | PAUSA=0.15]
+Mami, escuché la puerta. Quédate tranquila, todo tiene explicación.
+
+[ESCENA 12_02 | FONDO=cuarto_bryan | CAMARA=closeup | OBJETIVO=KAREN]
+[KAREN | ACCION=speak_front | PAUSA=0.15]
+¡Bryan! ¡¿Quién putas es la mujer que está en mi cuarto?!
+
+[ESCENA 12_03 | FONDO=cuarto_bryan | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | PAUSA=0.15]
+¡¿KAREN KIMBERLY?! ¡Vos sos la esposa de este maje!
+
+[ESCENA 12_04 | FONDO=cuarto_bryan | CAMARA=closeup | OBJETIVO=KAREN]
+[KAREN | ACCION=speak_front | PAUSA=0.15]
+¡¿ANA?! ¡¿La esposa de Juan está metida en mi cama?!
+
+[ESCENA 12_05 | FONDO=cuarto_bryan | CAMARA=closeup | OBJETIVO=BRYAN]
+[BRYAN | ACCION=speak_front | PAUSA=0.15]
+Puta, ¿ustedes se conocen? Yo pensé que eran amigas.
+
+[ESCENA 12_06 | FONDO=cuarto_bryan | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | PAUSA=0.15]
+¡Esa cara de pija se metió con mi marido!
+
+[ESCENA 12_07 | FONDO=cuarto_bryan | CAMARA=closeup | OBJETIVO=KAREN]
+[KAREN | ACCION=speak_front | PAUSA=0.15]
+¡Y ahora vos te metiste con el mío, descarada!
+
+[ESCENA 12_08 | FONDO=cuarto_bryan | CAMARA=closeup | OBJETIVO=BRYAN]
+[BRYAN | ACCION=speak_front | PAUSA=0.15]
+Ey, no peleen. Aquí todos tenemos sentimientos.
+
+[ESCENA 12_09 | FONDO=cuarto_bryan | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | PAUSA=0.15]
+¡Yo vine buscando terapia, no venganza! ¡Soy la víctima!
+
+[ESCENA 12_10 | FONDO=cuarto_bryan | CAMARA=closeup | OBJETIVO=KAREN]
+[KAREN | ACCION=speak_front | PAUSA=0.15]
+¿Terapia? ¡Estás sentada encima de mi ropa, sinvergüenza!
+
+[ESCENA 12_11 | FONDO=cuarto_bryan | CAMARA=closeup | OBJETIVO=BRYAN]
+[BRYAN | ACCION=speak_front | PAUSA=0.15]
+Mami, bajemos la voz. Los vecinos cobran por ver dramas.
+
+[ESCENA 12_12 | FONDO=cuarto_bryan | CAMARA=closeup | OBJETIVO=KAREN]
+[KAREN | ACCION=speak_front | PAUSA=0.15]
+Pues llamemos a Juan. ¡Que también se entere de esta mierda!

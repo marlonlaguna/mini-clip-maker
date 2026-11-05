@@ -1,0 +1,1409 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+ScaledBorderAndShadow: yes
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: TikTok,Arial,64,&H00FFFFFF,&H0000FFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,5,1,2,70,70,180,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.50,0:00:00.82,TikTok,,0,0,0,,{\c&H0000FFFF&}Good{\c&H00FFFFFF&} morning, John.
+Dialogue: 0,0:00:00.82,0:00:01.28,TikTok,,0,0,0,,Good {\c&H0000FFFF&}morning,{\c&H00FFFFFF&} John.
+Dialogue: 0,0:00:01.28,0:00:01.60,TikTok,,0,0,0,,Good morning, {\c&H0000FFFF&}John.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:01.60,0:00:01.79,TikTok,,0,0,0,,{\c&H0000FFFF&}I'm{\c&H00FFFFFF&} Ana Martinez,
+Dialogue: 0,0:00:01.79,0:00:02.47,TikTok,,0,0,0,,I'm {\c&H0000FFFF&}Ana{\c&H00FFFFFF&} Martinez,
+Dialogue: 0,0:00:02.47,0:00:02.98,TikTok,,0,0,0,,I'm Ana {\c&H0000FFFF&}Martinez,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:02.98,0:00:03.24,TikTok,,0,0,0,,{\c&H0000FFFF&}the{\c&H00FFFFFF&} customer experience supervisor.
+Dialogue: 0,0:00:03.24,0:00:03.75,TikTok,,0,0,0,,the {\c&H0000FFFF&}customer{\c&H00FFFFFF&} experience supervisor.
+Dialogue: 0,0:00:03.75,0:00:04.35,TikTok,,0,0,0,,the customer {\c&H0000FFFF&}experience{\c&H00FFFFFF&} supervisor.
+Dialogue: 0,0:00:04.35,0:00:04.95,TikTok,,0,0,0,,the customer experience {\c&H0000FFFF&}supervisor.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:04.95,0:00:05.91,TikTok,,0,0,0,,{\c&H0000FFFF&}Thanks{\c&H00FFFFFF&} for coming in.
+Dialogue: 0,0:00:05.91,0:00:06.16,TikTok,,0,0,0,,Thanks {\c&H0000FFFF&}for{\c&H00FFFFFF&} coming in.
+Dialogue: 0,0:00:06.16,0:00:06.58,TikTok,,0,0,0,,Thanks for {\c&H0000FFFF&}coming{\c&H00FFFFFF&} in.
+Dialogue: 0,0:00:06.58,0:00:06.78,TikTok,,0,0,0,,Thanks for coming {\c&H0000FFFF&}in.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:06.78,0:00:07.04,TikTok,,0,0,0,,{\c&H0000FFFF&}Did{\c&H00FFFFFF&} you have any trouble
+Dialogue: 0,0:00:07.04,0:00:08.40,TikTok,,0,0,0,,Did {\c&H0000FFFF&}you{\c&H00FFFFFF&} have any trouble
+Dialogue: 0,0:00:08.40,0:00:08.72,TikTok,,0,0,0,,Did you {\c&H0000FFFF&}have{\c&H00FFFFFF&} any trouble
+Dialogue: 0,0:00:08.72,0:00:09.04,TikTok,,0,0,0,,Did you have {\c&H0000FFFF&}any{\c&H00FFFFFF&} trouble
+Dialogue: 0,0:00:09.04,0:00:09.50,TikTok,,0,0,0,,Did you have any {\c&H0000FFFF&}trouble{\c&H00FFFFFF&}
+Dialogue: 0,0:00:09.50,0:00:10.03,TikTok,,0,0,0,,{\c&H0000FFFF&}finding{\c&H00FFFFFF&} the building?
+Dialogue: 0,0:00:10.03,0:00:10.29,TikTok,,0,0,0,,finding {\c&H0000FFFF&}the{\c&H00FFFFFF&} building?
+Dialogue: 0,0:00:10.29,0:00:11.85,TikTok,,0,0,0,,finding the {\c&H0000FFFF&}building?{\c&H00FFFFFF&}
+Dialogue: 0,0:00:11.85,0:00:12.11,TikTok,,0,0,0,,{\c&H0000FFFF&}The{\c&H00FFFFFF&} traffic had been particularly
+Dialogue: 0,0:00:12.11,0:00:12.57,TikTok,,0,0,0,,The {\c&H0000FFFF&}traffic{\c&H00FFFFFF&} had been particularly
+Dialogue: 0,0:00:12.57,0:00:12.83,TikTok,,0,0,0,,The traffic {\c&H0000FFFF&}had{\c&H00FFFFFF&} been particularly
+Dialogue: 0,0:00:12.83,0:00:13.15,TikTok,,0,0,0,,The traffic had {\c&H0000FFFF&}been{\c&H00FFFFFF&} particularly
+Dialogue: 0,0:00:13.15,0:00:13.83,TikTok,,0,0,0,,The traffic had been {\c&H0000FFFF&}particularly{\c&H00FFFFFF&}
+Dialogue: 0,0:00:13.83,0:00:14.08,TikTok,,0,0,0,,{\c&H0000FFFF&}bad{\c&H00FFFFFF&} earlier, and a few
+Dialogue: 0,0:00:14.08,0:00:14.55,TikTok,,0,0,0,,bad {\c&H0000FFFF&}earlier,{\c&H00FFFFFF&} and a few
+Dialogue: 0,0:00:14.55,0:00:15.11,TikTok,,0,0,0,,bad earlier, {\c&H0000FFFF&}and{\c&H00FFFFFF&} a few
+Dialogue: 0,0:00:15.11,0:00:15.23,TikTok,,0,0,0,,bad earlier, and {\c&H0000FFFF&}a{\c&H00FFFFFF&} few
+Dialogue: 0,0:00:15.23,0:00:15.48,TikTok,,0,0,0,,bad earlier, and a {\c&H0000FFFF&}few{\c&H00FFFFFF&}
+Dialogue: 0,0:00:15.48,0:00:16.08,TikTok,,0,0,0,,{\c&H0000FFFF&}candidates{\c&H00FFFFFF&} arrived later than
+Dialogue: 0,0:00:16.08,0:00:16.55,TikTok,,0,0,0,,candidates {\c&H0000FFFF&}arrived{\c&H00FFFFFF&} later than
+Dialogue: 0,0:00:16.55,0:00:16.92,TikTok,,0,0,0,,candidates arrived {\c&H0000FFFF&}later{\c&H00FFFFFF&} than
+Dialogue: 0,0:00:16.92,0:00:17.23,TikTok,,0,0,0,,candidates arrived later {\c&H0000FFFF&}than{\c&H00FFFFFF&}
+Dialogue: 0,0:00:17.23,0:00:17.55,TikTok,,0,0,0,,{\c&H0000FFFF&}they{\c&H00FFFFFF&} had expected.
+Dialogue: 0,0:00:17.55,0:00:17.81,TikTok,,0,0,0,,they {\c&H0000FFFF&}had{\c&H00FFFFFF&} expected.
+Dialogue: 0,0:00:17.81,0:00:18.55,TikTok,,0,0,0,,they had {\c&H0000FFFF&}expected.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:19.19,0:00:19.56,TikTok,,0,0,0,,{\c&H0000FFFF&}Good{\c&H00FFFFFF&} morning, Ana.
+Dialogue: 0,0:00:19.56,0:00:20.10,TikTok,,0,0,0,,Good {\c&H0000FFFF&}morning,{\c&H00FFFFFF&} Ana.
+Dialogue: 0,0:00:20.10,0:00:20.40,TikTok,,0,0,0,,Good morning, {\c&H0000FFFF&}Ana.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:20.40,0:00:20.70,TikTok,,0,0,0,,{\c&H0000FFFF&}It's{\c&H00FFFFFF&} a pleasure to meet
+Dialogue: 0,0:00:20.70,0:00:21.10,TikTok,,0,0,0,,It's {\c&H0000FFFF&}a{\c&H00FFFFFF&} pleasure to meet
+Dialogue: 0,0:00:21.10,0:00:21.70,TikTok,,0,0,0,,It's a {\c&H0000FFFF&}pleasure{\c&H00FFFFFF&} to meet
+Dialogue: 0,0:00:21.70,0:00:21.92,TikTok,,0,0,0,,It's a pleasure {\c&H0000FFFF&}to{\c&H00FFFFFF&} meet
+Dialogue: 0,0:00:21.92,0:00:22.29,TikTok,,0,0,0,,It's a pleasure to {\c&H0000FFFF&}meet{\c&H00FFFFFF&}
+Dialogue: 0,0:00:22.29,0:00:23.49,TikTok,,0,0,0,,{\c&H0000FFFF&}you.{\c&H00FFFFFF&} Actually, I had left
+Dialogue: 0,0:00:23.49,0:00:24.08,TikTok,,0,0,0,,you. {\c&H0000FFFF&}Actually,{\c&H00FFFFFF&} I had left
+Dialogue: 0,0:00:24.08,0:00:24.48,TikTok,,0,0,0,,you. Actually, {\c&H0000FFFF&}I{\c&H00FFFFFF&} had left
+Dialogue: 0,0:00:24.48,0:00:24.78,TikTok,,0,0,0,,you. Actually, I {\c&H0000FFFF&}had{\c&H00FFFFFF&} left
+Dialogue: 0,0:00:24.78,0:00:25.15,TikTok,,0,0,0,,you. Actually, I had {\c&H0000FFFF&}left{\c&H00FFFFFF&}
+Dialogue: 0,0:00:25.15,0:00:25.52,TikTok,,0,0,0,,{\c&H0000FFFF&}home{\c&H00FFFFFF&} a little earlier because
+Dialogue: 0,0:00:25.52,0:00:25.65,TikTok,,0,0,0,,home {\c&H0000FFFF&}a{\c&H00FFFFFF&} little earlier because
+Dialogue: 0,0:00:25.65,0:00:26.14,TikTok,,0,0,0,,home a {\c&H0000FFFF&}little{\c&H00FFFFFF&} earlier because
+Dialogue: 0,0:00:26.14,0:00:26.68,TikTok,,0,0,0,,home a little {\c&H0000FFFF&}earlier{\c&H00FFFFFF&} because
+Dialogue: 0,0:00:26.68,0:00:27.29,TikTok,,0,0,0,,home a little earlier {\c&H0000FFFF&}because{\c&H00FFFFFF&}
+Dialogue: 0,0:00:27.29,0:00:27.43,TikTok,,0,0,0,,{\c&H0000FFFF&}I{\c&H00FFFFFF&} knew the roads could
+Dialogue: 0,0:00:27.43,0:00:27.79,TikTok,,0,0,0,,I {\c&H0000FFFF&}knew{\c&H00FFFFFF&} the roads could
+Dialogue: 0,0:00:27.79,0:00:28.09,TikTok,,0,0,0,,I knew {\c&H0000FFFF&}the{\c&H00FFFFFF&} roads could
+Dialogue: 0,0:00:28.09,0:00:28.58,TikTok,,0,0,0,,I knew the {\c&H0000FFFF&}roads{\c&H00FFFFFF&} could
+Dialogue: 0,0:00:28.58,0:00:33.51,TikTok,,0,0,0,,I knew the roads {\c&H0000FFFF&}could{\c&H00FFFFFF&}
+Dialogue: 0,0:00:33.51,0:00:33.81,TikTok,,0,0,0,,{\c&H0000FFFF&}get{\c&H00FFFFFF&} busy. I got here
+Dialogue: 0,0:00:33.81,0:00:34.18,TikTok,,0,0,0,,get {\c&H0000FFFF&}busy.{\c&H00FFFFFF&} I got here
+Dialogue: 0,0:00:34.18,0:00:34.32,TikTok,,0,0,0,,get busy. {\c&H0000FFFF&}I{\c&H00FFFFFF&} got here
+Dialogue: 0,0:00:34.32,0:00:34.62,TikTok,,0,0,0,,get busy. I {\c&H0000FFFF&}got{\c&H00FFFFFF&} here
+Dialogue: 0,0:00:34.62,0:00:35.86,TikTok,,0,0,0,,get busy. I got {\c&H0000FFFF&}here{\c&H00FFFFFF&}
+Dialogue: 0,0:00:35.86,0:00:36.29,TikTok,,0,0,0,,{\c&H0000FFFF&}about{\c&H00FFFFFF&} fifteen minutes ago,
+Dialogue: 0,0:00:36.29,0:00:37.69,TikTok,,0,0,0,,about {\c&H0000FFFF&}fifteen{\c&H00FFFFFF&} minutes ago,
+Dialogue: 0,0:00:37.69,0:00:38.62,TikTok,,0,0,0,,about fifteen {\c&H0000FFFF&}minutes{\c&H00FFFFFF&} ago,
+Dialogue: 0,0:00:38.62,0:00:38.92,TikTok,,0,0,0,,about fifteen minutes {\c&H0000FFFF&}ago,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:38.92,0:00:39.14,TikTok,,0,0,0,,{\c&H0000FFFF&}so{\c&H00FFFFFF&} I had enough time
+Dialogue: 0,0:00:39.14,0:00:39.46,TikTok,,0,0,0,,so {\c&H0000FFFF&}I{\c&H00FFFFFF&} had enough time
+Dialogue: 0,0:00:39.46,0:00:39.76,TikTok,,0,0,0,,so I {\c&H0000FFFF&}had{\c&H00FFFFFF&} enough time
+Dialogue: 0,0:00:39.76,0:00:40.91,TikTok,,0,0,0,,so I had {\c&H0000FFFF&}enough{\c&H00FFFFFF&} time
+Dialogue: 0,0:00:40.91,0:00:41.27,TikTok,,0,0,0,,so I had enough {\c&H0000FFFF&}time{\c&H00FFFFFF&}
+Dialogue: 0,0:00:41.27,0:00:41.50,TikTok,,0,0,0,,{\c&H0000FFFF&}to{\c&H00FFFFFF&} check in and
+Dialogue: 0,0:00:41.50,0:00:41.99,TikTok,,0,0,0,,to {\c&H0000FFFF&}check{\c&H00FFFFFF&} in and
+Dialogue: 0,0:00:41.99,0:00:42.21,TikTok,,0,0,0,,to check {\c&H0000FFFF&}in{\c&H00FFFFFF&} and
+Dialogue: 0,0:00:42.21,0:00:42.51,TikTok,,0,0,0,,to check in {\c&H0000FFFF&}and{\c&H00FFFFFF&}
+Dialogue: 0,0:00:42.51,0:00:43.00,TikTok,,0,0,0,,{\c&H0000FFFF&}review{\c&H00FFFFFF&} my notes.
+Dialogue: 0,0:00:43.00,0:00:43.23,TikTok,,0,0,0,,review {\c&H0000FFFF&}my{\c&H00FFFFFF&} notes.
+Dialogue: 0,0:00:43.23,0:00:44.41,TikTok,,0,0,0,,review my {\c&H0000FFFF&}notes.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:44.81,0:00:45.37,TikTok,,0,0,0,,{\c&H0000FFFF&}Excellent.{\c&H00FFFFFF&} Please, have a seat.
+Dialogue: 0,0:00:45.37,0:00:46.25,TikTok,,0,0,0,,Excellent. {\c&H0000FFFF&}Please,{\c&H00FFFFFF&} have a seat.
+Dialogue: 0,0:00:46.25,0:00:46.56,TikTok,,0,0,0,,Excellent. Please, {\c&H0000FFFF&}have{\c&H00FFFFFF&} a seat.
+Dialogue: 0,0:00:46.56,0:00:46.68,TikTok,,0,0,0,,Excellent. Please, have {\c&H0000FFFF&}a{\c&H00FFFFFF&} seat.
+Dialogue: 0,0:00:46.68,0:00:47.00,TikTok,,0,0,0,,Excellent. Please, have a {\c&H0000FFFF&}seat.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:47.00,0:00:47.88,TikTok,,0,0,0,,{\c&H0000FFFF&}Before{\c&H00FFFFFF&} we start,
+Dialogue: 0,0:00:47.88,0:00:48.07,TikTok,,0,0,0,,Before {\c&H0000FFFF&}we{\c&H00FFFFFF&} start,
+Dialogue: 0,0:00:48.07,0:00:48.44,TikTok,,0,0,0,,Before we {\c&H0000FFFF&}start,{\c&H00FFFFFF&}
+Dialogue: 0,0:00:48.44,0:00:48.63,TikTok,,0,0,0,,{\c&H0000FFFF&}I'd{\c&H00FFFFFF&} like this to feel
+Dialogue: 0,0:00:48.63,0:00:49.13,TikTok,,0,0,0,,I'd {\c&H0000FFFF&}like{\c&H00FFFFFF&} this to feel
+Dialogue: 0,0:00:49.13,0:00:49.45,TikTok,,0,0,0,,I'd like {\c&H0000FFFF&}this{\c&H00FFFFFF&} to feel
+Dialogue: 0,0:00:49.45,0:00:49.64,TikTok,,0,0,0,,I'd like this {\c&H0000FFFF&}to{\c&H00FFFFFF&} feel
+Dialogue: 0,0:00:49.64,0:00:49.96,TikTok,,0,0,0,,I'd like this to {\c&H0000FFFF&}feel{\c&H00FFFFFF&}
+Dialogue: 0,0:00:49.96,0:00:50.27,TikTok,,0,0,0,,{\c&H0000FFFF&}like{\c&H00FFFFFF&} a conversation rather than
+Dialogue: 0,0:00:50.27,0:00:50.39,TikTok,,0,0,0,,like {\c&H0000FFFF&}a{\c&H00FFFFFF&} conversation rather than
+Dialogue: 0,0:00:50.39,0:00:51.07,TikTok,,0,0,0,,like a {\c&H0000FFFF&}conversation{\c&H00FFFFFF&} rather than
+Dialogue: 0,0:00:51.07,0:00:51.49,TikTok,,0,0,0,,like a conversation {\c&H0000FFFF&}rather{\c&H00FFFFFF&} than
+Dialogue: 0,0:00:51.49,0:00:51.81,TikTok,,0,0,0,,like a conversation rather {\c&H0000FFFF&}than{\c&H00FFFFFF&}
+Dialogue: 0,0:00:51.81,0:00:52.00,TikTok,,0,0,0,,{\c&H0000FFFF&}an{\c&H00FFFFFF&} interrogation. I looked through
+Dialogue: 0,0:00:52.00,0:00:52.72,TikTok,,0,0,0,,an {\c&H0000FFFF&}interrogation.{\c&H00FFFFFF&} I looked through
+Dialogue: 0,0:00:52.72,0:00:52.84,TikTok,,0,0,0,,an interrogation. {\c&H0000FFFF&}I{\c&H00FFFFFF&} looked through
+Dialogue: 0,0:00:52.84,0:00:54.20,TikTok,,0,0,0,,an interrogation. I {\c&H0000FFFF&}looked{\c&H00FFFFFF&} through
+Dialogue: 0,0:00:54.20,0:00:54.73,TikTok,,0,0,0,,an interrogation. I looked {\c&H0000FFFF&}through{\c&H00FFFFFF&}
+Dialogue: 0,0:00:54.73,0:00:55.04,TikTok,,0,0,0,,{\c&H0000FFFF&}your{\c&H00FFFFFF&} resume yesterday.
+Dialogue: 0,0:00:55.04,0:00:55.46,TikTok,,0,0,0,,your {\c&H0000FFFF&}resume{\c&H00FFFFFF&} yesterday.
+Dialogue: 0,0:00:55.46,0:00:56.02,TikTok,,0,0,0,,your resume {\c&H0000FFFF&}yesterday.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:56.02,0:00:56.58,TikTok,,0,0,0,,{\c&H0000FFFF&}You{\c&H00FFFFFF&} spent almost three years
+Dialogue: 0,0:00:56.58,0:00:56.95,TikTok,,0,0,0,,You {\c&H0000FFFF&}spent{\c&H00FFFFFF&} almost three years
+Dialogue: 0,0:00:56.95,0:00:57.37,TikTok,,0,0,0,,You spent {\c&H0000FFFF&}almost{\c&H00FFFFFF&} three years
+Dialogue: 0,0:00:57.37,0:00:57.74,TikTok,,0,0,0,,You spent almost {\c&H0000FFFF&}three{\c&H00FFFFFF&} years
+Dialogue: 0,0:00:57.74,0:00:58.10,TikTok,,0,0,0,,You spent almost three {\c&H0000FFFF&}years{\c&H00FFFFFF&}
+Dialogue: 0,0:00:58.10,0:00:58.70,TikTok,,0,0,0,,{\c&H0000FFFF&}supporting{\c&H00FFFFFF&} customers for a telecommunications
+Dialogue: 0,0:00:58.70,0:00:59.26,TikTok,,0,0,0,,supporting {\c&H0000FFFF&}customers{\c&H00FFFFFF&} for a telecommunications
+Dialogue: 0,0:00:59.26,0:00:59.52,TikTok,,0,0,0,,supporting customers {\c&H0000FFFF&}for{\c&H00FFFFFF&} a telecommunications
+Dialogue: 0,0:00:59.52,0:00:59.64,TikTok,,0,0,0,,supporting customers for {\c&H0000FFFF&}a{\c&H00FFFFFF&} telecommunications
+Dialogue: 0,0:00:59.64,0:01:00.54,TikTok,,0,0,0,,supporting customers for a {\c&H0000FFFF&}telecommunications{\c&H00FFFFFF&}
+Dialogue: 0,0:01:00.54,0:01:01.01,TikTok,,0,0,0,,{\c&H0000FFFF&}company.{\c&H00FFFFFF&} Could you walk me
+Dialogue: 0,0:01:01.01,0:01:02.56,TikTok,,0,0,0,,company. {\c&H0000FFFF&}Could{\c&H00FFFFFF&} you walk me
+Dialogue: 0,0:01:02.56,0:01:02.81,TikTok,,0,0,0,,company. Could {\c&H0000FFFF&}you{\c&H00FFFFFF&} walk me
+Dialogue: 0,0:01:02.81,0:01:03.13,TikTok,,0,0,0,,company. Could you {\c&H0000FFFF&}walk{\c&H00FFFFFF&} me
+Dialogue: 0,0:01:03.13,0:01:03.32,TikTok,,0,0,0,,company. Could you walk {\c&H0000FFFF&}me{\c&H00FFFFFF&}
+Dialogue: 0,0:01:03.32,0:01:03.79,TikTok,,0,0,0,,{\c&H0000FFFF&}through{\c&H00FFFFFF&} what you did there?
+Dialogue: 0,0:01:03.79,0:01:04.11,TikTok,,0,0,0,,through {\c&H0000FFFF&}what{\c&H00FFFFFF&} you did there?
+Dialogue: 0,0:01:04.11,0:01:04.36,TikTok,,0,0,0,,through what {\c&H0000FFFF&}you{\c&H00FFFFFF&} did there?
+Dialogue: 0,0:01:04.36,0:01:04.62,TikTok,,0,0,0,,through what you {\c&H0000FFFF&}did{\c&H00FFFFFF&} there?
+Dialogue: 0,0:01:04.62,0:01:05.54,TikTok,,0,0,0,,through what you did {\c&H0000FFFF&}there?{\c&H00FFFFFF&}
+Dialogue: 0,0:01:06.18,0:01:06.39,TikTok,,0,0,0,,{\c&H0000FFFF&}Of{\c&H00FFFFFF&} course. I started as
+Dialogue: 0,0:01:06.39,0:01:08.05,TikTok,,0,0,0,,Of {\c&H0000FFFF&}course.{\c&H00FFFFFF&} I started as
+Dialogue: 0,0:01:08.05,0:01:08.18,TikTok,,0,0,0,,Of course. {\c&H0000FFFF&}I{\c&H00FFFFFF&} started as
+Dialogue: 0,0:01:08.18,0:01:08.68,TikTok,,0,0,0,,Of course. I {\c&H0000FFFF&}started{\c&H00FFFFFF&} as
+Dialogue: 0,0:01:08.68,0:01:08.90,TikTok,,0,0,0,,Of course. I started {\c&H0000FFFF&}as{\c&H00FFFFFF&}
+Dialogue: 0,0:01:08.90,0:01:09.02,TikTok,,0,0,0,,{\c&H0000FFFF&}a{\c&H00FFFFFF&} frontline agent handling billing
+Dialogue: 0,0:01:09.02,0:01:09.77,TikTok,,0,0,0,,a {\c&H0000FFFF&}frontline{\c&H00FFFFFF&} agent handling billing
+Dialogue: 0,0:01:09.77,0:01:10.17,TikTok,,0,0,0,,a frontline {\c&H0000FFFF&}agent{\c&H00FFFFFF&} handling billing
+Dialogue: 0,0:01:10.17,0:01:10.78,TikTok,,0,0,0,,a frontline agent {\c&H0000FFFF&}handling{\c&H00FFFFFF&} billing
+Dialogue: 0,0:01:10.78,0:01:11.29,TikTok,,0,0,0,,a frontline agent handling {\c&H0000FFFF&}billing{\c&H00FFFFFF&}
+Dialogue: 0,0:01:11.29,0:01:11.89,TikTok,,0,0,0,,{\c&H0000FFFF&}questions,{\c&H00FFFFFF&} service interruptions,
+Dialogue: 0,0:01:11.89,0:01:12.53,TikTok,,0,0,0,,questions, {\c&H0000FFFF&}service{\c&H00FFFFFF&} interruptions,
+Dialogue: 0,0:01:12.53,0:01:13.59,TikTok,,0,0,0,,questions, service {\c&H0000FFFF&}interruptions,{\c&H00FFFFFF&}
+Dialogue: 0,0:01:13.59,0:01:13.87,TikTok,,0,0,0,,{\c&H0000FFFF&}and{\c&H00FFFFFF&} account changes for customers
+Dialogue: 0,0:01:13.87,0:01:14.38,TikTok,,0,0,0,,and {\c&H0000FFFF&}account{\c&H00FFFFFF&} changes for customers
+Dialogue: 0,0:01:14.38,0:01:15.24,TikTok,,0,0,0,,and account {\c&H0000FFFF&}changes{\c&H00FFFFFF&} for customers
+Dialogue: 0,0:01:15.24,0:01:15.52,TikTok,,0,0,0,,and account changes {\c&H0000FFFF&}for{\c&H00FFFFFF&} customers
+Dialogue: 0,0:01:15.52,0:01:16.12,TikTok,,0,0,0,,and account changes for {\c&H0000FFFF&}customers{\c&H00FFFFFF&}
+Dialogue: 0,0:01:16.12,0:01:16.33,TikTok,,0,0,0,,{\c&H0000FFFF&}in{\c&H00FFFFFF&} the United States.
+Dialogue: 0,0:01:16.33,0:01:16.61,TikTok,,0,0,0,,in {\c&H0000FFFF&}the{\c&H00FFFFFF&} United States.
+Dialogue: 0,0:01:16.61,0:01:17.13,TikTok,,0,0,0,,in the {\c&H0000FFFF&}United{\c&H00FFFFFF&} States.
+Dialogue: 0,0:01:17.13,0:01:17.58,TikTok,,0,0,0,,in the United {\c&H0000FFFF&}States.{\c&H00FFFFFF&}
+Dialogue: 0,0:01:17.58,0:01:18.08,TikTok,,0,0,0,,{\c&H0000FFFF&}After{\c&H00FFFFFF&} about a year,
+Dialogue: 0,0:01:18.08,0:01:19.66,TikTok,,0,0,0,,After {\c&H0000FFFF&}about{\c&H00FFFFFF&} a year,
+Dialogue: 0,0:01:19.66,0:01:19.79,TikTok,,0,0,0,,After about {\c&H0000FFFF&}a{\c&H00FFFFFF&} year,
+Dialogue: 0,0:01:19.79,0:01:20.13,TikTok,,0,0,0,,After about a {\c&H0000FFFF&}year,{\c&H00FFFFFF&}
+Dialogue: 0,0:01:20.13,0:01:20.26,TikTok,,0,0,0,,{\c&H0000FFFF&}I{\c&H00FFFFFF&} was promoted to senior
+Dialogue: 0,0:01:20.26,0:01:20.54,TikTok,,0,0,0,,I {\c&H0000FFFF&}was{\c&H00FFFFFF&} promoted to senior
+Dialogue: 0,0:01:20.54,0:01:21.23,TikTok,,0,0,0,,I was {\c&H0000FFFF&}promoted{\c&H00FFFFFF&} to senior
+Dialogue: 0,0:01:21.23,0:01:21.44,TikTok,,0,0,0,,I was promoted {\c&H0000FFFF&}to{\c&H00FFFFFF&} senior
+Dialogue: 0,0:01:21.44,0:01:21.90,TikTok,,0,0,0,,I was promoted to {\c&H0000FFFF&}senior{\c&H00FFFFFF&}
+Dialogue: 0,0:01:21.90,0:01:22.30,TikTok,,0,0,0,,{\c&H0000FFFF&}agent.{\c&H00FFFFFF&} By then,
+Dialogue: 0,0:01:22.30,0:01:22.51,TikTok,,0,0,0,,agent. {\c&H0000FFFF&}By{\c&H00FFFFFF&} then,
+Dialogue: 0,0:01:22.51,0:01:24.10,TikTok,,0,0,0,,agent. By {\c&H0000FFFF&}then,{\c&H00FFFFFF&}
+Dialogue: 0,0:01:24.10,0:01:24.23,TikTok,,0,0,0,,{\c&H0000FFFF&}I{\c&H00FFFFFF&} had already learned how
+Dialogue: 0,0:01:24.23,0:01:24.50,TikTok,,0,0,0,,I {\c&H0000FFFF&}had{\c&H00FFFFFF&} already learned how
+Dialogue: 0,0:01:24.50,0:01:25.23,TikTok,,0,0,0,,I had {\c&H0000FFFF&}already{\c&H00FFFFFF&} learned how
+Dialogue: 0,0:01:25.23,0:01:25.73,TikTok,,0,0,0,,I had already {\c&H0000FFFF&}learned{\c&H00FFFFFF&} how
+Dialogue: 0,0:01:25.73,0:01:26.01,TikTok,,0,0,0,,I had already learned {\c&H0000FFFF&}how{\c&H00FFFFFF&}
+Dialogue: 0,0:01:26.01,0:01:26.22,TikTok,,0,0,0,,{\c&H0000FFFF&}to{\c&H00FFFFFF&} handle escalations,
+Dialogue: 0,0:01:26.22,0:01:26.68,TikTok,,0,0,0,,to {\c&H0000FFFF&}handle{\c&H00FFFFFF&} escalations,
+Dialogue: 0,0:01:26.68,0:01:27.37,TikTok,,0,0,0,,to handle {\c&H0000FFFF&}escalations,{\c&H00FFFFFF&}
+Dialogue: 0,0:01:27.37,0:01:28.53,TikTok,,0,0,0,,{\c&H0000FFFF&}document{\c&H00FFFFFF&} complicated cases,
+Dialogue: 0,0:01:28.53,0:01:29.22,TikTok,,0,0,0,,document {\c&H0000FFFF&}complicated{\c&H00FFFFFF&} cases,
+Dialogue: 0,0:01:29.22,0:01:29.72,TikTok,,0,0,0,,document complicated {\c&H0000FFFF&}cases,{\c&H00FFFFFF&}
+Dialogue: 0,0:01:29.72,0:01:30.00,TikTok,,0,0,0,,{\c&H0000FFFF&}and{\c&H00FFFFFF&} support newer colleagues
+Dialogue: 0,0:01:30.00,0:01:30.80,TikTok,,0,0,0,,and {\c&H0000FFFF&}support{\c&H00FFFFFF&} newer colleagues
+Dialogue: 0,0:01:30.80,0:01:31.20,TikTok,,0,0,0,,and support {\c&H0000FFFF&}newer{\c&H00FFFFFF&} colleagues
+Dialogue: 0,0:01:31.20,0:01:31.85,TikTok,,0,0,0,,and support newer {\c&H0000FFFF&}colleagues{\c&H00FFFFFF&}
+Dialogue: 0,0:01:31.85,0:01:32.36,TikTok,,0,0,0,,{\c&H0000FFFF&}during{\c&H00FFFFFF&} busy shifts.
+Dialogue: 0,0:01:32.36,0:01:32.70,TikTok,,0,0,0,,during {\c&H0000FFFF&}busy{\c&H00FFFFFF&} shifts.
+Dialogue: 0,0:01:32.70,0:01:33.79,TikTok,,0,0,0,,during busy {\c&H0000FFFF&}shifts.{\c&H00FFFFFF&}
+Dialogue: 0,0:01:34.31,0:01:34.62,TikTok,,0,0,0,,{\c&H0000FFFF&}What{\c&H00FFFFFF&} made you leave that
+Dialogue: 0,0:01:34.62,0:01:34.98,TikTok,,0,0,0,,What {\c&H0000FFFF&}made{\c&H00FFFFFF&} you leave that
+Dialogue: 0,0:01:34.98,0:01:35.23,TikTok,,0,0,0,,What made {\c&H0000FFFF&}you{\c&H00FFFFFF&} leave that
+Dialogue: 0,0:01:35.23,0:01:35.58,TikTok,,0,0,0,,What made you {\c&H0000FFFF&}leave{\c&H00FFFFFF&} that
+Dialogue: 0,0:01:35.58,0:01:35.89,TikTok,,0,0,0,,What made you leave {\c&H0000FFFF&}that{\c&H00FFFFFF&}
+Dialogue: 0,0:01:35.89,0:01:36.38,TikTok,,0,0,0,,{\c&H0000FFFF&}position?{\c&H00FFFFFF&} I noticed there was
+Dialogue: 0,0:01:36.38,0:01:36.50,TikTok,,0,0,0,,position? {\c&H0000FFFF&}I{\c&H00FFFFFF&} noticed there was
+Dialogue: 0,0:01:36.50,0:01:37.45,TikTok,,0,0,0,,position? I {\c&H0000FFFF&}noticed{\c&H00FFFFFF&} there was
+Dialogue: 0,0:01:37.45,0:01:37.80,TikTok,,0,0,0,,position? I noticed {\c&H0000FFFF&}there{\c&H00FFFFFF&} was
+Dialogue: 0,0:01:37.80,0:01:38.05,TikTok,,0,0,0,,position? I noticed there {\c&H0000FFFF&}was{\c&H00FFFFFF&}
+Dialogue: 0,0:01:38.05,0:01:38.17,TikTok,,0,0,0,,{\c&H0000FFFF&}a{\c&H00FFFFFF&} short gap between that
+Dialogue: 0,0:01:38.17,0:01:38.52,TikTok,,0,0,0,,a {\c&H0000FFFF&}short{\c&H00FFFFFF&} gap between that
+Dialogue: 0,0:01:38.52,0:01:38.77,TikTok,,0,0,0,,a short {\c&H0000FFFF&}gap{\c&H00FFFFFF&} between that
+Dialogue: 0,0:01:38.77,0:01:39.22,TikTok,,0,0,0,,a short gap {\c&H0000FFFF&}between{\c&H00FFFFFF&} that
+Dialogue: 0,0:01:39.22,0:01:39.66,TikTok,,0,0,0,,a short gap between {\c&H0000FFFF&}that{\c&H00FFFFFF&}
+Dialogue: 0,0:01:39.66,0:01:39.91,TikTok,,0,0,0,,{\c&H0000FFFF&}job{\c&H00FFFFFF&} and your most recent
+Dialogue: 0,0:01:39.91,0:01:40.16,TikTok,,0,0,0,,job {\c&H0000FFFF&}and{\c&H00FFFFFF&} your most recent
+Dialogue: 0,0:01:40.16,0:01:40.46,TikTok,,0,0,0,,job and {\c&H0000FFFF&}your{\c&H00FFFFFF&} most recent
+Dialogue: 0,0:01:40.46,0:01:40.77,TikTok,,0,0,0,,job and your {\c&H0000FFFF&}most{\c&H00FFFFFF&} recent
+Dialogue: 0,0:01:40.77,0:01:41.43,TikTok,,0,0,0,,job and your most {\c&H0000FFFF&}recent{\c&H00FFFFFF&}
+Dialogue: 0,0:01:41.43,0:01:41.73,TikTok,,0,0,0,,{\c&H0000FFFF&}role.{\c&H00FFFFFF&} I'm not concerned about
+Dialogue: 0,0:01:41.73,0:01:41.98,TikTok,,0,0,0,,role. {\c&H0000FFFF&}I'm{\c&H00FFFFFF&} not concerned about
+Dialogue: 0,0:01:41.98,0:01:42.23,TikTok,,0,0,0,,role. I'm {\c&H0000FFFF&}not{\c&H00FFFFFF&} concerned about
+Dialogue: 0,0:01:42.23,0:01:42.77,TikTok,,0,0,0,,role. I'm not {\c&H0000FFFF&}concerned{\c&H00FFFFFF&} about
+Dialogue: 0,0:01:42.77,0:01:44.11,TikTok,,0,0,0,,role. I'm not concerned {\c&H0000FFFF&}about{\c&H00FFFFFF&}
+Dialogue: 0,0:01:44.11,0:01:44.35,TikTok,,0,0,0,,{\c&H0000FFFF&}the{\c&H00FFFFFF&} gap itself.
+Dialogue: 0,0:01:44.35,0:01:44.60,TikTok,,0,0,0,,the {\c&H0000FFFF&}gap{\c&H00FFFFFF&} itself.
+Dialogue: 0,0:01:44.60,0:01:45.01,TikTok,,0,0,0,,the gap {\c&H0000FFFF&}itself.{\c&H00FFFFFF&}
+Dialogue: 0,0:01:45.01,0:01:45.19,TikTok,,0,0,0,,{\c&H0000FFFF&}I'd{\c&H00FFFFFF&} just like to understand
+Dialogue: 0,0:01:45.19,0:01:45.50,TikTok,,0,0,0,,I'd {\c&H0000FFFF&}just{\c&H00FFFFFF&} like to understand
+Dialogue: 0,0:01:45.50,0:01:45.80,TikTok,,0,0,0,,I'd just {\c&H0000FFFF&}like{\c&H00FFFFFF&} to understand
+Dialogue: 0,0:01:45.80,0:01:46.61,TikTok,,0,0,0,,I'd just like {\c&H0000FFFF&}to{\c&H00FFFFFF&} understand
+Dialogue: 0,0:01:46.61,0:01:47.19,TikTok,,0,0,0,,I'd just like to {\c&H0000FFFF&}understand{\c&H00FFFFFF&}
+Dialogue: 0,0:01:47.19,0:01:47.49,TikTok,,0,0,0,,{\c&H0000FFFF&}what{\c&H00FFFFFF&} had happened and what
+Dialogue: 0,0:01:47.49,0:01:47.74,TikTok,,0,0,0,,what {\c&H0000FFFF&}had{\c&H00FFFFFF&} happened and what
+Dialogue: 0,0:01:47.74,0:01:48.23,TikTok,,0,0,0,,what had {\c&H0000FFFF&}happened{\c&H00FFFFFF&} and what
+Dialogue: 0,0:01:48.23,0:01:48.48,TikTok,,0,0,0,,what had happened {\c&H0000FFFF&}and{\c&H00FFFFFF&} what
+Dialogue: 0,0:01:48.48,0:01:49.04,TikTok,,0,0,0,,what had happened and {\c&H0000FFFF&}what{\c&H00FFFFFF&}
+Dialogue: 0,0:01:49.04,0:01:49.29,TikTok,,0,0,0,,{\c&H0000FFFF&}you{\c&H00FFFFFF&} were looking for next.
+Dialogue: 0,0:01:49.29,0:01:49.60,TikTok,,0,0,0,,you {\c&H0000FFFF&}were{\c&H00FFFFFF&} looking for next.
+Dialogue: 0,0:01:49.60,0:01:50.05,TikTok,,0,0,0,,you were {\c&H0000FFFF&}looking{\c&H00FFFFFF&} for next.
+Dialogue: 0,0:01:50.05,0:01:50.29,TikTok,,0,0,0,,you were looking {\c&H0000FFFF&}for{\c&H00FFFFFF&} next.
+Dialogue: 0,0:01:50.29,0:01:51.29,TikTok,,0,0,0,,you were looking for {\c&H0000FFFF&}next.{\c&H00FFFFFF&}
+Dialogue: 0,0:01:51.89,0:01:52.15,TikTok,,0,0,0,,{\c&H0000FFFF&}The{\c&H00FFFFFF&} company had lost a
+Dialogue: 0,0:01:52.15,0:01:52.62,TikTok,,0,0,0,,The {\c&H0000FFFF&}company{\c&H00FFFFFF&} had lost a
+Dialogue: 0,0:01:52.62,0:01:52.88,TikTok,,0,0,0,,The company {\c&H0000FFFF&}had{\c&H00FFFFFF&} lost a
+Dialogue: 0,0:01:52.88,0:01:53.20,TikTok,,0,0,0,,The company had {\c&H0000FFFF&}lost{\c&H00FFFFFF&} a
+Dialogue: 0,0:01:53.20,0:01:53.32,TikTok,,0,0,0,,The company had lost {\c&H0000FFFF&}a{\c&H00FFFFFF&}
+Dialogue: 0,0:01:53.32,0:01:53.70,TikTok,,0,0,0,,{\c&H0000FFFF&}major{\c&H00FFFFFF&} client, and our department
+Dialogue: 0,0:01:53.70,0:01:54.12,TikTok,,0,0,0,,major {\c&H0000FFFF&}client,{\c&H00FFFFFF&} and our department
+Dialogue: 0,0:01:54.12,0:01:54.68,TikTok,,0,0,0,,major client, {\c&H0000FFFF&}and{\c&H00FFFFFF&} our department
+Dialogue: 0,0:01:54.68,0:01:54.94,TikTok,,0,0,0,,major client, and {\c&H0000FFFF&}our{\c&H00FFFFFF&} department
+Dialogue: 0,0:01:54.94,0:01:55.55,TikTok,,0,0,0,,major client, and our {\c&H0000FFFF&}department{\c&H00FFFFFF&}
+Dialogue: 0,0:01:55.55,0:01:55.81,TikTok,,0,0,0,,{\c&H0000FFFF&}was{\c&H00FFFFFF&} restructured. Several teams were
+Dialogue: 0,0:01:55.81,0:01:56.88,TikTok,,0,0,0,,was {\c&H0000FFFF&}restructured.{\c&H00FFFFFF&} Several teams were
+Dialogue: 0,0:01:56.88,0:01:57.35,TikTok,,0,0,0,,was restructured. {\c&H0000FFFF&}Several{\c&H00FFFFFF&} teams were
+Dialogue: 0,0:01:57.35,0:01:57.72,TikTok,,0,0,0,,was restructured. Several {\c&H0000FFFF&}teams{\c&H00FFFFFF&} were
+Dialogue: 0,0:01:57.72,0:01:58.04,TikTok,,0,0,0,,was restructured. Several teams {\c&H0000FFFF&}were{\c&H00FFFFFF&}
+Dialogue: 0,0:01:58.04,0:01:58.57,TikTok,,0,0,0,,{\c&H0000FFFF&}reduced,{\c&H00FFFFFF&} including mine.
+Dialogue: 0,0:01:58.57,0:01:59.13,TikTok,,0,0,0,,reduced, {\c&H0000FFFF&}including{\c&H00FFFFFF&} mine.
+Dialogue: 0,0:01:59.13,0:01:59.45,TikTok,,0,0,0,,reduced, including {\c&H0000FFFF&}mine.{\c&H00FFFFFF&}
+Dialogue: 0,0:01:59.45,0:01:59.57,TikTok,,0,0,0,,{\c&H0000FFFF&}I{\c&H00FFFFFF&} had been considering a
+Dialogue: 0,0:01:59.57,0:02:01.06,TikTok,,0,0,0,,I {\c&H0000FFFF&}had{\c&H00FFFFFF&} been considering a
+Dialogue: 0,0:02:01.06,0:02:01.38,TikTok,,0,0,0,,I had {\c&H0000FFFF&}been{\c&H00FFFFFF&} considering a
+Dialogue: 0,0:02:01.38,0:02:02.02,TikTok,,0,0,0,,I had been {\c&H0000FFFF&}considering{\c&H00FFFFFF&} a
+Dialogue: 0,0:02:02.02,0:02:02.14,TikTok,,0,0,0,,I had been considering {\c&H0000FFFF&}a{\c&H00FFFFFF&}
+Dialogue: 0,0:02:02.14,0:02:02.46,TikTok,,0,0,0,,{\c&H0000FFFF&}move{\c&H00FFFFFF&} into a more technical
+Dialogue: 0,0:02:02.46,0:02:02.78,TikTok,,0,0,0,,move {\c&H0000FFFF&}into{\c&H00FFFFFF&} a more technical
+Dialogue: 0,0:02:02.78,0:02:02.90,TikTok,,0,0,0,,move into {\c&H0000FFFF&}a{\c&H00FFFFFF&} more technical
+Dialogue: 0,0:02:02.90,0:02:03.22,TikTok,,0,0,0,,move into a {\c&H0000FFFF&}more{\c&H00FFFFFF&} technical
+Dialogue: 0,0:02:03.22,0:02:03.78,TikTok,,0,0,0,,move into a more {\c&H0000FFFF&}technical{\c&H00FFFFFF&}
+Dialogue: 0,0:02:03.78,0:02:04.26,TikTok,,0,0,0,,{\c&H0000FFFF&}support{\c&H00FFFFFF&} environment anyway,
+Dialogue: 0,0:02:04.26,0:02:04.90,TikTok,,0,0,0,,support {\c&H0000FFFF&}environment{\c&H00FFFFFF&} anyway,
+Dialogue: 0,0:02:04.90,0:02:05.33,TikTok,,0,0,0,,support environment {\c&H0000FFFF&}anyway,{\c&H00FFFFFF&}
+Dialogue: 0,0:02:05.33,0:02:05.52,TikTok,,0,0,0,,{\c&H0000FFFF&}so{\c&H00FFFFFF&} I used the next
+Dialogue: 0,0:02:05.52,0:02:05.64,TikTok,,0,0,0,,so {\c&H0000FFFF&}I{\c&H00FFFFFF&} used the next
+Dialogue: 0,0:02:05.64,0:02:05.96,TikTok,,0,0,0,,so I {\c&H0000FFFF&}used{\c&H00FFFFFF&} the next
+Dialogue: 0,0:02:05.96,0:02:06.28,TikTok,,0,0,0,,so I used {\c&H0000FFFF&}the{\c&H00FFFFFF&} next
+Dialogue: 0,0:02:06.28,0:02:06.60,TikTok,,0,0,0,,so I used the {\c&H0000FFFF&}next{\c&H00FFFFFF&}
+Dialogue: 0,0:02:06.60,0:02:06.86,TikTok,,0,0,0,,{\c&H0000FFFF&}few{\c&H00FFFFFF&} months to improve my
+Dialogue: 0,0:02:06.86,0:02:07.29,TikTok,,0,0,0,,few {\c&H0000FFFF&}months{\c&H00FFFFFF&} to improve my
+Dialogue: 0,0:02:07.29,0:02:07.48,TikTok,,0,0,0,,few months {\c&H0000FFFF&}to{\c&H00FFFFFF&} improve my
+Dialogue: 0,0:02:07.48,0:02:07.96,TikTok,,0,0,0,,few months to {\c&H0000FFFF&}improve{\c&H00FFFFFF&} my
+Dialogue: 0,0:02:07.96,0:02:08.61,TikTok,,0,0,0,,few months to improve {\c&H0000FFFF&}my{\c&H00FFFFFF&}
+Dialogue: 0,0:02:08.61,0:02:10.31,TikTok,,0,0,0,,{\c&H0000FFFF&}English{\c&H00FFFFFF&} and complete online courses
+Dialogue: 0,0:02:10.31,0:02:10.57,TikTok,,0,0,0,,English {\c&H0000FFFF&}and{\c&H00FFFFFF&} complete online courses
+Dialogue: 0,0:02:10.57,0:02:11.15,TikTok,,0,0,0,,English and {\c&H0000FFFF&}complete{\c&H00FFFFFF&} online courses
+Dialogue: 0,0:02:11.15,0:02:11.57,TikTok,,0,0,0,,English and complete {\c&H0000FFFF&}online{\c&H00FFFFFF&} courses
+Dialogue: 0,0:02:11.57,0:02:12.05,TikTok,,0,0,0,,English and complete online {\c&H0000FFFF&}courses{\c&H00FFFFFF&}
+Dialogue: 0,0:02:12.05,0:02:12.24,TikTok,,0,0,0,,{\c&H0000FFFF&}in{\c&H00FFFFFF&} customer service systems.
+Dialogue: 0,0:02:12.24,0:02:12.76,TikTok,,0,0,0,,in {\c&H0000FFFF&}customer{\c&H00FFFFFF&} service systems.
+Dialogue: 0,0:02:12.76,0:02:13.23,TikTok,,0,0,0,,in customer {\c&H0000FFFF&}service{\c&H00FFFFFF&} systems.
+Dialogue: 0,0:02:13.23,0:02:14.56,TikTok,,0,0,0,,in customer service {\c&H0000FFFF&}systems.{\c&H00FFFFFF&}
+Dialogue: 0,0:02:14.56,0:02:14.94,TikTok,,0,0,0,,{\c&H0000FFFF&}After{\c&H00FFFFFF&} that, I joined a
+Dialogue: 0,0:02:14.94,0:02:15.25,TikTok,,0,0,0,,After {\c&H0000FFFF&}that,{\c&H00FFFFFF&} I joined a
+Dialogue: 0,0:02:15.25,0:02:15.38,TikTok,,0,0,0,,After that, {\c&H0000FFFF&}I{\c&H00FFFFFF&} joined a
+Dialogue: 0,0:02:15.38,0:02:15.80,TikTok,,0,0,0,,After that, I {\c&H0000FFFF&}joined{\c&H00FFFFFF&} a
+Dialogue: 0,0:02:15.80,0:02:15.92,TikTok,,0,0,0,,After that, I joined {\c&H0000FFFF&}a{\c&H00FFFFFF&}
+Dialogue: 0,0:02:15.92,0:02:16.49,TikTok,,0,0,0,,{\c&H0000FFFF&}smaller{\c&H00FFFFFF&} support team on
+Dialogue: 0,0:02:16.49,0:02:17.02,TikTok,,0,0,0,,smaller {\c&H0000FFFF&}support{\c&H00FFFFFF&} team on
+Dialogue: 0,0:02:17.02,0:02:17.34,TikTok,,0,0,0,,smaller support {\c&H0000FFFF&}team{\c&H00FFFFFF&} on
+Dialogue: 0,0:02:17.34,0:02:17.54,TikTok,,0,0,0,,smaller support team {\c&H0000FFFF&}on{\c&H00FFFFFF&}
+Dialogue: 0,0:02:17.54,0:02:17.66,TikTok,,0,0,0,,{\c&H0000FFFF&}a{\c&H00FFFFFF&} temporary contract.
+Dialogue: 0,0:02:17.66,0:02:18.22,TikTok,,0,0,0,,a {\c&H0000FFFF&}temporary{\c&H00FFFFFF&} contract.
+Dialogue: 0,0:02:18.22,0:02:19.54,TikTok,,0,0,0,,a temporary {\c&H0000FFFF&}contract.{\c&H00FFFFFF&}
+Dialogue: 0,0:02:20.34,0:02:20.69,TikTok,,0,0,0,,{\c&H0000FFFF&}That{\c&H00FFFFFF&} makes sense.
+Dialogue: 0,0:02:20.69,0:02:21.10,TikTok,,0,0,0,,That {\c&H0000FFFF&}makes{\c&H00FFFFFF&} sense.
+Dialogue: 0,0:02:21.10,0:02:21.51,TikTok,,0,0,0,,That makes {\c&H0000FFFF&}sense.{\c&H00FFFFFF&}
+Dialogue: 0,0:02:21.51,0:02:22.46,TikTok,,0,0,0,,{\c&H0000FFFF&}Let{\c&H00FFFFFF&} me ask about performance.
+Dialogue: 0,0:02:22.46,0:02:22.67,TikTok,,0,0,0,,Let {\c&H0000FFFF&}me{\c&H00FFFFFF&} ask about performance.
+Dialogue: 0,0:02:22.67,0:02:22.96,TikTok,,0,0,0,,Let me {\c&H0000FFFF&}ask{\c&H00FFFFFF&} about performance.
+Dialogue: 0,0:02:22.96,0:02:23.37,TikTok,,0,0,0,,Let me ask {\c&H0000FFFF&}about{\c&H00FFFFFF&} performance.
+Dialogue: 0,0:02:23.37,0:02:24.38,TikTok,,0,0,0,,Let me ask about {\c&H0000FFFF&}performance.{\c&H00FFFFFF&}
+Dialogue: 0,0:02:24.38,0:02:24.60,TikTok,,0,0,0,,{\c&H0000FFFF&}At{\c&H00FFFFFF&} your previous company,
+Dialogue: 0,0:02:24.60,0:02:25.01,TikTok,,0,0,0,,At {\c&H0000FFFF&}your{\c&H00FFFFFF&} previous company,
+Dialogue: 0,0:02:25.01,0:02:25.58,TikTok,,0,0,0,,At your {\c&H0000FFFF&}previous{\c&H00FFFFFF&} company,
+Dialogue: 0,0:02:25.58,0:02:26.48,TikTok,,0,0,0,,At your previous {\c&H0000FFFF&}company,{\c&H00FFFFFF&}
+Dialogue: 0,0:02:26.48,0:02:26.83,TikTok,,0,0,0,,{\c&H0000FFFF&}what{\c&H00FFFFFF&} targets were you expected
+Dialogue: 0,0:02:26.83,0:02:27.35,TikTok,,0,0,0,,what {\c&H0000FFFF&}targets{\c&H00FFFFFF&} were you expected
+Dialogue: 0,0:02:27.35,0:02:27.70,TikTok,,0,0,0,,what targets {\c&H0000FFFF&}were{\c&H00FFFFFF&} you expected
+Dialogue: 0,0:02:27.70,0:02:27.99,TikTok,,0,0,0,,what targets were {\c&H0000FFFF&}you{\c&H00FFFFFF&} expected
+Dialogue: 0,0:02:27.99,0:02:29.55,TikTok,,0,0,0,,what targets were you {\c&H0000FFFF&}expected{\c&H00FFFFFF&}
+Dialogue: 0,0:02:29.55,0:02:29.76,TikTok,,0,0,0,,{\c&H0000FFFF&}to{\c&H00FFFFFF&} meet? We track customer
+Dialogue: 0,0:02:29.76,0:02:30.22,TikTok,,0,0,0,,to {\c&H0000FFFF&}meet?{\c&H00FFFFFF&} We track customer
+Dialogue: 0,0:02:30.22,0:02:30.43,TikTok,,0,0,0,,to meet? {\c&H0000FFFF&}We{\c&H00FFFFFF&} track customer
+Dialogue: 0,0:02:30.43,0:02:30.84,TikTok,,0,0,0,,to meet? We {\c&H0000FFFF&}track{\c&H00FFFFFF&} customer
+Dialogue: 0,0:02:30.84,0:02:31.41,TikTok,,0,0,0,,to meet? We track {\c&H0000FFFF&}customer{\c&H00FFFFFF&}
+Dialogue: 0,0:02:31.41,0:02:32.43,TikTok,,0,0,0,,{\c&H0000FFFF&}satisfaction,{\c&H00FFFFFF&} quality scores,
+Dialogue: 0,0:02:32.43,0:02:32.95,TikTok,,0,0,0,,satisfaction, {\c&H0000FFFF&}quality{\c&H00FFFFFF&} scores,
+Dialogue: 0,0:02:32.95,0:02:33.56,TikTok,,0,0,0,,satisfaction, quality {\c&H0000FFFF&}scores,{\c&H00FFFFFF&}
+Dialogue: 0,0:02:33.56,0:02:34.22,TikTok,,0,0,0,,{\c&H0000FFFF&}attendance,{\c&H00FFFFFF&} and average handling time.
+Dialogue: 0,0:02:34.22,0:02:34.57,TikTok,,0,0,0,,attendance, {\c&H0000FFFF&}and{\c&H00FFFFFF&} average handling time.
+Dialogue: 0,0:02:34.57,0:02:35.09,TikTok,,0,0,0,,attendance, and {\c&H0000FFFF&}average{\c&H00FFFFFF&} handling time.
+Dialogue: 0,0:02:35.09,0:02:35.66,TikTok,,0,0,0,,attendance, and average {\c&H0000FFFF&}handling{\c&H00FFFFFF&} time.
+Dialogue: 0,0:02:35.66,0:02:36.01,TikTok,,0,0,0,,attendance, and average handling {\c&H0000FFFF&}time.{\c&H00FFFFFF&}
+Dialogue: 0,0:02:36.01,0:02:37.44,TikTok,,0,0,0,,{\c&H0000FFFF&}Sometimes{\c&H00FFFFFF&} those metrics pull in
+Dialogue: 0,0:02:37.44,0:02:37.85,TikTok,,0,0,0,,Sometimes {\c&H0000FFFF&}those{\c&H00FFFFFF&} metrics pull in
+Dialogue: 0,0:02:37.85,0:02:38.37,TikTok,,0,0,0,,Sometimes those {\c&H0000FFFF&}metrics{\c&H00FFFFFF&} pull in
+Dialogue: 0,0:02:38.37,0:02:38.72,TikTok,,0,0,0,,Sometimes those metrics {\c&H0000FFFF&}pull{\c&H00FFFFFF&} in
+Dialogue: 0,0:02:38.72,0:02:39.04,TikTok,,0,0,0,,Sometimes those metrics pull {\c&H0000FFFF&}in{\c&H00FFFFFF&}
+Dialogue: 0,0:02:39.04,0:02:39.66,TikTok,,0,0,0,,{\c&H0000FFFF&}different{\c&H00FFFFFF&} directions, so I'm interested
+Dialogue: 0,0:02:39.66,0:02:40.33,TikTok,,0,0,0,,different {\c&H0000FFFF&}directions,{\c&H00FFFFFF&} so I'm interested
+Dialogue: 0,0:02:40.33,0:02:40.54,TikTok,,0,0,0,,different directions, {\c&H0000FFFF&}so{\c&H00FFFFFF&} I'm interested
+Dialogue: 0,0:02:40.54,0:02:41.22,TikTok,,0,0,0,,different directions, so {\c&H0000FFFF&}I'm{\c&H00FFFFFF&} interested
+Dialogue: 0,0:02:41.22,0:02:41.89,TikTok,,0,0,0,,different directions, so I'm {\c&H0000FFFF&}interested{\c&H00FFFFFF&}
+Dialogue: 0,0:02:41.89,0:02:42.10,TikTok,,0,0,0,,{\c&H0000FFFF&}in{\c&H00FFFFFF&} how you balanced them.
+Dialogue: 0,0:02:42.10,0:02:42.39,TikTok,,0,0,0,,in {\c&H0000FFFF&}how{\c&H00FFFFFF&} you balanced them.
+Dialogue: 0,0:02:42.39,0:02:42.68,TikTok,,0,0,0,,in how {\c&H0000FFFF&}you{\c&H00FFFFFF&} balanced them.
+Dialogue: 0,0:02:42.68,0:02:43.25,TikTok,,0,0,0,,in how you {\c&H0000FFFF&}balanced{\c&H00FFFFFF&} them.
+Dialogue: 0,0:02:43.25,0:02:43.96,TikTok,,0,0,0,,in how you balanced {\c&H0000FFFF&}them.{\c&H00FFFFFF&}
+Dialogue: 0,0:02:44.60,0:02:44.92,TikTok,,0,0,0,,{\c&H0000FFFF&}Our{\c&H00FFFFFF&} satisfaction target was eighty-five
+Dialogue: 0,0:02:44.92,0:02:45.80,TikTok,,0,0,0,,Our {\c&H0000FFFF&}satisfaction{\c&H00FFFFFF&} target was eighty-five
+Dialogue: 0,0:02:45.80,0:02:46.30,TikTok,,0,0,0,,Our satisfaction {\c&H0000FFFF&}target{\c&H00FFFFFF&} was eighty-five
+Dialogue: 0,0:02:46.30,0:02:46.62,TikTok,,0,0,0,,Our satisfaction target {\c&H0000FFFF&}was{\c&H00FFFFFF&} eighty-five
+Dialogue: 0,0:02:46.62,0:02:47.48,TikTok,,0,0,0,,Our satisfaction target was {\c&H0000FFFF&}eighty-five{\c&H00FFFFFF&}
+Dialogue: 0,0:02:47.48,0:02:48.14,TikTok,,0,0,0,,{\c&H0000FFFF&}percent,{\c&H00FFFFFF&} and the quality target
+Dialogue: 0,0:02:48.14,0:02:48.55,TikTok,,0,0,0,,percent, {\c&H0000FFFF&}and{\c&H00FFFFFF&} the quality target
+Dialogue: 0,0:02:48.55,0:02:48.87,TikTok,,0,0,0,,percent, and {\c&H0000FFFF&}the{\c&H00FFFFFF&} quality target
+Dialogue: 0,0:02:48.87,0:02:49.89,TikTok,,0,0,0,,percent, and the {\c&H0000FFFF&}quality{\c&H00FFFFFF&} target
+Dialogue: 0,0:02:49.89,0:02:50.40,TikTok,,0,0,0,,percent, and the quality {\c&H0000FFFF&}target{\c&H00FFFFFF&}
+Dialogue: 0,0:02:50.40,0:02:51.13,TikTok,,0,0,0,,{\c&H0000FFFF&}was{\c&H00FFFFFF&} ninety percent.
+Dialogue: 0,0:02:51.13,0:02:51.63,TikTok,,0,0,0,,was {\c&H0000FFFF&}ninety{\c&H00FFFFFF&} percent.
+Dialogue: 0,0:02:51.63,0:02:52.20,TikTok,,0,0,0,,was ninety {\c&H0000FFFF&}percent.{\c&H00FFFFFF&}
+Dialogue: 0,0:02:52.20,0:02:52.76,TikTok,,0,0,0,,{\c&H0000FFFF&}During{\c&H00FFFFFF&} my last six months,
+Dialogue: 0,0:02:52.76,0:02:53.00,TikTok,,0,0,0,,During {\c&H0000FFFF&}my{\c&H00FFFFFF&} last six months,
+Dialogue: 0,0:02:53.00,0:02:53.38,TikTok,,0,0,0,,During my {\c&H0000FFFF&}last{\c&H00FFFFFF&} six months,
+Dialogue: 0,0:02:53.38,0:02:53.69,TikTok,,0,0,0,,During my last {\c&H0000FFFF&}six{\c&H00FFFFFF&} months,
+Dialogue: 0,0:02:53.69,0:02:55.41,TikTok,,0,0,0,,During my last six {\c&H0000FFFF&}months,{\c&H00FFFFFF&}
+Dialogue: 0,0:02:55.41,0:02:55.56,TikTok,,0,0,0,,{\c&H0000FFFF&}I{\c&H00FFFFFF&} consistently exceeded both.
+Dialogue: 0,0:02:55.56,0:02:56.38,TikTok,,0,0,0,,I {\c&H0000FFFF&}consistently{\c&H00FFFFFF&} exceeded both.
+Dialogue: 0,0:02:56.38,0:02:57.58,TikTok,,0,0,0,,I consistently {\c&H0000FFFF&}exceeded{\c&H00FFFFFF&} both.
+Dialogue: 0,0:02:57.58,0:02:57.96,TikTok,,0,0,0,,I consistently exceeded {\c&H0000FFFF&}both.{\c&H00FFFFFF&}
+Dialogue: 0,0:02:57.96,0:02:58.20,TikTok,,0,0,0,,{\c&H0000FFFF&}My{\c&H00FFFFFF&} handling time had initially
+Dialogue: 0,0:02:58.20,0:02:58.81,TikTok,,0,0,0,,My {\c&H0000FFFF&}handling{\c&H00FFFFFF&} time had initially
+Dialogue: 0,0:02:58.81,0:02:59.20,TikTok,,0,0,0,,My handling {\c&H0000FFFF&}time{\c&H00FFFFFF&} had initially
+Dialogue: 0,0:02:59.20,0:03:00.80,TikTok,,0,0,0,,My handling time {\c&H0000FFFF&}had{\c&H00FFFFFF&} initially
+Dialogue: 0,0:03:00.80,0:03:01.47,TikTok,,0,0,0,,My handling time had {\c&H0000FFFF&}initially{\c&H00FFFFFF&}
+Dialogue: 0,0:03:01.47,0:03:01.85,TikTok,,0,0,0,,{\c&H0000FFFF&}been{\c&H00FFFFFF&} higher than the team's
+Dialogue: 0,0:03:01.85,0:03:02.36,TikTok,,0,0,0,,been {\c&H0000FFFF&}higher{\c&H00FFFFFF&} than the team's
+Dialogue: 0,0:03:02.36,0:03:02.74,TikTok,,0,0,0,,been higher {\c&H0000FFFF&}than{\c&H00FFFFFF&} the team's
+Dialogue: 0,0:03:02.74,0:03:03.05,TikTok,,0,0,0,,been higher than {\c&H0000FFFF&}the{\c&H00FFFFFF&} team's
+Dialogue: 0,0:03:03.05,0:03:03.49,TikTok,,0,0,0,,been higher than the {\c&H0000FFFF&}team's{\c&H00FFFFFF&}
+Dialogue: 0,0:03:03.49,0:03:04.06,TikTok,,0,0,0,,{\c&H0000FFFF&}average{\c&H00FFFFFF&} because I spent too
+Dialogue: 0,0:03:04.06,0:03:05.00,TikTok,,0,0,0,,average {\c&H0000FFFF&}because{\c&H00FFFFFF&} I spent too
+Dialogue: 0,0:03:05.00,0:03:05.15,TikTok,,0,0,0,,average because {\c&H0000FFFF&}I{\c&H00FFFFFF&} spent too
+Dialogue: 0,0:03:05.15,0:03:05.65,TikTok,,0,0,0,,average because I {\c&H0000FFFF&}spent{\c&H00FFFFFF&} too
+Dialogue: 0,0:03:05.65,0:03:06.02,TikTok,,0,0,0,,average because I spent {\c&H0000FFFF&}too{\c&H00FFFFFF&}
+Dialogue: 0,0:03:06.02,0:03:06.40,TikTok,,0,0,0,,{\c&H0000FFFF&}long{\c&H00FFFFFF&} explaining every detail.
+Dialogue: 0,0:03:06.40,0:03:07.13,TikTok,,0,0,0,,long {\c&H0000FFFF&}explaining{\c&H00FFFFFF&} every detail.
+Dialogue: 0,0:03:07.13,0:03:07.57,TikTok,,0,0,0,,long explaining {\c&H0000FFFF&}every{\c&H00FFFFFF&} detail.
+Dialogue: 0,0:03:07.57,0:03:08.08,TikTok,,0,0,0,,long explaining every {\c&H0000FFFF&}detail.{\c&H00FFFFFF&}
+Dialogue: 0,0:03:08.08,0:03:09.72,TikTok,,0,0,0,,{\c&H0000FFFF&}Once{\c&H00FFFFFF&} my supervisor had pointed
+Dialogue: 0,0:03:09.72,0:03:09.96,TikTok,,0,0,0,,Once {\c&H0000FFFF&}my{\c&H00FFFFFF&} supervisor had pointed
+Dialogue: 0,0:03:09.96,0:03:10.68,TikTok,,0,0,0,,Once my {\c&H0000FFFF&}supervisor{\c&H00FFFFFF&} had pointed
+Dialogue: 0,0:03:10.68,0:03:10.99,TikTok,,0,0,0,,Once my supervisor {\c&H0000FFFF&}had{\c&H00FFFFFF&} pointed
+Dialogue: 0,0:03:10.99,0:03:11.55,TikTok,,0,0,0,,Once my supervisor had {\c&H0000FFFF&}pointed{\c&H00FFFFFF&}
+Dialogue: 0,0:03:11.55,0:03:11.94,TikTok,,0,0,0,,{\c&H0000FFFF&}that{\c&H00FFFFFF&} out, I learned to
+Dialogue: 0,0:03:11.94,0:03:12.25,TikTok,,0,0,0,,that {\c&H0000FFFF&}out,{\c&H00FFFFFF&} I learned to
+Dialogue: 0,0:03:12.25,0:03:12.39,TikTok,,0,0,0,,that out, {\c&H0000FFFF&}I{\c&H00FFFFFF&} learned to
+Dialogue: 0,0:03:12.39,0:03:13.38,TikTok,,0,0,0,,that out, I {\c&H0000FFFF&}learned{\c&H00FFFFFF&} to
+Dialogue: 0,0:03:13.38,0:03:13.61,TikTok,,0,0,0,,that out, I learned {\c&H0000FFFF&}to{\c&H00FFFFFF&}
+Dialogue: 0,0:03:13.61,0:03:13.85,TikTok,,0,0,0,,{\c&H0000FFFF&}be{\c&H00FFFFFF&} clearer without rushing customers.
+Dialogue: 0,0:03:13.85,0:03:14.41,TikTok,,0,0,0,,be {\c&H0000FFFF&}clearer{\c&H00FFFFFF&} without rushing customers.
+Dialogue: 0,0:03:14.41,0:03:14.97,TikTok,,0,0,0,,be clearer {\c&H0000FFFF&}without{\c&H00FFFFFF&} rushing customers.
+Dialogue: 0,0:03:14.97,0:03:15.54,TikTok,,0,0,0,,be clearer without {\c&H0000FFFF&}rushing{\c&H00FFFFFF&} customers.
+Dialogue: 0,0:03:15.54,0:03:16.73,TikTok,,0,0,0,,be clearer without rushing {\c&H0000FFFF&}customers.{\c&H00FFFFFF&}
+Dialogue: 0,0:03:17.21,0:03:17.48,TikTok,,0,0,0,,{\c&H0000FFFF&}Can{\c&H00FFFFFF&} you give me a
+Dialogue: 0,0:03:17.48,0:03:17.74,TikTok,,0,0,0,,Can {\c&H0000FFFF&}you{\c&H00FFFFFF&} give me a
+Dialogue: 0,0:03:17.74,0:03:18.07,TikTok,,0,0,0,,Can you {\c&H0000FFFF&}give{\c&H00FFFFFF&} me a
+Dialogue: 0,0:03:18.07,0:03:18.27,TikTok,,0,0,0,,Can you give {\c&H0000FFFF&}me{\c&H00FFFFFF&} a
+Dialogue: 0,0:03:18.27,0:03:18.39,TikTok,,0,0,0,,Can you give me {\c&H0000FFFF&}a{\c&H00FFFFFF&}
+Dialogue: 0,0:03:18.39,0:03:18.92,TikTok,,0,0,0,,{\c&H0000FFFF&}specific{\c&H00FFFFFF&} example of a difficult
+Dialogue: 0,0:03:18.92,0:03:19.40,TikTok,,0,0,0,,specific {\c&H0000FFFF&}example{\c&H00FFFFFF&} of a difficult
+Dialogue: 0,0:03:19.40,0:03:19.60,TikTok,,0,0,0,,specific example {\c&H0000FFFF&}of{\c&H00FFFFFF&} a difficult
+Dialogue: 0,0:03:19.60,0:03:19.72,TikTok,,0,0,0,,specific example of {\c&H0000FFFF&}a{\c&H00FFFFFF&} difficult
+Dialogue: 0,0:03:19.72,0:03:20.29,TikTok,,0,0,0,,specific example of a {\c&H0000FFFF&}difficult{\c&H00FFFFFF&}
+Dialogue: 0,0:03:20.29,0:03:21.87,TikTok,,0,0,0,,{\c&H0000FFFF&}customer?{\c&H00FFFFFF&} I'd like to hear
+Dialogue: 0,0:03:21.87,0:03:22.07,TikTok,,0,0,0,,customer? {\c&H0000FFFF&}I'd{\c&H00FFFFFF&} like to hear
+Dialogue: 0,0:03:22.07,0:03:22.39,TikTok,,0,0,0,,customer? I'd {\c&H0000FFFF&}like{\c&H00FFFFFF&} to hear
+Dialogue: 0,0:03:22.39,0:03:22.59,TikTok,,0,0,0,,customer? I'd like {\c&H0000FFFF&}to{\c&H00FFFFFF&} hear
+Dialogue: 0,0:03:22.59,0:03:22.92,TikTok,,0,0,0,,customer? I'd like to {\c&H0000FFFF&}hear{\c&H00FFFFFF&}
+Dialogue: 0,0:03:22.92,0:03:23.30,TikTok,,0,0,0,,{\c&H0000FFFF&}what{\c&H00FFFFFF&} the problem was,
+Dialogue: 0,0:03:23.30,0:03:23.57,TikTok,,0,0,0,,what {\c&H0000FFFF&}the{\c&H00FFFFFF&} problem was,
+Dialogue: 0,0:03:23.57,0:03:24.05,TikTok,,0,0,0,,what the {\c&H0000FFFF&}problem{\c&H00FFFFFF&} was,
+Dialogue: 0,0:03:24.05,0:03:24.70,TikTok,,0,0,0,,what the problem {\c&H0000FFFF&}was,{\c&H00FFFFFF&}
+Dialogue: 0,0:03:24.70,0:03:25.02,TikTok,,0,0,0,,{\c&H0000FFFF&}what{\c&H00FFFFFF&} you did,
+Dialogue: 0,0:03:25.02,0:03:25.29,TikTok,,0,0,0,,what {\c&H0000FFFF&}you{\c&H00FFFFFF&} did,
+Dialogue: 0,0:03:25.29,0:03:25.81,TikTok,,0,0,0,,what you {\c&H0000FFFF&}did,{\c&H00FFFFFF&}
+Dialogue: 0,0:03:25.81,0:03:26.08,TikTok,,0,0,0,,{\c&H0000FFFF&}and{\c&H00FFFFFF&} how the situation ended.
+Dialogue: 0,0:03:26.08,0:03:26.34,TikTok,,0,0,0,,and {\c&H0000FFFF&}how{\c&H00FFFFFF&} the situation ended.
+Dialogue: 0,0:03:26.34,0:03:26.61,TikTok,,0,0,0,,and how {\c&H0000FFFF&}the{\c&H00FFFFFF&} situation ended.
+Dialogue: 0,0:03:26.61,0:03:27.18,TikTok,,0,0,0,,and how the {\c&H0000FFFF&}situation{\c&H00FFFFFF&} ended.
+Dialogue: 0,0:03:27.18,0:03:28.06,TikTok,,0,0,0,,and how the situation {\c&H0000FFFF&}ended.{\c&H00FFFFFF&}
+Dialogue: 0,0:03:28.06,0:03:28.26,TikTok,,0,0,0,,{\c&H0000FFFF&}It{\c&H00FFFFFF&} doesn't have to be
+Dialogue: 0,0:03:28.26,0:03:28.69,TikTok,,0,0,0,,It {\c&H0000FFFF&}doesn't{\c&H00FFFFFF&} have to be
+Dialogue: 0,0:03:28.69,0:03:29.02,TikTok,,0,0,0,,It doesn't {\c&H0000FFFF&}have{\c&H00FFFFFF&} to be
+Dialogue: 0,0:03:29.02,0:03:29.36,TikTok,,0,0,0,,It doesn't have {\c&H0000FFFF&}to{\c&H00FFFFFF&} be
+Dialogue: 0,0:03:29.36,0:03:29.56,TikTok,,0,0,0,,It doesn't have to {\c&H0000FFFF&}be{\c&H00FFFFFF&}
+Dialogue: 0,0:03:29.56,0:03:29.68,TikTok,,0,0,0,,{\c&H0000FFFF&}a{\c&H00FFFFFF&} perfect success story.
+Dialogue: 0,0:03:29.68,0:03:30.16,TikTok,,0,0,0,,a {\c&H0000FFFF&}perfect{\c&H00FFFFFF&} success story.
+Dialogue: 0,0:03:30.16,0:03:30.64,TikTok,,0,0,0,,a perfect {\c&H0000FFFF&}success{\c&H00FFFFFF&} story.
+Dialogue: 0,0:03:30.64,0:03:32.19,TikTok,,0,0,0,,a perfect success {\c&H0000FFFF&}story.{\c&H00FFFFFF&}
+Dialogue: 0,0:03:32.19,0:03:32.93,TikTok,,0,0,0,,{\c&H0000FFFF&}In{\c&H00FFFFFF&} fact, I'm often more
+Dialogue: 0,0:03:32.93,0:03:33.25,TikTok,,0,0,0,,In {\c&H0000FFFF&}fact,{\c&H00FFFFFF&} I'm often more
+Dialogue: 0,0:03:33.25,0:03:33.45,TikTok,,0,0,0,,In fact, {\c&H0000FFFF&}I'm{\c&H00FFFFFF&} often more
+Dialogue: 0,0:03:33.45,0:03:33.83,TikTok,,0,0,0,,In fact, I'm {\c&H0000FFFF&}often{\c&H00FFFFFF&} more
+Dialogue: 0,0:03:33.83,0:03:34.16,TikTok,,0,0,0,,In fact, I'm often {\c&H0000FFFF&}more{\c&H00FFFFFF&}
+Dialogue: 0,0:03:34.16,0:03:34.77,TikTok,,0,0,0,,{\c&H0000FFFF&}interested{\c&H00FFFFFF&} in what people learned
+Dialogue: 0,0:03:34.77,0:03:34.97,TikTok,,0,0,0,,interested {\c&H0000FFFF&}in{\c&H00FFFFFF&} what people learned
+Dialogue: 0,0:03:34.97,0:03:35.44,TikTok,,0,0,0,,interested in {\c&H0000FFFF&}what{\c&H00FFFFFF&} people learned
+Dialogue: 0,0:03:35.44,0:03:35.87,TikTok,,0,0,0,,interested in what {\c&H0000FFFF&}people{\c&H00FFFFFF&} learned
+Dialogue: 0,0:03:35.87,0:03:36.61,TikTok,,0,0,0,,interested in what people {\c&H0000FFFF&}learned{\c&H00FFFFFF&}
+Dialogue: 0,0:03:36.61,0:03:37.00,TikTok,,0,0,0,,{\c&H0000FFFF&}when{\c&H00FFFFFF&} things went wrong.
+Dialogue: 0,0:03:37.00,0:03:37.43,TikTok,,0,0,0,,when {\c&H0000FFFF&}things{\c&H00FFFFFF&} went wrong.
+Dialogue: 0,0:03:37.43,0:03:37.75,TikTok,,0,0,0,,when things {\c&H0000FFFF&}went{\c&H00FFFFFF&} wrong.
+Dialogue: 0,0:03:37.75,0:03:38.47,TikTok,,0,0,0,,when things went {\c&H0000FFFF&}wrong.{\c&H00FFFFFF&}
+Dialogue: 0,0:03:39.15,0:03:39.44,TikTok,,0,0,0,,{\c&H0000FFFF&}One{\c&H00FFFFFF&} evening, a customer called
+Dialogue: 0,0:03:39.44,0:03:40.16,TikTok,,0,0,0,,One {\c&H0000FFFF&}evening,{\c&H00FFFFFF&} a customer called
+Dialogue: 0,0:03:40.16,0:03:40.30,TikTok,,0,0,0,,One evening, {\c&H0000FFFF&}a{\c&H00FFFFFF&} customer called
+Dialogue: 0,0:03:40.30,0:03:41.05,TikTok,,0,0,0,,One evening, a {\c&H0000FFFF&}customer{\c&H00FFFFFF&} called
+Dialogue: 0,0:03:41.05,0:03:41.54,TikTok,,0,0,0,,One evening, a customer {\c&H0000FFFF&}called{\c&H00FFFFFF&}
+Dialogue: 0,0:03:41.54,0:03:42.41,TikTok,,0,0,0,,{\c&H0000FFFF&}because{\c&H00FFFFFF&} his internet had been
+Dialogue: 0,0:03:42.41,0:03:42.71,TikTok,,0,0,0,,because {\c&H0000FFFF&}his{\c&H00FFFFFF&} internet had been
+Dialogue: 0,0:03:42.71,0:03:43.30,TikTok,,0,0,0,,because his {\c&H0000FFFF&}internet{\c&H00FFFFFF&} had been
+Dialogue: 0,0:03:43.30,0:03:43.60,TikTok,,0,0,0,,because his internet {\c&H0000FFFF&}had{\c&H00FFFFFF&} been
+Dialogue: 0,0:03:43.60,0:03:43.96,TikTok,,0,0,0,,because his internet had {\c&H0000FFFF&}been{\c&H00FFFFFF&}
+Dialogue: 0,0:03:43.96,0:03:44.75,TikTok,,0,0,0,,{\c&H0000FFFF&}disconnected{\c&H00FFFFFF&} just before an important
+Dialogue: 0,0:03:44.75,0:03:45.11,TikTok,,0,0,0,,disconnected {\c&H0000FFFF&}just{\c&H00FFFFFF&} before an important
+Dialogue: 0,0:03:45.11,0:03:45.60,TikTok,,0,0,0,,disconnected just {\c&H0000FFFF&}before{\c&H00FFFFFF&} an important
+Dialogue: 0,0:03:45.60,0:03:45.82,TikTok,,0,0,0,,disconnected just before {\c&H0000FFFF&}an{\c&H00FFFFFF&} important
+Dialogue: 0,0:03:45.82,0:03:46.94,TikTok,,0,0,0,,disconnected just before an {\c&H0000FFFF&}important{\c&H00FFFFFF&}
+Dialogue: 0,0:03:46.94,0:03:47.31,TikTok,,0,0,0,,{\c&H0000FFFF&}work{\c&H00FFFFFF&} presentation. He was furious.
+Dialogue: 0,0:03:47.31,0:03:48.09,TikTok,,0,0,0,,work {\c&H0000FFFF&}presentation.{\c&H00FFFFFF&} He was furious.
+Dialogue: 0,0:03:48.09,0:03:48.32,TikTok,,0,0,0,,work presentation. {\c&H0000FFFF&}He{\c&H00FFFFFF&} was furious.
+Dialogue: 0,0:03:48.32,0:03:48.68,TikTok,,0,0,0,,work presentation. He {\c&H0000FFFF&}was{\c&H00FFFFFF&} furious.
+Dialogue: 0,0:03:48.68,0:03:49.21,TikTok,,0,0,0,,work presentation. He was {\c&H0000FFFF&}furious.{\c&H00FFFFFF&}
+Dialogue: 0,0:03:49.21,0:03:49.44,TikTok,,0,0,0,,{\c&H0000FFFF&}He{\c&H00FFFFFF&} said he had already
+Dialogue: 0,0:03:49.44,0:03:49.80,TikTok,,0,0,0,,He {\c&H0000FFFF&}said{\c&H00FFFFFF&} he had already
+Dialogue: 0,0:03:49.80,0:03:50.09,TikTok,,0,0,0,,He said {\c&H0000FFFF&}he{\c&H00FFFFFF&} had already
+Dialogue: 0,0:03:50.09,0:03:50.38,TikTok,,0,0,0,,He said he {\c&H0000FFFF&}had{\c&H00FFFFFF&} already
+Dialogue: 0,0:03:50.38,0:03:50.92,TikTok,,0,0,0,,He said he had {\c&H0000FFFF&}already{\c&H00FFFFFF&}
+Dialogue: 0,0:03:50.92,0:03:51.51,TikTok,,0,0,0,,{\c&H0000FFFF&}spoken{\c&H00FFFFFF&} to two agents and
+Dialogue: 0,0:03:51.51,0:03:51.73,TikTok,,0,0,0,,spoken {\c&H0000FFFF&}to{\c&H00FFFFFF&} two agents and
+Dialogue: 0,0:03:51.73,0:03:52.03,TikTok,,0,0,0,,spoken to {\c&H0000FFFF&}two{\c&H00FFFFFF&} agents and
+Dialogue: 0,0:03:52.03,0:03:52.51,TikTok,,0,0,0,,spoken to two {\c&H0000FFFF&}agents{\c&H00FFFFFF&} and
+Dialogue: 0,0:03:52.51,0:03:53.23,TikTok,,0,0,0,,spoken to two agents {\c&H0000FFFF&}and{\c&H00FFFFFF&}
+Dialogue: 0,0:03:53.23,0:03:53.87,TikTok,,0,0,0,,{\c&H0000FFFF&}neither{\c&H00FFFFFF&} had solved the issue.
+Dialogue: 0,0:03:53.87,0:03:54.17,TikTok,,0,0,0,,neither {\c&H0000FFFF&}had{\c&H00FFFFFF&} solved the issue.
+Dialogue: 0,0:03:54.17,0:03:56.03,TikTok,,0,0,0,,neither had {\c&H0000FFFF&}solved{\c&H00FFFFFF&} the issue.
+Dialogue: 0,0:03:56.03,0:03:56.33,TikTok,,0,0,0,,neither had solved {\c&H0000FFFF&}the{\c&H00FFFFFF&} issue.
+Dialogue: 0,0:03:56.33,0:03:56.76,TikTok,,0,0,0,,neither had solved the {\c&H0000FFFF&}issue.{\c&H00FFFFFF&}
+Dialogue: 0,0:03:56.76,0:03:57.18,TikTok,,0,0,0,,{\c&H0000FFFF&}While{\c&H00FFFFFF&} he was explaining,
+Dialogue: 0,0:03:57.18,0:03:57.41,TikTok,,0,0,0,,While {\c&H0000FFFF&}he{\c&H00FFFFFF&} was explaining,
+Dialogue: 0,0:03:57.41,0:03:57.71,TikTok,,0,0,0,,While he {\c&H0000FFFF&}was{\c&H00FFFFFF&} explaining,
+Dialogue: 0,0:03:57.71,0:03:58.40,TikTok,,0,0,0,,While he was {\c&H0000FFFF&}explaining,{\c&H00FFFFFF&}
+Dialogue: 0,0:03:58.40,0:03:58.54,TikTok,,0,0,0,,{\c&H0000FFFF&}I{\c&H00FFFFFF&} checked the account and
+Dialogue: 0,0:03:58.54,0:04:00.45,TikTok,,0,0,0,,I {\c&H0000FFFF&}checked{\c&H00FFFFFF&} the account and
+Dialogue: 0,0:04:00.45,0:04:00.75,TikTok,,0,0,0,,I checked {\c&H0000FFFF&}the{\c&H00FFFFFF&} account and
+Dialogue: 0,0:04:00.75,0:04:01.29,TikTok,,0,0,0,,I checked the {\c&H0000FFFF&}account{\c&H00FFFFFF&} and
+Dialogue: 0,0:04:01.29,0:04:01.59,TikTok,,0,0,0,,I checked the account {\c&H0000FFFF&}and{\c&H00FFFFFF&}
+Dialogue: 0,0:04:01.59,0:04:02.28,TikTok,,0,0,0,,{\c&H0000FFFF&}discovered{\c&H00FFFFFF&} that a payment had
+Dialogue: 0,0:04:02.28,0:04:02.70,TikTok,,0,0,0,,discovered {\c&H0000FFFF&}that{\c&H00FFFFFF&} a payment had
+Dialogue: 0,0:04:02.70,0:04:02.84,TikTok,,0,0,0,,discovered that {\c&H0000FFFF&}a{\c&H00FFFFFF&} payment had
+Dialogue: 0,0:04:02.84,0:04:03.72,TikTok,,0,0,0,,discovered that a {\c&H0000FFFF&}payment{\c&H00FFFFFF&} had
+Dialogue: 0,0:04:03.72,0:04:04.02,TikTok,,0,0,0,,discovered that a payment {\c&H0000FFFF&}had{\c&H00FFFFFF&}
+Dialogue: 0,0:04:04.02,0:04:04.38,TikTok,,0,0,0,,{\c&H0000FFFF&}been{\c&H00FFFFFF&} applied to the
+Dialogue: 0,0:04:04.38,0:04:04.92,TikTok,,0,0,0,,been {\c&H0000FFFF&}applied{\c&H00FFFFFF&} to the
+Dialogue: 0,0:04:04.92,0:04:05.14,TikTok,,0,0,0,,been applied {\c&H0000FFFF&}to{\c&H00FFFFFF&} the
+Dialogue: 0,0:04:05.14,0:04:05.44,TikTok,,0,0,0,,been applied to {\c&H0000FFFF&}the{\c&H00FFFFFF&}
+Dialogue: 0,0:04:05.44,0:04:05.87,TikTok,,0,0,0,,{\c&H0000FFFF&}wrong{\c&H00FFFFFF&} service number.
+Dialogue: 0,0:04:05.87,0:04:06.41,TikTok,,0,0,0,,wrong {\c&H0000FFFF&}service{\c&H00FFFFFF&} number.
+Dialogue: 0,0:04:06.41,0:04:07.52,TikTok,,0,0,0,,wrong service {\c&H0000FFFF&}number.{\c&H00FFFFFF&}
+Dialogue: 0,0:04:08.12,0:04:08.47,TikTok,,0,0,0,,{\c&H0000FFFF&}That{\c&H00FFFFFF&} sounds stressful,
+Dialogue: 0,0:04:08.47,0:04:08.93,TikTok,,0,0,0,,That {\c&H0000FFFF&}sounds{\c&H00FFFFFF&} stressful,
+Dialogue: 0,0:04:08.93,0:04:09.54,TikTok,,0,0,0,,That sounds {\c&H0000FFFF&}stressful,{\c&H00FFFFFF&}
+Dialogue: 0,0:04:09.54,0:04:10.20,TikTok,,0,0,0,,{\c&H0000FFFF&}especially{\c&H00FFFFFF&} because he had already
+Dialogue: 0,0:04:10.20,0:04:11.18,TikTok,,0,0,0,,especially {\c&H0000FFFF&}because{\c&H00FFFFFF&} he had already
+Dialogue: 0,0:04:11.18,0:04:11.39,TikTok,,0,0,0,,especially because {\c&H0000FFFF&}he{\c&H00FFFFFF&} had already
+Dialogue: 0,0:04:11.39,0:04:11.68,TikTok,,0,0,0,,especially because he {\c&H0000FFFF&}had{\c&H00FFFFFF&} already
+Dialogue: 0,0:04:11.68,0:04:12.19,TikTok,,0,0,0,,especially because he had {\c&H0000FFFF&}already{\c&H00FFFFFF&}
+Dialogue: 0,0:04:12.19,0:04:12.54,TikTok,,0,0,0,,{\c&H0000FFFF&}lost{\c&H00FFFFFF&} confidence in the company.
+Dialogue: 0,0:04:12.54,0:04:13.20,TikTok,,0,0,0,,lost {\c&H0000FFFF&}confidence{\c&H00FFFFFF&} in the company.
+Dialogue: 0,0:04:13.20,0:04:13.41,TikTok,,0,0,0,,lost confidence {\c&H0000FFFF&}in{\c&H00FFFFFF&} the company.
+Dialogue: 0,0:04:13.41,0:04:13.88,TikTok,,0,0,0,,lost confidence in {\c&H0000FFFF&}the{\c&H00FFFFFF&} company.
+Dialogue: 0,0:04:13.88,0:04:14.39,TikTok,,0,0,0,,lost confidence in the {\c&H0000FFFF&}company.{\c&H00FFFFFF&}
+Dialogue: 0,0:04:14.39,0:04:14.84,TikTok,,0,0,0,,{\c&H0000FFFF&}What{\c&H00FFFFFF&} did you say to
+Dialogue: 0,0:04:14.84,0:04:15.12,TikTok,,0,0,0,,What {\c&H0000FFFF&}did{\c&H00FFFFFF&} you say to
+Dialogue: 0,0:04:15.12,0:04:15.41,TikTok,,0,0,0,,What did {\c&H0000FFFF&}you{\c&H00FFFFFF&} say to
+Dialogue: 0,0:04:15.41,0:04:16.23,TikTok,,0,0,0,,What did you {\c&H0000FFFF&}say{\c&H00FFFFFF&} to
+Dialogue: 0,0:04:16.23,0:04:16.44,TikTok,,0,0,0,,What did you say {\c&H0000FFFF&}to{\c&H00FFFFFF&}
+Dialogue: 0,0:04:16.44,0:04:16.73,TikTok,,0,0,0,,{\c&H0000FFFF&}him?{\c&H00FFFFFF&} And how did you
+Dialogue: 0,0:04:16.73,0:04:17.01,TikTok,,0,0,0,,him? {\c&H0000FFFF&}And{\c&H00FFFFFF&} how did you
+Dialogue: 0,0:04:17.01,0:04:17.30,TikTok,,0,0,0,,him? And {\c&H0000FFFF&}how{\c&H00FFFFFF&} did you
+Dialogue: 0,0:04:17.30,0:04:17.58,TikTok,,0,0,0,,him? And how {\c&H0000FFFF&}did{\c&H00FFFFFF&} you
+Dialogue: 0,0:04:17.58,0:04:18.63,TikTok,,0,0,0,,him? And how did {\c&H0000FFFF&}you{\c&H00FFFFFF&}
+Dialogue: 0,0:04:18.63,0:04:19.04,TikTok,,0,0,0,,{\c&H0000FFFF&}avoid{\c&H00FFFFFF&} making a promise you
+Dialogue: 0,0:04:19.04,0:04:19.50,TikTok,,0,0,0,,avoid {\c&H0000FFFF&}making{\c&H00FFFFFF&} a promise you
+Dialogue: 0,0:04:19.50,0:04:19.63,TikTok,,0,0,0,,avoid making {\c&H0000FFFF&}a{\c&H00FFFFFF&} promise you
+Dialogue: 0,0:04:19.63,0:04:20.14,TikTok,,0,0,0,,avoid making a {\c&H0000FFFF&}promise{\c&H00FFFFFF&} you
+Dialogue: 0,0:04:20.14,0:04:20.49,TikTok,,0,0,0,,avoid making a promise {\c&H0000FFFF&}you{\c&H00FFFFFF&}
+Dialogue: 0,0:04:20.49,0:04:20.90,TikTok,,0,0,0,,{\c&H0000FFFF&}might{\c&H00FFFFFF&} not have been
+Dialogue: 0,0:04:20.90,0:04:21.18,TikTok,,0,0,0,,might {\c&H0000FFFF&}not{\c&H00FFFFFF&} have been
+Dialogue: 0,0:04:21.18,0:04:21.53,TikTok,,0,0,0,,might not {\c&H0000FFFF&}have{\c&H00FFFFFF&} been
+Dialogue: 0,0:04:21.53,0:04:21.87,TikTok,,0,0,0,,might not have {\c&H0000FFFF&}been{\c&H00FFFFFF&}
+Dialogue: 0,0:04:21.87,0:04:22.22,TikTok,,0,0,0,,{\c&H0000FFFF&}able{\c&H00FFFFFF&} to keep?
+Dialogue: 0,0:04:22.22,0:04:22.44,TikTok,,0,0,0,,able {\c&H0000FFFF&}to{\c&H00FFFFFF&} keep?
+Dialogue: 0,0:04:22.44,0:04:23.42,TikTok,,0,0,0,,able to {\c&H0000FFFF&}keep?{\c&H00FFFFFF&}
+Dialogue: 0,0:04:24.22,0:04:24.58,TikTok,,0,0,0,,{\c&H0000FFFF&}First,{\c&H00FFFFFF&} I acknowledged that we'd
+Dialogue: 0,0:04:24.58,0:04:24.84,TikTok,,0,0,0,,First, {\c&H0000FFFF&}I{\c&H00FFFFFF&} acknowledged that we'd
+Dialogue: 0,0:04:24.84,0:04:25.51,TikTok,,0,0,0,,First, I {\c&H0000FFFF&}acknowledged{\c&H00FFFFFF&} that we'd
+Dialogue: 0,0:04:25.51,0:04:25.82,TikTok,,0,0,0,,First, I acknowledged {\c&H0000FFFF&}that{\c&H00FFFFFF&} we'd
+Dialogue: 0,0:04:25.82,0:04:26.08,TikTok,,0,0,0,,First, I acknowledged that {\c&H0000FFFF&}we'd{\c&H00FFFFFF&}
+Dialogue: 0,0:04:26.08,0:04:26.33,TikTok,,0,0,0,,{\c&H0000FFFF&}let{\c&H00FFFFFF&} him down.
+Dialogue: 0,0:04:26.33,0:04:26.58,TikTok,,0,0,0,,let {\c&H0000FFFF&}him{\c&H00FFFFFF&} down.
+Dialogue: 0,0:04:26.58,0:04:26.90,TikTok,,0,0,0,,let him {\c&H0000FFFF&}down.{\c&H00FFFFFF&}
+Dialogue: 0,0:04:26.90,0:04:27.01,TikTok,,0,0,0,,{\c&H0000FFFF&}I{\c&H00FFFFFF&} didn't interrupt or blame
+Dialogue: 0,0:04:27.01,0:04:27.76,TikTok,,0,0,0,,I {\c&H0000FFFF&}didn't{\c&H00FFFFFF&} interrupt or blame
+Dialogue: 0,0:04:27.76,0:04:28.31,TikTok,,0,0,0,,I didn't {\c&H0000FFFF&}interrupt{\c&H00FFFFFF&} or blame
+Dialogue: 0,0:04:28.31,0:04:28.50,TikTok,,0,0,0,,I didn't interrupt {\c&H0000FFFF&}or{\c&H00FFFFFF&} blame
+Dialogue: 0,0:04:28.50,0:04:28.86,TikTok,,0,0,0,,I didn't interrupt or {\c&H0000FFFF&}blame{\c&H00FFFFFF&}
+Dialogue: 0,0:04:28.86,0:04:29.11,TikTok,,0,0,0,,{\c&H0000FFFF&}the{\c&H00FFFFFF&} previous agents.
+Dialogue: 0,0:04:29.11,0:04:29.62,TikTok,,0,0,0,,the {\c&H0000FFFF&}previous{\c&H00FFFFFF&} agents.
+Dialogue: 0,0:04:29.62,0:04:30.03,TikTok,,0,0,0,,the previous {\c&H0000FFFF&}agents.{\c&H00FFFFFF&}
+Dialogue: 0,0:04:30.03,0:04:31.46,TikTok,,0,0,0,,{\c&H0000FFFF&}I{\c&H00FFFFFF&} explained what I had
+Dialogue: 0,0:04:31.46,0:04:32.01,TikTok,,0,0,0,,I {\c&H0000FFFF&}explained{\c&H00FFFFFF&} what I had
+Dialogue: 0,0:04:32.01,0:04:32.32,TikTok,,0,0,0,,I explained {\c&H0000FFFF&}what{\c&H00FFFFFF&} I had
+Dialogue: 0,0:04:32.32,0:04:32.43,TikTok,,0,0,0,,I explained what {\c&H0000FFFF&}I{\c&H00FFFFFF&} had
+Dialogue: 0,0:04:32.43,0:04:32.69,TikTok,,0,0,0,,I explained what I {\c&H0000FFFF&}had{\c&H00FFFFFF&}
+Dialogue: 0,0:04:32.69,0:04:33.15,TikTok,,0,0,0,,{\c&H0000FFFF&}found{\c&H00FFFFFF&} and told him I
+Dialogue: 0,0:04:33.15,0:04:33.75,TikTok,,0,0,0,,found {\c&H0000FFFF&}and{\c&H00FFFFFF&} told him I
+Dialogue: 0,0:04:33.75,0:04:34.06,TikTok,,0,0,0,,found and {\c&H0000FFFF&}told{\c&H00FFFFFF&} him I
+Dialogue: 0,0:04:34.06,0:04:34.31,TikTok,,0,0,0,,found and told {\c&H0000FFFF&}him{\c&H00FFFFFF&} I
+Dialogue: 0,0:04:34.31,0:04:34.49,TikTok,,0,0,0,,found and told him {\c&H0000FFFF&}I{\c&H00FFFFFF&}
+Dialogue: 0,0:04:34.49,0:04:34.85,TikTok,,0,0,0,,{\c&H0000FFFF&}would{\c&H00FFFFFF&} contact billing while he
+Dialogue: 0,0:04:34.85,0:04:35.31,TikTok,,0,0,0,,would {\c&H0000FFFF&}contact{\c&H00FFFFFF&} billing while he
+Dialogue: 0,0:04:35.31,0:04:35.77,TikTok,,0,0,0,,would contact {\c&H0000FFFF&}billing{\c&H00FFFFFF&} while he
+Dialogue: 0,0:04:35.77,0:04:36.14,TikTok,,0,0,0,,would contact billing {\c&H0000FFFF&}while{\c&H00FFFFFF&} he
+Dialogue: 0,0:04:36.14,0:04:36.33,TikTok,,0,0,0,,would contact billing while {\c&H0000FFFF&}he{\c&H00FFFFFF&}
+Dialogue: 0,0:04:36.33,0:04:36.83,TikTok,,0,0,0,,{\c&H0000FFFF&}remained{\c&H00FFFFFF&} on the line.
+Dialogue: 0,0:04:36.83,0:04:37.02,TikTok,,0,0,0,,remained {\c&H0000FFFF&}on{\c&H00FFFFFF&} the line.
+Dialogue: 0,0:04:37.02,0:04:37.28,TikTok,,0,0,0,,remained on {\c&H0000FFFF&}the{\c&H00FFFFFF&} line.
+Dialogue: 0,0:04:37.28,0:04:37.59,TikTok,,0,0,0,,remained on the {\c&H0000FFFF&}line.{\c&H00FFFFFF&}
+Dialogue: 0,0:04:37.59,0:04:37.71,TikTok,,0,0,0,,{\c&H0000FFFF&}I{\c&H00FFFFFF&} couldn't guarantee an immediate
+Dialogue: 0,0:04:37.71,0:04:39.24,TikTok,,0,0,0,,I {\c&H0000FFFF&}couldn't{\c&H00FFFFFF&} guarantee an immediate
+Dialogue: 0,0:04:39.24,0:04:39.79,TikTok,,0,0,0,,I couldn't {\c&H0000FFFF&}guarantee{\c&H00FFFFFF&} an immediate
+Dialogue: 0,0:04:39.79,0:04:39.98,TikTok,,0,0,0,,I couldn't guarantee {\c&H0000FFFF&}an{\c&H00FFFFFF&} immediate
+Dialogue: 0,0:04:39.98,0:04:40.53,TikTok,,0,0,0,,I couldn't guarantee an {\c&H0000FFFF&}immediate{\c&H00FFFFFF&}
+Dialogue: 0,0:04:40.53,0:04:41.20,TikTok,,0,0,0,,{\c&H0000FFFF&}reconnection,{\c&H00FFFFFF&} so I gave him
+Dialogue: 0,0:04:41.20,0:04:41.39,TikTok,,0,0,0,,reconnection, {\c&H0000FFFF&}so{\c&H00FFFFFF&} I gave him
+Dialogue: 0,0:04:41.39,0:04:41.51,TikTok,,0,0,0,,reconnection, so {\c&H0000FFFF&}I{\c&H00FFFFFF&} gave him
+Dialogue: 0,0:04:41.51,0:04:42.12,TikTok,,0,0,0,,reconnection, so I {\c&H0000FFFF&}gave{\c&H00FFFFFF&} him
+Dialogue: 0,0:04:42.12,0:04:42.37,TikTok,,0,0,0,,reconnection, so I gave {\c&H0000FFFF&}him{\c&H00FFFFFF&}
+Dialogue: 0,0:04:42.37,0:04:42.56,TikTok,,0,0,0,,{\c&H0000FFFF&}an{\c&H00FFFFFF&} honest estimate and kept
+Dialogue: 0,0:04:42.56,0:04:42.98,TikTok,,0,0,0,,an {\c&H0000FFFF&}honest{\c&H00FFFFFF&} estimate and kept
+Dialogue: 0,0:04:42.98,0:04:43.48,TikTok,,0,0,0,,an honest {\c&H0000FFFF&}estimate{\c&H00FFFFFF&} and kept
+Dialogue: 0,0:04:43.48,0:04:43.73,TikTok,,0,0,0,,an honest estimate {\c&H0000FFFF&}and{\c&H00FFFFFF&} kept
+Dialogue: 0,0:04:43.73,0:04:44.15,TikTok,,0,0,0,,an honest estimate and {\c&H0000FFFF&}kept{\c&H00FFFFFF&}
+Dialogue: 0,0:04:44.15,0:04:44.65,TikTok,,0,0,0,,{\c&H0000FFFF&}updating{\c&H00FFFFFF&} him. The service was
+Dialogue: 0,0:04:44.65,0:04:44.90,TikTok,,0,0,0,,updating {\c&H0000FFFF&}him.{\c&H00FFFFFF&} The service was
+Dialogue: 0,0:04:44.90,0:04:45.16,TikTok,,0,0,0,,updating him. {\c&H0000FFFF&}The{\c&H00FFFFFF&} service was
+Dialogue: 0,0:04:45.16,0:04:46.79,TikTok,,0,0,0,,updating him. The {\c&H0000FFFF&}service{\c&H00FFFFFF&} was
+Dialogue: 0,0:04:46.79,0:04:47.04,TikTok,,0,0,0,,updating him. The service {\c&H0000FFFF&}was{\c&H00FFFFFF&}
+Dialogue: 0,0:04:47.04,0:04:47.55,TikTok,,0,0,0,,{\c&H0000FFFF&}restored{\c&H00FFFFFF&} before the call ended.
+Dialogue: 0,0:04:47.55,0:04:47.96,TikTok,,0,0,0,,restored {\c&H0000FFFF&}before{\c&H00FFFFFF&} the call ended.
+Dialogue: 0,0:04:47.96,0:04:48.21,TikTok,,0,0,0,,restored before {\c&H0000FFFF&}the{\c&H00FFFFFF&} call ended.
+Dialogue: 0,0:04:48.21,0:04:48.52,TikTok,,0,0,0,,restored before the {\c&H0000FFFF&}call{\c&H00FFFFFF&} ended.
+Dialogue: 0,0:04:48.52,0:04:49.51,TikTok,,0,0,0,,restored before the call {\c&H0000FFFF&}ended.{\c&H00FFFFFF&}
+Dialogue: 0,0:04:50.11,0:04:50.45,TikTok,,0,0,0,,{\c&H0000FFFF&}Good.{\c&H00FFFFFF&} You took ownership without
+Dialogue: 0,0:04:50.45,0:04:50.72,TikTok,,0,0,0,,Good. {\c&H0000FFFF&}You{\c&H00FFFFFF&} took ownership without
+Dialogue: 0,0:04:50.72,0:04:51.47,TikTok,,0,0,0,,Good. You {\c&H0000FFFF&}took{\c&H00FFFFFF&} ownership without
+Dialogue: 0,0:04:51.47,0:04:52.06,TikTok,,0,0,0,,Good. You took {\c&H0000FFFF&}ownership{\c&H00FFFFFF&} without
+Dialogue: 0,0:04:52.06,0:04:52.55,TikTok,,0,0,0,,Good. You took ownership {\c&H0000FFFF&}without{\c&H00FFFFFF&}
+Dialogue: 0,0:04:52.55,0:04:53.19,TikTok,,0,0,0,,{\c&H0000FFFF&}pretending{\c&H00FFFFFF&} you controlled everything.
+Dialogue: 0,0:04:53.19,0:04:53.46,TikTok,,0,0,0,,pretending {\c&H0000FFFF&}you{\c&H00FFFFFF&} controlled everything.
+Dialogue: 0,0:04:53.46,0:04:54.09,TikTok,,0,0,0,,pretending you {\c&H0000FFFF&}controlled{\c&H00FFFFFF&} everything.
+Dialogue: 0,0:04:54.09,0:04:54.73,TikTok,,0,0,0,,pretending you controlled {\c&H0000FFFF&}everything.{\c&H00FFFFFF&}
+Dialogue: 0,0:04:54.73,0:04:55.38,TikTok,,0,0,0,,{\c&H0000FFFF&}Now,{\c&H00FFFFFF&} tell me about a
+Dialogue: 0,0:04:55.38,0:04:55.71,TikTok,,0,0,0,,Now, {\c&H0000FFFF&}tell{\c&H00FFFFFF&} me about a
+Dialogue: 0,0:04:55.71,0:04:55.92,TikTok,,0,0,0,,Now, tell {\c&H0000FFFF&}me{\c&H00FFFFFF&} about a
+Dialogue: 0,0:04:55.92,0:04:56.73,TikTok,,0,0,0,,Now, tell me {\c&H0000FFFF&}about{\c&H00FFFFFF&} a
+Dialogue: 0,0:04:56.73,0:04:56.85,TikTok,,0,0,0,,Now, tell me about {\c&H0000FFFF&}a{\c&H00FFFFFF&}
+Dialogue: 0,0:04:56.85,0:04:57.35,TikTok,,0,0,0,,{\c&H0000FFFF&}mistake{\c&H00FFFFFF&} you made.
+Dialogue: 0,0:04:57.35,0:04:57.68,TikTok,,0,0,0,,mistake {\c&H0000FFFF&}you{\c&H00FFFFFF&} made.
+Dialogue: 0,0:04:57.68,0:04:58.01,TikTok,,0,0,0,,mistake you {\c&H0000FFFF&}made.{\c&H00FFFFFF&}
+Dialogue: 0,0:04:58.01,0:04:59.85,TikTok,,0,0,0,,{\c&H0000FFFF&}Everyone{\c&H00FFFFFF&} makes them,
+Dialogue: 0,0:04:59.85,0:05:00.24,TikTok,,0,0,0,,Everyone {\c&H0000FFFF&}makes{\c&H00FFFFFF&} them,
+Dialogue: 0,0:05:00.24,0:05:00.57,TikTok,,0,0,0,,Everyone makes {\c&H0000FFFF&}them,{\c&H00FFFFFF&}
+Dialogue: 0,0:05:00.57,0:05:01.51,TikTok,,0,0,0,,{\c&H0000FFFF&}particularly{\c&H00FFFFFF&} when they're learning new
+Dialogue: 0,0:05:01.51,0:05:01.84,TikTok,,0,0,0,,particularly {\c&H0000FFFF&}when{\c&H00FFFFFF&} they're learning new
+Dialogue: 0,0:05:01.84,0:05:02.29,TikTok,,0,0,0,,particularly when {\c&H0000FFFF&}they're{\c&H00FFFFFF&} learning new
+Dialogue: 0,0:05:02.29,0:05:02.83,TikTok,,0,0,0,,particularly when they're {\c&H0000FFFF&}learning{\c&H00FFFFFF&} new
+Dialogue: 0,0:05:02.83,0:05:03.10,TikTok,,0,0,0,,particularly when they're learning {\c&H0000FFFF&}new{\c&H00FFFFFF&}
+Dialogue: 0,0:05:03.10,0:05:03.59,TikTok,,0,0,0,,{\c&H0000FFFF&}systems.{\c&H00FFFFFF&} What matters is whether
+Dialogue: 0,0:05:03.59,0:05:03.93,TikTok,,0,0,0,,systems. {\c&H0000FFFF&}What{\c&H00FFFFFF&} matters is whether
+Dialogue: 0,0:05:03.93,0:05:05.23,TikTok,,0,0,0,,systems. What {\c&H0000FFFF&}matters{\c&H00FFFFFF&} is whether
+Dialogue: 0,0:05:05.23,0:05:05.43,TikTok,,0,0,0,,systems. What matters {\c&H0000FFFF&}is{\c&H00FFFFFF&} whether
+Dialogue: 0,0:05:05.43,0:05:05.93,TikTok,,0,0,0,,systems. What matters is {\c&H0000FFFF&}whether{\c&H00FFFFFF&}
+Dialogue: 0,0:05:05.93,0:05:06.20,TikTok,,0,0,0,,{\c&H0000FFFF&}you{\c&H00FFFFFF&} recognized the problem and
+Dialogue: 0,0:05:06.20,0:05:06.83,TikTok,,0,0,0,,you {\c&H0000FFFF&}recognized{\c&H00FFFFFF&} the problem and
+Dialogue: 0,0:05:06.83,0:05:07.20,TikTok,,0,0,0,,you recognized {\c&H0000FFFF&}the{\c&H00FFFFFF&} problem and
+Dialogue: 0,0:05:07.20,0:05:07.70,TikTok,,0,0,0,,you recognized the {\c&H0000FFFF&}problem{\c&H00FFFFFF&} and
+Dialogue: 0,0:05:07.70,0:05:08.23,TikTok,,0,0,0,,you recognized the problem {\c&H0000FFFF&}and{\c&H00FFFFFF&}
+Dialogue: 0,0:05:08.23,0:05:08.72,TikTok,,0,0,0,,{\c&H0000FFFF&}changed{\c&H00FFFFFF&} your approach afterward.
+Dialogue: 0,0:05:08.72,0:05:09.06,TikTok,,0,0,0,,changed {\c&H0000FFFF&}your{\c&H00FFFFFF&} approach afterward.
+Dialogue: 0,0:05:09.06,0:05:09.60,TikTok,,0,0,0,,changed your {\c&H0000FFFF&}approach{\c&H00FFFFFF&} afterward.
+Dialogue: 0,0:05:09.60,0:05:10.54,TikTok,,0,0,0,,changed your approach {\c&H0000FFFF&}afterward.{\c&H00FFFFFF&}
+Dialogue: 0,0:05:11.22,0:05:11.62,TikTok,,0,0,0,,{\c&H0000FFFF&}Early{\c&H00FFFFFF&} in my career,
+Dialogue: 0,0:05:11.62,0:05:11.84,TikTok,,0,0,0,,Early {\c&H0000FFFF&}in{\c&H00FFFFFF&} my career,
+Dialogue: 0,0:05:11.84,0:05:12.05,TikTok,,0,0,0,,Early in {\c&H0000FFFF&}my{\c&H00FFFFFF&} career,
+Dialogue: 0,0:05:12.05,0:05:12.81,TikTok,,0,0,0,,Early in my {\c&H0000FFFF&}career,{\c&H00FFFFFF&}
+Dialogue: 0,0:05:12.81,0:05:12.95,TikTok,,0,0,0,,{\c&H0000FFFF&}I{\c&H00FFFFFF&} misunderstood a customer's request
+Dialogue: 0,0:05:12.95,0:05:13.74,TikTok,,0,0,0,,I {\c&H0000FFFF&}misunderstood{\c&H00FFFFFF&} a customer's request
+Dialogue: 0,0:05:13.74,0:05:13.87,TikTok,,0,0,0,,I misunderstood {\c&H0000FFFF&}a{\c&H00FFFFFF&} customer's request
+Dialogue: 0,0:05:13.87,0:05:14.49,TikTok,,0,0,0,,I misunderstood a {\c&H0000FFFF&}customer's{\c&H00FFFFFF&} request
+Dialogue: 0,0:05:14.49,0:05:15.00,TikTok,,0,0,0,,I misunderstood a customer's {\c&H0000FFFF&}request{\c&H00FFFFFF&}
+Dialogue: 0,0:05:15.00,0:05:15.29,TikTok,,0,0,0,,{\c&H0000FFFF&}and{\c&H00FFFFFF&} changed the wrong feature
+Dialogue: 0,0:05:15.29,0:05:16.12,TikTok,,0,0,0,,and {\c&H0000FFFF&}changed{\c&H00FFFFFF&} the wrong feature
+Dialogue: 0,0:05:16.12,0:05:16.41,TikTok,,0,0,0,,and changed {\c&H0000FFFF&}the{\c&H00FFFFFF&} wrong feature
+Dialogue: 0,0:05:16.41,0:05:16.82,TikTok,,0,0,0,,and changed the {\c&H0000FFFF&}wrong{\c&H00FFFFFF&} feature
+Dialogue: 0,0:05:16.82,0:05:17.43,TikTok,,0,0,0,,and changed the wrong {\c&H0000FFFF&}feature{\c&H00FFFFFF&}
+Dialogue: 0,0:05:17.43,0:05:17.65,TikTok,,0,0,0,,{\c&H0000FFFF&}on{\c&H00FFFFFF&} her account.
+Dialogue: 0,0:05:17.65,0:05:17.93,TikTok,,0,0,0,,on {\c&H0000FFFF&}her{\c&H00FFFFFF&} account.
+Dialogue: 0,0:05:17.93,0:05:18.45,TikTok,,0,0,0,,on her {\c&H0000FFFF&}account.{\c&H00FFFFFF&}
+Dialogue: 0,0:05:18.45,0:05:19.77,TikTok,,0,0,0,,{\c&H0000FFFF&}I{\c&H00FFFFFF&} had assumed I knew
+Dialogue: 0,0:05:19.77,0:05:20.06,TikTok,,0,0,0,,I {\c&H0000FFFF&}had{\c&H00FFFFFF&} assumed I knew
+Dialogue: 0,0:05:20.06,0:05:20.57,TikTok,,0,0,0,,I had {\c&H0000FFFF&}assumed{\c&H00FFFFFF&} I knew
+Dialogue: 0,0:05:20.57,0:05:20.70,TikTok,,0,0,0,,I had assumed {\c&H0000FFFF&}I{\c&H00FFFFFF&} knew
+Dialogue: 0,0:05:20.70,0:05:21.05,TikTok,,0,0,0,,I had assumed I {\c&H0000FFFF&}knew{\c&H00FFFFFF&}
+Dialogue: 0,0:05:21.05,0:05:21.40,TikTok,,0,0,0,,{\c&H0000FFFF&}what{\c&H00FFFFFF&} she wanted instead of
+Dialogue: 0,0:05:21.40,0:05:21.68,TikTok,,0,0,0,,what {\c&H0000FFFF&}she{\c&H00FFFFFF&} wanted instead of
+Dialogue: 0,0:05:21.68,0:05:22.15,TikTok,,0,0,0,,what she {\c&H0000FFFF&}wanted{\c&H00FFFFFF&} instead of
+Dialogue: 0,0:05:22.15,0:05:22.66,TikTok,,0,0,0,,what she wanted {\c&H0000FFFF&}instead{\c&H00FFFFFF&} of
+Dialogue: 0,0:05:22.66,0:05:22.88,TikTok,,0,0,0,,what she wanted instead {\c&H0000FFFF&}of{\c&H00FFFFFF&}
+Dialogue: 0,0:05:22.88,0:05:23.54,TikTok,,0,0,0,,{\c&H0000FFFF&}confirming{\c&H00FFFFFF&} it. She called back,
+Dialogue: 0,0:05:23.54,0:05:23.97,TikTok,,0,0,0,,confirming {\c&H0000FFFF&}it.{\c&H00FFFFFF&} She called back,
+Dialogue: 0,0:05:23.97,0:05:24.26,TikTok,,0,0,0,,confirming it. {\c&H0000FFFF&}She{\c&H00FFFFFF&} called back,
+Dialogue: 0,0:05:24.26,0:05:24.72,TikTok,,0,0,0,,confirming it. She {\c&H0000FFFF&}called{\c&H00FFFFFF&} back,
+Dialogue: 0,0:05:24.72,0:05:25.13,TikTok,,0,0,0,,confirming it. She called {\c&H0000FFFF&}back,{\c&H00FFFFFF&}
+Dialogue: 0,0:05:25.13,0:05:25.97,TikTok,,0,0,0,,{\c&H0000FFFF&}understandably{\c&H00FFFFFF&} upset. I corrected the
+Dialogue: 0,0:05:25.97,0:05:27.52,TikTok,,0,0,0,,understandably {\c&H0000FFFF&}upset.{\c&H00FFFFFF&} I corrected the
+Dialogue: 0,0:05:27.52,0:05:27.65,TikTok,,0,0,0,,understandably upset. {\c&H0000FFFF&}I{\c&H00FFFFFF&} corrected the
+Dialogue: 0,0:05:27.65,0:05:28.26,TikTok,,0,0,0,,understandably upset. I {\c&H0000FFFF&}corrected{\c&H00FFFFFF&} the
+Dialogue: 0,0:05:28.26,0:05:28.55,TikTok,,0,0,0,,understandably upset. I corrected {\c&H0000FFFF&}the{\c&H00FFFFFF&}
+Dialogue: 0,0:05:28.55,0:05:29.01,TikTok,,0,0,0,,{\c&H0000FFFF&}change,{\c&H00FFFFFF&} documented the incident,
+Dialogue: 0,0:05:29.01,0:05:30.13,TikTok,,0,0,0,,change, {\c&H0000FFFF&}documented{\c&H00FFFFFF&} the incident,
+Dialogue: 0,0:05:30.13,0:05:30.42,TikTok,,0,0,0,,change, documented {\c&H0000FFFF&}the{\c&H00FFFFFF&} incident,
+Dialogue: 0,0:05:30.42,0:05:30.98,TikTok,,0,0,0,,change, documented the {\c&H0000FFFF&}incident,{\c&H00FFFFFF&}
+Dialogue: 0,0:05:30.98,0:05:31.27,TikTok,,0,0,0,,{\c&H0000FFFF&}and{\c&H00FFFFFF&} apologized. Since then,
+Dialogue: 0,0:05:31.27,0:05:32.07,TikTok,,0,0,0,,and {\c&H0000FFFF&}apologized.{\c&H00FFFFFF&} Since then,
+Dialogue: 0,0:05:32.07,0:05:32.48,TikTok,,0,0,0,,and apologized. {\c&H0000FFFF&}Since{\c&H00FFFFFF&} then,
+Dialogue: 0,0:05:32.48,0:05:34.13,TikTok,,0,0,0,,and apologized. Since {\c&H0000FFFF&}then,{\c&H00FFFFFF&}
+Dialogue: 0,0:05:34.13,0:05:34.42,TikTok,,0,0,0,,{\c&H0000FFFF&}I've{\c&H00FFFFFF&} always repeated the requested
+Dialogue: 0,0:05:34.42,0:05:35.06,TikTok,,0,0,0,,I've {\c&H0000FFFF&}always{\c&H00FFFFFF&} repeated the requested
+Dialogue: 0,0:05:35.06,0:05:35.77,TikTok,,0,0,0,,I've always {\c&H0000FFFF&}repeated{\c&H00FFFFFF&} the requested
+Dialogue: 0,0:05:35.77,0:05:36.05,TikTok,,0,0,0,,I've always repeated {\c&H0000FFFF&}the{\c&H00FFFFFF&} requested
+Dialogue: 0,0:05:36.05,0:05:36.67,TikTok,,0,0,0,,I've always repeated the {\c&H0000FFFF&}requested{\c&H00FFFFFF&}
+Dialogue: 0,0:05:36.67,0:05:37.13,TikTok,,0,0,0,,{\c&H0000FFFF&}action{\c&H00FFFFFF&} before submitting anything that
+Dialogue: 0,0:05:37.13,0:05:37.59,TikTok,,0,0,0,,action {\c&H0000FFFF&}before{\c&H00FFFFFF&} submitting anything that
+Dialogue: 0,0:05:37.59,0:05:38.25,TikTok,,0,0,0,,action before {\c&H0000FFFF&}submitting{\c&H00FFFFFF&} anything that
+Dialogue: 0,0:05:38.25,0:05:38.82,TikTok,,0,0,0,,action before submitting {\c&H0000FFFF&}anything{\c&H00FFFFFF&} that
+Dialogue: 0,0:05:38.82,0:05:39.17,TikTok,,0,0,0,,action before submitting anything {\c&H0000FFFF&}that{\c&H00FFFFFF&}
+Dialogue: 0,0:05:39.17,0:05:39.79,TikTok,,0,0,0,,{\c&H0000FFFF&}affects{\c&H00FFFFFF&} an account.
+Dialogue: 0,0:05:39.79,0:05:40.00,TikTok,,0,0,0,,affects {\c&H0000FFFF&}an{\c&H00FFFFFF&} account.
+Dialogue: 0,0:05:40.00,0:05:41.17,TikTok,,0,0,0,,affects an {\c&H0000FFFF&}account.{\c&H00FFFFFF&}
+Dialogue: 0,0:05:41.97,0:05:42.09,TikTok,,0,0,0,,{\c&H0000FFFF&}I{\c&H00FFFFFF&} appreciate that answer.
+Dialogue: 0,0:05:42.09,0:05:42.67,TikTok,,0,0,0,,I {\c&H0000FFFF&}appreciate{\c&H00FFFFFF&} that answer.
+Dialogue: 0,0:05:42.67,0:05:42.97,TikTok,,0,0,0,,I appreciate {\c&H0000FFFF&}that{\c&H00FFFFFF&} answer.
+Dialogue: 0,0:05:42.97,0:05:43.38,TikTok,,0,0,0,,I appreciate that {\c&H0000FFFF&}answer.{\c&H00FFFFFF&}
+Dialogue: 0,0:05:43.38,0:05:43.69,TikTok,,0,0,0,,{\c&H0000FFFF&}Let's{\c&H00FFFFFF&} talk about feedback.
+Dialogue: 0,0:05:43.69,0:05:44.53,TikTok,,0,0,0,,Let's {\c&H0000FFFF&}talk{\c&H00FFFFFF&} about feedback.
+Dialogue: 0,0:05:44.53,0:05:44.89,TikTok,,0,0,0,,Let's talk {\c&H0000FFFF&}about{\c&H00FFFFFF&} feedback.
+Dialogue: 0,0:05:44.89,0:05:45.39,TikTok,,0,0,0,,Let's talk about {\c&H0000FFFF&}feedback.{\c&H00FFFFFF&}
+Dialogue: 0,0:05:45.39,0:05:45.69,TikTok,,0,0,0,,{\c&H0000FFFF&}Have{\c&H00FFFFFF&} you ever disagreed with
+Dialogue: 0,0:05:45.69,0:05:46.44,TikTok,,0,0,0,,Have {\c&H0000FFFF&}you{\c&H00FFFFFF&} ever disagreed with
+Dialogue: 0,0:05:46.44,0:05:46.75,TikTok,,0,0,0,,Have you {\c&H0000FFFF&}ever{\c&H00FFFFFF&} disagreed with
+Dialogue: 0,0:05:46.75,0:05:47.29,TikTok,,0,0,0,,Have you ever {\c&H0000FFFF&}disagreed{\c&H00FFFFFF&} with
+Dialogue: 0,0:05:47.29,0:05:47.59,TikTok,,0,0,0,,Have you ever disagreed {\c&H0000FFFF&}with{\c&H00FFFFFF&}
+Dialogue: 0,0:05:47.59,0:05:47.71,TikTok,,0,0,0,,{\c&H0000FFFF&}a{\c&H00FFFFFF&} team leader's evaluation?
+Dialogue: 0,0:05:47.71,0:05:48.02,TikTok,,0,0,0,,a {\c&H0000FFFF&}team{\c&H00FFFFFF&} leader's evaluation?
+Dialogue: 0,0:05:48.02,0:05:48.47,TikTok,,0,0,0,,a team {\c&H0000FFFF&}leader's{\c&H00FFFFFF&} evaluation?
+Dialogue: 0,0:05:48.47,0:05:49.05,TikTok,,0,0,0,,a team leader's {\c&H0000FFFF&}evaluation?{\c&H00FFFFFF&}
+Dialogue: 0,0:05:49.05,0:05:49.30,TikTok,,0,0,0,,{\c&H0000FFFF&}For{\c&H00FFFFFF&} example, suppose a quality
+Dialogue: 0,0:05:49.30,0:05:50.84,TikTok,,0,0,0,,For {\c&H0000FFFF&}example,{\c&H00FFFFFF&} suppose a quality
+Dialogue: 0,0:05:50.84,0:05:51.29,TikTok,,0,0,0,,For example, {\c&H0000FFFF&}suppose{\c&H00FFFFFF&} a quality
+Dialogue: 0,0:05:51.29,0:05:51.91,TikTok,,0,0,0,,For example, suppose {\c&H0000FFFF&}a{\c&H00FFFFFF&} quality
+Dialogue: 0,0:05:51.91,0:05:52.36,TikTok,,0,0,0,,For example, suppose a {\c&H0000FFFF&}quality{\c&H00FFFFFF&}
+Dialogue: 0,0:05:52.36,0:05:52.91,TikTok,,0,0,0,,{\c&H0000FFFF&}analyst{\c&H00FFFFFF&} marked down a call
+Dialogue: 0,0:05:52.91,0:05:53.32,TikTok,,0,0,0,,analyst {\c&H0000FFFF&}marked{\c&H00FFFFFF&} down a call
+Dialogue: 0,0:05:53.32,0:05:53.62,TikTok,,0,0,0,,analyst marked {\c&H0000FFFF&}down{\c&H00FFFFFF&} a call
+Dialogue: 0,0:05:53.62,0:05:53.80,TikTok,,0,0,0,,analyst marked down {\c&H0000FFFF&}a{\c&H00FFFFFF&} call
+Dialogue: 0,0:05:53.80,0:05:54.11,TikTok,,0,0,0,,analyst marked down a {\c&H0000FFFF&}call{\c&H00FFFFFF&}
+Dialogue: 0,0:05:54.11,0:05:54.41,TikTok,,0,0,0,,{\c&H0000FFFF&}even{\c&H00FFFFFF&} though you believed you
+Dialogue: 0,0:05:54.41,0:05:55.20,TikTok,,0,0,0,,even {\c&H0000FFFF&}though{\c&H00FFFFFF&} you believed you
+Dialogue: 0,0:05:55.20,0:05:55.45,TikTok,,0,0,0,,even though {\c&H0000FFFF&}you{\c&H00FFFFFF&} believed you
+Dialogue: 0,0:05:55.45,0:05:55.95,TikTok,,0,0,0,,even though you {\c&H0000FFFF&}believed{\c&H00FFFFFF&} you
+Dialogue: 0,0:05:55.95,0:05:56.20,TikTok,,0,0,0,,even though you believed {\c&H0000FFFF&}you{\c&H00FFFFFF&}
+Dialogue: 0,0:05:56.20,0:05:56.45,TikTok,,0,0,0,,{\c&H0000FFFF&}had{\c&H00FFFFFF&} followed the procedure.
+Dialogue: 0,0:05:56.45,0:05:57.00,TikTok,,0,0,0,,had {\c&H0000FFFF&}followed{\c&H00FFFFFF&} the procedure.
+Dialogue: 0,0:05:57.00,0:05:57.25,TikTok,,0,0,0,,had followed {\c&H0000FFFF&}the{\c&H00FFFFFF&} procedure.
+Dialogue: 0,0:05:57.25,0:05:57.79,TikTok,,0,0,0,,had followed the {\c&H0000FFFF&}procedure.{\c&H00FFFFFF&}
+Dialogue: 0,0:05:57.79,0:05:58.04,TikTok,,0,0,0,,{\c&H0000FFFF&}How{\c&H00FFFFFF&} would you
+Dialogue: 0,0:05:58.04,0:05:59.42,TikTok,,0,0,0,,How {\c&H0000FFFF&}would{\c&H00FFFFFF&} you
+Dialogue: 0,0:05:59.42,0:05:59.67,TikTok,,0,0,0,,How would {\c&H0000FFFF&}you{\c&H00FFFFFF&}
+Dialogue: 0,0:05:59.67,0:05:59.97,TikTok,,0,0,0,,{\c&H0000FFFF&}have{\c&H00FFFFFF&} handled that?
+Dialogue: 0,0:05:59.97,0:06:00.43,TikTok,,0,0,0,,have {\c&H0000FFFF&}handled{\c&H00FFFFFF&} that?
+Dialogue: 0,0:06:00.43,0:06:01.22,TikTok,,0,0,0,,have handled {\c&H0000FFFF&}that?{\c&H00FFFFFF&}
+Dialogue: 0,0:06:01.86,0:06:02.34,TikTok,,0,0,0,,{\c&H0000FFFF&}That{\c&H00FFFFFF&} actually happened.
+Dialogue: 0,0:06:02.34,0:06:02.97,TikTok,,0,0,0,,That {\c&H0000FFFF&}actually{\c&H00FFFFFF&} happened.
+Dialogue: 0,0:06:02.97,0:06:03.60,TikTok,,0,0,0,,That actually {\c&H0000FFFF&}happened.{\c&H00FFFFFF&}
+Dialogue: 0,0:06:03.60,0:06:03.75,TikTok,,0,0,0,,{\c&H0000FFFF&}A{\c&H00FFFFFF&} call was marked down
+Dialogue: 0,0:06:03.75,0:06:04.63,TikTok,,0,0,0,,A {\c&H0000FFFF&}call{\c&H00FFFFFF&} was marked down
+Dialogue: 0,0:06:04.63,0:06:04.95,TikTok,,0,0,0,,A call {\c&H0000FFFF&}was{\c&H00FFFFFF&} marked down
+Dialogue: 0,0:06:04.95,0:06:05.46,TikTok,,0,0,0,,A call was {\c&H0000FFFF&}marked{\c&H00FFFFFF&} down
+Dialogue: 0,0:06:05.46,0:06:05.91,TikTok,,0,0,0,,A call was marked {\c&H0000FFFF&}down{\c&H00FFFFFF&}
+Dialogue: 0,0:06:05.91,0:06:06.48,TikTok,,0,0,0,,{\c&H0000FFFF&}because{\c&H00FFFFFF&} I hadn't read a
+Dialogue: 0,0:06:06.48,0:06:06.63,TikTok,,0,0,0,,because {\c&H0000FFFF&}I{\c&H00FFFFFF&} hadn't read a
+Dialogue: 0,0:06:06.63,0:06:07.08,TikTok,,0,0,0,,because I {\c&H0000FFFF&}hadn't{\c&H00FFFFFF&} read a
+Dialogue: 0,0:06:07.08,0:06:07.47,TikTok,,0,0,0,,because I hadn't {\c&H0000FFFF&}read{\c&H00FFFFFF&} a
+Dialogue: 0,0:06:07.47,0:06:07.61,TikTok,,0,0,0,,because I hadn't read {\c&H0000FFFF&}a{\c&H00FFFFFF&}
+Dialogue: 0,0:06:07.61,0:06:08.34,TikTok,,0,0,0,,{\c&H0000FFFF&}required{\c&H00FFFFFF&} disclosure word for word.
+Dialogue: 0,0:06:08.34,0:06:09.07,TikTok,,0,0,0,,required {\c&H0000FFFF&}disclosure{\c&H00FFFFFF&} word for word.
+Dialogue: 0,0:06:09.07,0:06:09.46,TikTok,,0,0,0,,required disclosure {\c&H0000FFFF&}word{\c&H00FFFFFF&} for word.
+Dialogue: 0,0:06:09.46,0:06:09.84,TikTok,,0,0,0,,required disclosure word {\c&H0000FFFF&}for{\c&H00FFFFFF&} word.
+Dialogue: 0,0:06:09.84,0:06:10.22,TikTok,,0,0,0,,required disclosure word for {\c&H0000FFFF&}word.{\c&H00FFFFFF&}
+Dialogue: 0,0:06:10.22,0:06:11.62,TikTok,,0,0,0,,{\c&H0000FFFF&}I{\c&H00FFFFFF&} thought my explanation had
+Dialogue: 0,0:06:11.62,0:06:12.20,TikTok,,0,0,0,,I {\c&H0000FFFF&}thought{\c&H00FFFFFF&} my explanation had
+Dialogue: 0,0:06:12.20,0:06:12.43,TikTok,,0,0,0,,I thought {\c&H0000FFFF&}my{\c&H00FFFFFF&} explanation had
+Dialogue: 0,0:06:12.43,0:06:13.22,TikTok,,0,0,0,,I thought my {\c&H0000FFFF&}explanation{\c&H00FFFFFF&} had
+Dialogue: 0,0:06:13.22,0:06:13.53,TikTok,,0,0,0,,I thought my explanation {\c&H0000FFFF&}had{\c&H00FFFFFF&}
+Dialogue: 0,0:06:13.53,0:06:14.11,TikTok,,0,0,0,,{\c&H0000FFFF&}covered{\c&H00FFFFFF&} the same information,
+Dialogue: 0,0:06:14.11,0:06:14.42,TikTok,,0,0,0,,covered {\c&H0000FFFF&}the{\c&H00FFFFFF&} same information,
+Dialogue: 0,0:06:14.42,0:06:14.81,TikTok,,0,0,0,,covered the {\c&H0000FFFF&}same{\c&H00FFFFFF&} information,
+Dialogue: 0,0:06:14.81,0:06:16.21,TikTok,,0,0,0,,covered the same {\c&H0000FFFF&}information,{\c&H00FFFFFF&}
+Dialogue: 0,0:06:16.21,0:06:16.53,TikTok,,0,0,0,,{\c&H0000FFFF&}but{\c&H00FFFFFF&} the policy required exact
+Dialogue: 0,0:06:16.53,0:06:16.91,TikTok,,0,0,0,,but {\c&H0000FFFF&}the{\c&H00FFFFFF&} policy required exact
+Dialogue: 0,0:06:16.91,0:06:17.42,TikTok,,0,0,0,,but the {\c&H0000FFFF&}policy{\c&H00FFFFFF&} required exact
+Dialogue: 0,0:06:17.42,0:06:18.05,TikTok,,0,0,0,,but the policy {\c&H0000FFFF&}required{\c&H00FFFFFF&} exact
+Dialogue: 0,0:06:18.05,0:06:18.50,TikTok,,0,0,0,,but the policy required {\c&H0000FFFF&}exact{\c&H00FFFFFF&}
+Dialogue: 0,0:06:18.50,0:06:20.26,TikTok,,0,0,0,,{\c&H0000FFFF&}wording.{\c&H00FFFFFF&} I asked for a
+Dialogue: 0,0:06:20.26,0:06:20.41,TikTok,,0,0,0,,wording. {\c&H0000FFFF&}I{\c&H00FFFFFF&} asked for a
+Dialogue: 0,0:06:20.41,0:06:21.00,TikTok,,0,0,0,,wording. I {\c&H0000FFFF&}asked{\c&H00FFFFFF&} for a
+Dialogue: 0,0:06:21.00,0:06:21.31,TikTok,,0,0,0,,wording. I asked {\c&H0000FFFF&}for{\c&H00FFFFFF&} a
+Dialogue: 0,0:06:21.31,0:06:21.46,TikTok,,0,0,0,,wording. I asked for {\c&H0000FFFF&}a{\c&H00FFFFFF&}
+Dialogue: 0,0:06:21.46,0:06:22.15,TikTok,,0,0,0,,{\c&H0000FFFF&}coaching{\c&H00FFFFFF&} session, listened to the
+Dialogue: 0,0:06:22.15,0:06:22.72,TikTok,,0,0,0,,coaching {\c&H0000FFFF&}session,{\c&H00FFFFFF&} listened to the
+Dialogue: 0,0:06:22.72,0:06:23.97,TikTok,,0,0,0,,coaching session, {\c&H0000FFFF&}listened{\c&H00FFFFFF&} to the
+Dialogue: 0,0:06:23.97,0:06:24.21,TikTok,,0,0,0,,coaching session, listened {\c&H0000FFFF&}to{\c&H00FFFFFF&} the
+Dialogue: 0,0:06:24.21,0:06:24.52,TikTok,,0,0,0,,coaching session, listened to {\c&H0000FFFF&}the{\c&H00FFFFFF&}
+Dialogue: 0,0:06:24.52,0:06:25.20,TikTok,,0,0,0,,{\c&H0000FFFF&}recording,{\c&H00FFFFFF&} and realized the analyst
+Dialogue: 0,0:06:25.20,0:06:25.82,TikTok,,0,0,0,,recording, {\c&H0000FFFF&}and{\c&H00FFFFFF&} realized the analyst
+Dialogue: 0,0:06:25.82,0:06:26.45,TikTok,,0,0,0,,recording, and {\c&H0000FFFF&}realized{\c&H00FFFFFF&} the analyst
+Dialogue: 0,0:06:26.45,0:06:26.82,TikTok,,0,0,0,,recording, and realized {\c&H0000FFFF&}the{\c&H00FFFFFF&} analyst
+Dialogue: 0,0:06:26.82,0:06:27.40,TikTok,,0,0,0,,recording, and realized the {\c&H0000FFFF&}analyst{\c&H00FFFFFF&}
+Dialogue: 0,0:06:27.40,0:06:27.71,TikTok,,0,0,0,,{\c&H0000FFFF&}was{\c&H00FFFFFF&} right. Afterward,
+Dialogue: 0,0:06:27.71,0:06:28.16,TikTok,,0,0,0,,was {\c&H0000FFFF&}right.{\c&H00FFFFFF&} Afterward,
+Dialogue: 0,0:06:28.16,0:06:29.99,TikTok,,0,0,0,,was right. {\c&H0000FFFF&}Afterward,{\c&H00FFFFFF&}
+Dialogue: 0,0:06:29.99,0:06:30.14,TikTok,,0,0,0,,{\c&H0000FFFF&}I{\c&H00FFFFFF&} created a checklist,
+Dialogue: 0,0:06:30.14,0:06:31.05,TikTok,,0,0,0,,I {\c&H0000FFFF&}created{\c&H00FFFFFF&} a checklist,
+Dialogue: 0,0:06:31.05,0:06:31.20,TikTok,,0,0,0,,I created {\c&H0000FFFF&}a{\c&H00FFFFFF&} checklist,
+Dialogue: 0,0:06:31.20,0:06:31.88,TikTok,,0,0,0,,I created a {\c&H0000FFFF&}checklist,{\c&H00FFFFFF&}
+Dialogue: 0,0:06:31.88,0:06:32.19,TikTok,,0,0,0,,{\c&H0000FFFF&}and{\c&H00FFFFFF&} my compliance scores improved.
+Dialogue: 0,0:06:32.19,0:06:32.77,TikTok,,0,0,0,,and {\c&H0000FFFF&}my{\c&H00FFFFFF&} compliance scores improved.
+Dialogue: 0,0:06:32.77,0:06:33.51,TikTok,,0,0,0,,and my {\c&H0000FFFF&}compliance{\c&H00FFFFFF&} scores improved.
+Dialogue: 0,0:06:33.51,0:06:34.02,TikTok,,0,0,0,,and my compliance {\c&H0000FFFF&}scores{\c&H00FFFFFF&} improved.
+Dialogue: 0,0:06:34.02,0:06:35.31,TikTok,,0,0,0,,and my compliance scores {\c&H0000FFFF&}improved.{\c&H00FFFFFF&}
+Dialogue: 0,0:06:35.79,0:06:36.27,TikTok,,0,0,0,,{\c&H0000FFFF&}Imagine{\c&H00FFFFFF&} our systems went down
+Dialogue: 0,0:06:36.27,0:06:36.53,TikTok,,0,0,0,,Imagine {\c&H0000FFFF&}our{\c&H00FFFFFF&} systems went down
+Dialogue: 0,0:06:36.53,0:06:37.02,TikTok,,0,0,0,,Imagine our {\c&H0000FFFF&}systems{\c&H00FFFFFF&} went down
+Dialogue: 0,0:06:37.02,0:06:37.34,TikTok,,0,0,0,,Imagine our systems {\c&H0000FFFF&}went{\c&H00FFFFFF&} down
+Dialogue: 0,0:06:37.34,0:06:37.67,TikTok,,0,0,0,,Imagine our systems went {\c&H0000FFFF&}down{\c&H00FFFFFF&}
+Dialogue: 0,0:06:37.67,0:06:38.10,TikTok,,0,0,0,,{\c&H0000FFFF&}during{\c&H00FFFFFF&} a busy shift.
+Dialogue: 0,0:06:38.10,0:06:38.22,TikTok,,0,0,0,,during {\c&H0000FFFF&}a{\c&H00FFFFFF&} busy shift.
+Dialogue: 0,0:06:38.22,0:06:38.55,TikTok,,0,0,0,,during a {\c&H0000FFFF&}busy{\c&H00FFFFFF&} shift.
+Dialogue: 0,0:06:38.55,0:06:38.93,TikTok,,0,0,0,,during a busy {\c&H0000FFFF&}shift.{\c&H00FFFFFF&}
+Dialogue: 0,0:06:38.93,0:06:40.95,TikTok,,0,0,0,,{\c&H0000FFFF&}Customers{\c&H00FFFFFF&} had been waiting for
+Dialogue: 0,0:06:40.95,0:06:41.22,TikTok,,0,0,0,,Customers {\c&H0000FFFF&}had{\c&H00FFFFFF&} been waiting for
+Dialogue: 0,0:06:41.22,0:06:41.54,TikTok,,0,0,0,,Customers had {\c&H0000FFFF&}been{\c&H00FFFFFF&} waiting for
+Dialogue: 0,0:06:41.54,0:06:42.02,TikTok,,0,0,0,,Customers had been {\c&H0000FFFF&}waiting{\c&H00FFFFFF&} for
+Dialogue: 0,0:06:42.02,0:06:42.29,TikTok,,0,0,0,,Customers had been waiting {\c&H0000FFFF&}for{\c&H00FFFFFF&}
+Dialogue: 0,0:06:42.29,0:06:42.77,TikTok,,0,0,0,,{\c&H0000FFFF&}several{\c&H00FFFFFF&} minutes, and your supervisor
+Dialogue: 0,0:06:42.77,0:06:43.25,TikTok,,0,0,0,,several {\c&H0000FFFF&}minutes,{\c&H00FFFFFF&} and your supervisor
+Dialogue: 0,0:06:43.25,0:06:43.52,TikTok,,0,0,0,,several minutes, {\c&H0000FFFF&}and{\c&H00FFFFFF&} your supervisor
+Dialogue: 0,0:06:43.52,0:06:44.22,TikTok,,0,0,0,,several minutes, and {\c&H0000FFFF&}your{\c&H00FFFFFF&} supervisor
+Dialogue: 0,0:06:44.22,0:06:44.84,TikTok,,0,0,0,,several minutes, and your {\c&H0000FFFF&}supervisor{\c&H00FFFFFF&}
+Dialogue: 0,0:06:44.84,0:06:45.32,TikTok,,0,0,0,,{\c&H0000FFFF&}couldn't{\c&H00FFFFFF&} tell you when access
+Dialogue: 0,0:06:45.32,0:06:45.65,TikTok,,0,0,0,,couldn't {\c&H0000FFFF&}tell{\c&H00FFFFFF&} you when access
+Dialogue: 0,0:06:45.65,0:06:45.91,TikTok,,0,0,0,,couldn't tell {\c&H0000FFFF&}you{\c&H00FFFFFF&} when access
+Dialogue: 0,0:06:45.91,0:06:46.24,TikTok,,0,0,0,,couldn't tell you {\c&H0000FFFF&}when{\c&H00FFFFFF&} access
+Dialogue: 0,0:06:46.24,0:06:46.67,TikTok,,0,0,0,,couldn't tell you when {\c&H0000FFFF&}access{\c&H00FFFFFF&}
+Dialogue: 0,0:06:46.67,0:06:47.05,TikTok,,0,0,0,,{\c&H0000FFFF&}would{\c&H00FFFFFF&} return. What would you
+Dialogue: 0,0:06:47.05,0:06:47.48,TikTok,,0,0,0,,would {\c&H0000FFFF&}return.{\c&H00FFFFFF&} What would you
+Dialogue: 0,0:06:47.48,0:06:47.81,TikTok,,0,0,0,,would return. {\c&H0000FFFF&}What{\c&H00FFFFFF&} would you
+Dialogue: 0,0:06:47.81,0:06:49.32,TikTok,,0,0,0,,would return. What {\c&H0000FFFF&}would{\c&H00FFFFFF&} you
+Dialogue: 0,0:06:49.32,0:06:49.58,TikTok,,0,0,0,,would return. What would {\c&H0000FFFF&}you{\c&H00FFFFFF&}
+Dialogue: 0,0:06:49.58,0:06:49.78,TikTok,,0,0,0,,{\c&H0000FFFF&}do{\c&H00FFFFFF&} while the outage continued?
+Dialogue: 0,0:06:49.78,0:06:50.17,TikTok,,0,0,0,,do {\c&H0000FFFF&}while{\c&H00FFFFFF&} the outage continued?
+Dialogue: 0,0:06:50.17,0:06:50.43,TikTok,,0,0,0,,do while {\c&H0000FFFF&}the{\c&H00FFFFFF&} outage continued?
+Dialogue: 0,0:06:50.43,0:06:50.86,TikTok,,0,0,0,,do while the {\c&H0000FFFF&}outage{\c&H00FFFFFF&} continued?
+Dialogue: 0,0:06:50.86,0:06:51.44,TikTok,,0,0,0,,do while the outage {\c&H0000FFFF&}continued?{\c&H00FFFFFF&}
+Dialogue: 0,0:06:51.44,0:06:52.30,TikTok,,0,0,0,,{\c&H0000FFFF&}I'm{\c&H00FFFFFF&} looking for judgment,
+Dialogue: 0,0:06:52.30,0:06:52.78,TikTok,,0,0,0,,I'm {\c&H0000FFFF&}looking{\c&H00FFFFFF&} for judgment,
+Dialogue: 0,0:06:52.78,0:06:53.04,TikTok,,0,0,0,,I'm looking {\c&H0000FFFF&}for{\c&H00FFFFFF&} judgment,
+Dialogue: 0,0:06:53.04,0:06:53.91,TikTok,,0,0,0,,I'm looking for {\c&H0000FFFF&}judgment,{\c&H00FFFFFF&}
+Dialogue: 0,0:06:53.91,0:06:54.18,TikTok,,0,0,0,,{\c&H0000FFFF&}not{\c&H00FFFFFF&} a technical fix you
+Dialogue: 0,0:06:54.18,0:06:54.30,TikTok,,0,0,0,,not {\c&H0000FFFF&}a{\c&H00FFFFFF&} technical fix you
+Dialogue: 0,0:06:54.30,0:06:54.94,TikTok,,0,0,0,,not a {\c&H0000FFFF&}technical{\c&H00FFFFFF&} fix you
+Dialogue: 0,0:06:54.94,0:06:55.20,TikTok,,0,0,0,,not a technical {\c&H0000FFFF&}fix{\c&H00FFFFFF&} you
+Dialogue: 0,0:06:55.20,0:06:55.57,TikTok,,0,0,0,,not a technical fix {\c&H0000FFFF&}you{\c&H00FFFFFF&}
+Dialogue: 0,0:06:55.57,0:06:56.05,TikTok,,0,0,0,,{\c&H0000FFFF&}wouldn't{\c&H00FFFFFF&} be authorized to perform.
+Dialogue: 0,0:06:56.05,0:06:56.25,TikTok,,0,0,0,,wouldn't {\c&H0000FFFF&}be{\c&H00FFFFFF&} authorized to perform.
+Dialogue: 0,0:06:56.25,0:06:56.87,TikTok,,0,0,0,,wouldn't be {\c&H0000FFFF&}authorized{\c&H00FFFFFF&} to perform.
+Dialogue: 0,0:06:56.87,0:06:57.07,TikTok,,0,0,0,,wouldn't be authorized {\c&H0000FFFF&}to{\c&H00FFFFFF&} perform.
+Dialogue: 0,0:06:57.07,0:06:58.03,TikTok,,0,0,0,,wouldn't be authorized to {\c&H0000FFFF&}perform.{\c&H00FFFFFF&}
+Dialogue: 0,0:06:58.67,0:06:58.89,TikTok,,0,0,0,,{\c&H0000FFFF&}I'd{\c&H00FFFFFF&} follow the outage procedure,
+Dialogue: 0,0:06:58.89,0:06:59.37,TikTok,,0,0,0,,I'd {\c&H0000FFFF&}follow{\c&H00FFFFFF&} the outage procedure,
+Dialogue: 0,0:06:59.37,0:06:59.66,TikTok,,0,0,0,,I'd follow {\c&H0000FFFF&}the{\c&H00FFFFFF&} outage procedure,
+Dialogue: 0,0:06:59.66,0:07:00.14,TikTok,,0,0,0,,I'd follow the {\c&H0000FFFF&}outage{\c&H00FFFFFF&} procedure,
+Dialogue: 0,0:07:00.14,0:07:00.78,TikTok,,0,0,0,,I'd follow the outage {\c&H0000FFFF&}procedure,{\c&H00FFFFFF&}
+Dialogue: 0,0:07:00.78,0:07:01.39,TikTok,,0,0,0,,{\c&H0000FFFF&}verify{\c&H00FFFFFF&} the approved message,
+Dialogue: 0,0:07:01.39,0:07:01.69,TikTok,,0,0,0,,verify {\c&H0000FFFF&}the{\c&H00FFFFFF&} approved message,
+Dialogue: 0,0:07:01.69,0:07:02.27,TikTok,,0,0,0,,verify the {\c&H0000FFFF&}approved{\c&H00FFFFFF&} message,
+Dialogue: 0,0:07:02.27,0:07:02.86,TikTok,,0,0,0,,verify the approved {\c&H0000FFFF&}message,{\c&H00FFFFFF&}
+Dialogue: 0,0:07:02.86,0:07:03.16,TikTok,,0,0,0,,{\c&H0000FFFF&}and{\c&H00FFFFFF&} avoid inventing a restoration
+Dialogue: 0,0:07:03.16,0:07:04.00,TikTok,,0,0,0,,and {\c&H0000FFFF&}avoid{\c&H00FFFFFF&} inventing a restoration
+Dialogue: 0,0:07:04.00,0:07:04.63,TikTok,,0,0,0,,and avoid {\c&H0000FFFF&}inventing{\c&H00FFFFFF&} a restoration
+Dialogue: 0,0:07:04.63,0:07:04.77,TikTok,,0,0,0,,and avoid inventing {\c&H0000FFFF&}a{\c&H00FFFFFF&} restoration
+Dialogue: 0,0:07:04.77,0:07:05.50,TikTok,,0,0,0,,and avoid inventing a {\c&H0000FFFF&}restoration{\c&H00FFFFFF&}
+Dialogue: 0,0:07:05.50,0:07:05.86,TikTok,,0,0,0,,{\c&H0000FFFF&}time.{\c&H00FFFFFF&} I'd explain the limitation
+Dialogue: 0,0:07:05.86,0:07:06.08,TikTok,,0,0,0,,time. {\c&H0000FFFF&}I'd{\c&H00FFFFFF&} explain the limitation
+Dialogue: 0,0:07:06.08,0:07:06.61,TikTok,,0,0,0,,time. I'd {\c&H0000FFFF&}explain{\c&H00FFFFFF&} the limitation
+Dialogue: 0,0:07:06.61,0:07:08.13,TikTok,,0,0,0,,time. I'd explain {\c&H0000FFFF&}the{\c&H00FFFFFF&} limitation
+Dialogue: 0,0:07:08.13,0:07:08.81,TikTok,,0,0,0,,time. I'd explain the {\c&H0000FFFF&}limitation{\c&H00FFFFFF&}
+Dialogue: 0,0:07:08.81,0:07:09.29,TikTok,,0,0,0,,{\c&H0000FFFF&}calmly{\c&H00FFFFFF&} and record whatever information
+Dialogue: 0,0:07:09.29,0:07:09.58,TikTok,,0,0,0,,calmly {\c&H0000FFFF&}and{\c&H00FFFFFF&} record whatever information
+Dialogue: 0,0:07:09.58,0:07:10.06,TikTok,,0,0,0,,calmly and {\c&H0000FFFF&}record{\c&H00FFFFFF&} whatever information
+Dialogue: 0,0:07:10.06,0:07:10.64,TikTok,,0,0,0,,calmly and record {\c&H0000FFFF&}whatever{\c&H00FFFFFF&} information
+Dialogue: 0,0:07:10.64,0:07:11.43,TikTok,,0,0,0,,calmly and record whatever {\c&H0000FFFF&}information{\c&H00FFFFFF&}
+Dialogue: 0,0:07:11.43,0:07:11.73,TikTok,,0,0,0,,{\c&H0000FFFF&}the{\c&H00FFFFFF&} backup process allowed.
+Dialogue: 0,0:07:11.73,0:07:12.21,TikTok,,0,0,0,,the {\c&H0000FFFF&}backup{\c&H00FFFFFF&} process allowed.
+Dialogue: 0,0:07:12.21,0:07:12.74,TikTok,,0,0,0,,the backup {\c&H0000FFFF&}process{\c&H00FFFFFF&} allowed.
+Dialogue: 0,0:07:12.74,0:07:13.27,TikTok,,0,0,0,,the backup process {\c&H0000FFFF&}allowed.{\c&H00FFFFFF&}
+Dialogue: 0,0:07:13.27,0:07:13.49,TikTok,,0,0,0,,{\c&H0000FFFF&}If{\c&H00FFFFFF&} a customer had an
+Dialogue: 0,0:07:13.49,0:07:13.63,TikTok,,0,0,0,,If {\c&H0000FFFF&}a{\c&H00FFFFFF&} customer had an
+Dialogue: 0,0:07:13.63,0:07:15.38,TikTok,,0,0,0,,If a {\c&H0000FFFF&}customer{\c&H00FFFFFF&} had an
+Dialogue: 0,0:07:15.38,0:07:15.68,TikTok,,0,0,0,,If a customer {\c&H0000FFFF&}had{\c&H00FFFFFF&} an
+Dialogue: 0,0:07:15.68,0:07:15.90,TikTok,,0,0,0,,If a customer had {\c&H0000FFFF&}an{\c&H00FFFFFF&}
+Dialogue: 0,0:07:15.90,0:07:16.44,TikTok,,0,0,0,,{\c&H0000FFFF&}urgent{\c&H00FFFFFF&} safety-related issue,
+Dialogue: 0,0:07:16.44,0:07:17.26,TikTok,,0,0,0,,urgent {\c&H0000FFFF&}safety-related{\c&H00FFFFFF&} issue,
+Dialogue: 0,0:07:17.26,0:07:17.68,TikTok,,0,0,0,,urgent safety-related {\c&H0000FFFF&}issue,{\c&H00FFFFFF&}
+Dialogue: 0,0:07:17.68,0:07:17.90,TikTok,,0,0,0,,{\c&H0000FFFF&}I'd{\c&H00FFFFFF&} follow the escalation protocol.
+Dialogue: 0,0:07:17.90,0:07:18.66,TikTok,,0,0,0,,I'd {\c&H0000FFFF&}follow{\c&H00FFFFFF&} the escalation protocol.
+Dialogue: 0,0:07:18.66,0:07:18.95,TikTok,,0,0,0,,I'd follow {\c&H0000FFFF&}the{\c&H00FFFFFF&} escalation protocol.
+Dialogue: 0,0:07:18.95,0:07:19.63,TikTok,,0,0,0,,I'd follow the {\c&H0000FFFF&}escalation{\c&H00FFFFFF&} protocol.
+Dialogue: 0,0:07:19.63,0:07:20.22,TikTok,,0,0,0,,I'd follow the escalation {\c&H0000FFFF&}protocol.{\c&H00FFFFFF&}
+Dialogue: 0,0:07:20.22,0:07:21.69,TikTok,,0,0,0,,{\c&H0000FFFF&}At{\c&H00FFFFFF&} my last job,
+Dialogue: 0,0:07:21.69,0:07:21.92,TikTok,,0,0,0,,At {\c&H0000FFFF&}my{\c&H00FFFFFF&} last job,
+Dialogue: 0,0:07:21.92,0:07:22.28,TikTok,,0,0,0,,At my {\c&H0000FFFF&}last{\c&H00FFFFFF&} job,
+Dialogue: 0,0:07:22.28,0:07:22.57,TikTok,,0,0,0,,At my last {\c&H0000FFFF&}job,{\c&H00FFFFFF&}
+Dialogue: 0,0:07:22.57,0:07:22.79,TikTok,,0,0,0,,{\c&H0000FFFF&}we{\c&H00FFFFFF&} experienced something similar,
+Dialogue: 0,0:07:22.79,0:07:23.76,TikTok,,0,0,0,,we {\c&H0000FFFF&}experienced{\c&H00FFFFFF&} something similar,
+Dialogue: 0,0:07:23.76,0:07:24.50,TikTok,,0,0,0,,we experienced {\c&H0000FFFF&}something{\c&H00FFFFFF&} similar,
+Dialogue: 0,0:07:24.50,0:07:25.03,TikTok,,0,0,0,,we experienced something {\c&H0000FFFF&}similar,{\c&H00FFFFFF&}
+Dialogue: 0,0:07:25.03,0:07:25.98,TikTok,,0,0,0,,{\c&H0000FFFF&}and{\c&H00FFFFFF&} regular updates helped
+Dialogue: 0,0:07:25.98,0:07:26.51,TikTok,,0,0,0,,and {\c&H0000FFFF&}regular{\c&H00FFFFFF&} updates helped
+Dialogue: 0,0:07:26.51,0:07:27.05,TikTok,,0,0,0,,and regular {\c&H0000FFFF&}updates{\c&H00FFFFFF&} helped
+Dialogue: 0,0:07:27.05,0:07:27.78,TikTok,,0,0,0,,and regular updates {\c&H0000FFFF&}helped{\c&H00FFFFFF&}
+Dialogue: 0,0:07:27.78,0:07:28.26,TikTok,,0,0,0,,{\c&H0000FFFF&}reduce{\c&H00FFFFFF&} repeat calls.
+Dialogue: 0,0:07:28.26,0:07:28.74,TikTok,,0,0,0,,reduce {\c&H0000FFFF&}repeat{\c&H00FFFFFF&} calls.
+Dialogue: 0,0:07:28.74,0:07:29.73,TikTok,,0,0,0,,reduce repeat {\c&H0000FFFF&}calls.{\c&H00FFFFFF&}
+Dialogue: 0,0:07:30.37,0:07:30.72,TikTok,,0,0,0,,{\c&H0000FFFF&}Let's{\c&H00FFFFFF&} switch to privacy.
+Dialogue: 0,0:07:30.72,0:07:31.18,TikTok,,0,0,0,,Let's {\c&H0000FFFF&}switch{\c&H00FFFFFF&} to privacy.
+Dialogue: 0,0:07:31.18,0:07:31.46,TikTok,,0,0,0,,Let's switch {\c&H0000FFFF&}to{\c&H00FFFFFF&} privacy.
+Dialogue: 0,0:07:31.46,0:07:32.43,TikTok,,0,0,0,,Let's switch to {\c&H0000FFFF&}privacy.{\c&H00FFFFFF&}
+Dialogue: 0,0:07:32.43,0:07:32.78,TikTok,,0,0,0,,{\c&H0000FFFF&}Have{\c&H00FFFFFF&} you ever had someone
+Dialogue: 0,0:07:32.78,0:07:33.07,TikTok,,0,0,0,,Have {\c&H0000FFFF&}you{\c&H00FFFFFF&} ever had someone
+Dialogue: 0,0:07:33.07,0:07:33.41,TikTok,,0,0,0,,Have you {\c&H0000FFFF&}ever{\c&H00FFFFFF&} had someone
+Dialogue: 0,0:07:33.41,0:07:33.70,TikTok,,0,0,0,,Have you ever {\c&H0000FFFF&}had{\c&H00FFFFFF&} someone
+Dialogue: 0,0:07:33.70,0:07:34.27,TikTok,,0,0,0,,Have you ever had {\c&H0000FFFF&}someone{\c&H00FFFFFF&}
+Dialogue: 0,0:07:34.27,0:07:34.56,TikTok,,0,0,0,,{\c&H0000FFFF&}ask{\c&H00FFFFFF&} for information they weren't
+Dialogue: 0,0:07:34.56,0:07:34.84,TikTok,,0,0,0,,ask {\c&H0000FFFF&}for{\c&H00FFFFFF&} information they weren't
+Dialogue: 0,0:07:34.84,0:07:35.55,TikTok,,0,0,0,,ask for {\c&H0000FFFF&}information{\c&H00FFFFFF&} they weren't
+Dialogue: 0,0:07:35.55,0:07:35.90,TikTok,,0,0,0,,ask for information {\c&H0000FFFF&}they{\c&H00FFFFFF&} weren't
+Dialogue: 0,0:07:35.90,0:07:36.36,TikTok,,0,0,0,,ask for information they {\c&H0000FFFF&}weren't{\c&H00FFFFFF&}
+Dialogue: 0,0:07:36.36,0:07:38.06,TikTok,,0,0,0,,{\c&H0000FFFF&}authorized{\c&H00FFFFFF&} to receive?
+Dialogue: 0,0:07:38.06,0:07:38.27,TikTok,,0,0,0,,authorized {\c&H0000FFFF&}to{\c&H00FFFFFF&} receive?
+Dialogue: 0,0:07:38.27,0:07:38.79,TikTok,,0,0,0,,authorized to {\c&H0000FFFF&}receive?{\c&H00FFFFFF&}
+Dialogue: 0,0:07:38.79,0:07:39.07,TikTok,,0,0,0,,{\c&H0000FFFF&}Our{\c&H00FFFFFF&} agents sometimes deal with
+Dialogue: 0,0:07:39.07,0:07:39.53,TikTok,,0,0,0,,Our {\c&H0000FFFF&}agents{\c&H00FFFFFF&} sometimes deal with
+Dialogue: 0,0:07:39.53,0:07:40.15,TikTok,,0,0,0,,Our agents {\c&H0000FFFF&}sometimes{\c&H00FFFFFF&} deal with
+Dialogue: 0,0:07:40.15,0:07:40.50,TikTok,,0,0,0,,Our agents sometimes {\c&H0000FFFF&}deal{\c&H00FFFFFF&} with
+Dialogue: 0,0:07:40.50,0:07:40.84,TikTok,,0,0,0,,Our agents sometimes deal {\c&H0000FFFF&}with{\c&H00FFFFFF&}
+Dialogue: 0,0:07:40.84,0:07:41.46,TikTok,,0,0,0,,{\c&H0000FFFF&}relatives{\c&H00FFFFFF&} or coworkers who sound
+Dialogue: 0,0:07:41.46,0:07:41.67,TikTok,,0,0,0,,relatives {\c&H0000FFFF&}or{\c&H00FFFFFF&} coworkers who sound
+Dialogue: 0,0:07:41.67,0:07:42.29,TikTok,,0,0,0,,relatives or {\c&H0000FFFF&}coworkers{\c&H00FFFFFF&} who sound
+Dialogue: 0,0:07:42.29,0:07:42.57,TikTok,,0,0,0,,relatives or coworkers {\c&H0000FFFF&}who{\c&H00FFFFFF&} sound
+Dialogue: 0,0:07:42.57,0:07:42.98,TikTok,,0,0,0,,relatives or coworkers who {\c&H0000FFFF&}sound{\c&H00FFFFFF&}
+Dialogue: 0,0:07:42.98,0:07:44.20,TikTok,,0,0,0,,{\c&H0000FFFF&}convincing,{\c&H00FFFFFF&} but we can't disclose
+Dialogue: 0,0:07:44.20,0:07:44.48,TikTok,,0,0,0,,convincing, {\c&H0000FFFF&}but{\c&H00FFFFFF&} we can't disclose
+Dialogue: 0,0:07:44.48,0:07:44.70,TikTok,,0,0,0,,convincing, but {\c&H0000FFFF&}we{\c&H00FFFFFF&} can't disclose
+Dialogue: 0,0:07:44.70,0:07:45.05,TikTok,,0,0,0,,convincing, but we {\c&H0000FFFF&}can't{\c&H00FFFFFF&} disclose
+Dialogue: 0,0:07:45.05,0:07:45.61,TikTok,,0,0,0,,convincing, but we can't {\c&H0000FFFF&}disclose{\c&H00FFFFFF&}
+Dialogue: 0,0:07:45.61,0:07:46.13,TikTok,,0,0,0,,{\c&H0000FFFF&}account{\c&H00FFFFFF&} details without proper verification.
+Dialogue: 0,0:07:46.13,0:07:46.64,TikTok,,0,0,0,,account {\c&H0000FFFF&}details{\c&H00FFFFFF&} without proper verification.
+Dialogue: 0,0:07:46.64,0:07:48.45,TikTok,,0,0,0,,account details {\c&H0000FFFF&}without{\c&H00FFFFFF&} proper verification.
+Dialogue: 0,0:07:48.45,0:07:48.91,TikTok,,0,0,0,,account details without {\c&H0000FFFF&}proper{\c&H00FFFFFF&} verification.
+Dialogue: 0,0:07:48.91,0:07:50.16,TikTok,,0,0,0,,account details without proper {\c&H0000FFFF&}verification.{\c&H00FFFFFF&}
+Dialogue: 0,0:07:50.80,0:07:51.10,TikTok,,0,0,0,,{\c&H0000FFFF&}Yes.{\c&H00FFFFFF&} A caller once claimed
+Dialogue: 0,0:07:51.10,0:07:51.24,TikTok,,0,0,0,,Yes. {\c&H0000FFFF&}A{\c&H00FFFFFF&} caller once claimed
+Dialogue: 0,0:07:51.24,0:07:52.23,TikTok,,0,0,0,,Yes. A {\c&H0000FFFF&}caller{\c&H00FFFFFF&} once claimed
+Dialogue: 0,0:07:52.23,0:07:52.61,TikTok,,0,0,0,,Yes. A caller {\c&H0000FFFF&}once{\c&H00FFFFFF&} claimed
+Dialogue: 0,0:07:52.61,0:07:53.15,TikTok,,0,0,0,,Yes. A caller once {\c&H0000FFFF&}claimed{\c&H00FFFFFF&}
+Dialogue: 0,0:07:53.15,0:07:53.38,TikTok,,0,0,0,,{\c&H0000FFFF&}to{\c&H00FFFFFF&} be the account holder's
+Dialogue: 0,0:07:53.38,0:07:53.61,TikTok,,0,0,0,,to {\c&H0000FFFF&}be{\c&H00FFFFFF&} the account holder's
+Dialogue: 0,0:07:53.61,0:07:53.92,TikTok,,0,0,0,,to be {\c&H0000FFFF&}the{\c&H00FFFFFF&} account holder's
+Dialogue: 0,0:07:53.92,0:07:54.46,TikTok,,0,0,0,,to be the {\c&H0000FFFF&}account{\c&H00FFFFFF&} holder's
+Dialogue: 0,0:07:54.46,0:07:55.27,TikTok,,0,0,0,,to be the account {\c&H0000FFFF&}holder's{\c&H00FFFFFF&}
+Dialogue: 0,0:07:55.27,0:07:55.82,TikTok,,0,0,0,,{\c&H0000FFFF&}manager{\c&H00FFFFFF&} and insisted that he
+Dialogue: 0,0:07:55.82,0:07:56.13,TikTok,,0,0,0,,manager {\c&H0000FFFF&}and{\c&H00FFFFFF&} insisted that he
+Dialogue: 0,0:07:56.13,0:07:56.73,TikTok,,0,0,0,,manager and {\c&H0000FFFF&}insisted{\c&H00FFFFFF&} that he
+Dialogue: 0,0:07:56.73,0:07:57.10,TikTok,,0,0,0,,manager and insisted {\c&H0000FFFF&}that{\c&H00FFFFFF&} he
+Dialogue: 0,0:07:57.10,0:07:57.33,TikTok,,0,0,0,,manager and insisted that {\c&H0000FFFF&}he{\c&H00FFFFFF&}
+Dialogue: 0,0:07:57.33,0:07:57.82,TikTok,,0,0,0,,{\c&H0000FFFF&}needed{\c&H00FFFFFF&} access immediately.
+Dialogue: 0,0:07:57.82,0:07:59.56,TikTok,,0,0,0,,needed {\c&H0000FFFF&}access{\c&H00FFFFFF&} immediately.
+Dialogue: 0,0:07:59.56,0:08:00.31,TikTok,,0,0,0,,needed access {\c&H0000FFFF&}immediately.{\c&H00FFFFFF&}
+Dialogue: 0,0:08:00.31,0:08:00.54,TikTok,,0,0,0,,{\c&H0000FFFF&}He{\c&H00FFFFFF&} knew the customer's name
+Dialogue: 0,0:08:00.54,0:08:00.91,TikTok,,0,0,0,,He {\c&H0000FFFF&}knew{\c&H00FFFFFF&} the customer's name
+Dialogue: 0,0:08:00.91,0:08:01.21,TikTok,,0,0,0,,He knew {\c&H0000FFFF&}the{\c&H00FFFFFF&} customer's name
+Dialogue: 0,0:08:01.21,0:08:01.87,TikTok,,0,0,0,,He knew the {\c&H0000FFFF&}customer's{\c&H00FFFFFF&} name
+Dialogue: 0,0:08:01.87,0:08:02.60,TikTok,,0,0,0,,He knew the customer's {\c&H0000FFFF&}name{\c&H00FFFFFF&}
+Dialogue: 0,0:08:02.60,0:08:02.90,TikTok,,0,0,0,,{\c&H0000FFFF&}and{\c&H00FFFFFF&} address, but he couldn't
+Dialogue: 0,0:08:02.90,0:08:03.45,TikTok,,0,0,0,,and {\c&H0000FFFF&}address,{\c&H00FFFFFF&} but he couldn't
+Dialogue: 0,0:08:03.45,0:08:03.76,TikTok,,0,0,0,,and address, {\c&H0000FFFF&}but{\c&H00FFFFFF&} he couldn't
+Dialogue: 0,0:08:03.76,0:08:03.99,TikTok,,0,0,0,,and address, but {\c&H0000FFFF&}he{\c&H00FFFFFF&} couldn't
+Dialogue: 0,0:08:03.99,0:08:04.59,TikTok,,0,0,0,,and address, but he {\c&H0000FFFF&}couldn't{\c&H00FFFFFF&}
+Dialogue: 0,0:08:04.59,0:08:05.63,TikTok,,0,0,0,,{\c&H0000FFFF&}pass{\c&H00FFFFFF&} verification. I politely explained
+Dialogue: 0,0:08:05.63,0:08:06.43,TikTok,,0,0,0,,pass {\c&H0000FFFF&}verification.{\c&H00FFFFFF&} I politely explained
+Dialogue: 0,0:08:06.43,0:08:06.57,TikTok,,0,0,0,,pass verification. {\c&H0000FFFF&}I{\c&H00FFFFFF&} politely explained
+Dialogue: 0,0:08:06.57,0:08:07.17,TikTok,,0,0,0,,pass verification. I {\c&H0000FFFF&}politely{\c&H00FFFFFF&} explained
+Dialogue: 0,0:08:07.17,0:08:07.82,TikTok,,0,0,0,,pass verification. I politely {\c&H0000FFFF&}explained{\c&H00FFFFFF&}
+Dialogue: 0,0:08:07.82,0:08:08.20,TikTok,,0,0,0,,{\c&H0000FFFF&}that{\c&H00FFFFFF&} I couldn't share account
+Dialogue: 0,0:08:08.20,0:08:08.34,TikTok,,0,0,0,,that {\c&H0000FFFF&}I{\c&H00FFFFFF&} couldn't share account
+Dialogue: 0,0:08:08.34,0:08:08.89,TikTok,,0,0,0,,that I {\c&H0000FFFF&}couldn't{\c&H00FFFFFF&} share account
+Dialogue: 0,0:08:08.89,0:08:09.32,TikTok,,0,0,0,,that I couldn't {\c&H0000FFFF&}share{\c&H00FFFFFF&} account
+Dialogue: 0,0:08:09.32,0:08:09.87,TikTok,,0,0,0,,that I couldn't share {\c&H0000FFFF&}account{\c&H00FFFFFF&}
+Dialogue: 0,0:08:09.87,0:08:11.95,TikTok,,0,0,0,,{\c&H0000FFFF&}information.{\c&H00FFFFFF&} He became irritated,
+Dialogue: 0,0:08:11.95,0:08:12.18,TikTok,,0,0,0,,information. {\c&H0000FFFF&}He{\c&H00FFFFFF&} became irritated,
+Dialogue: 0,0:08:12.18,0:08:12.67,TikTok,,0,0,0,,information. He {\c&H0000FFFF&}became{\c&H00FFFFFF&} irritated,
+Dialogue: 0,0:08:12.67,0:08:13.75,TikTok,,0,0,0,,information. He became {\c&H0000FFFF&}irritated,{\c&H00FFFFFF&}
+Dialogue: 0,0:08:13.75,0:08:14.05,TikTok,,0,0,0,,{\c&H0000FFFF&}yet{\c&H00FFFFFF&} I stayed consistent and
+Dialogue: 0,0:08:14.05,0:08:14.19,TikTok,,0,0,0,,yet {\c&H0000FFFF&}I{\c&H00FFFFFF&} stayed consistent and
+Dialogue: 0,0:08:14.19,0:08:14.68,TikTok,,0,0,0,,yet I {\c&H0000FFFF&}stayed{\c&H00FFFFFF&} consistent and
+Dialogue: 0,0:08:14.68,0:08:15.57,TikTok,,0,0,0,,yet I stayed {\c&H0000FFFF&}consistent{\c&H00FFFFFF&} and
+Dialogue: 0,0:08:15.57,0:08:15.87,TikTok,,0,0,0,,yet I stayed consistent {\c&H0000FFFF&}and{\c&H00FFFFFF&}
+Dialogue: 0,0:08:15.87,0:08:16.42,TikTok,,0,0,0,,{\c&H0000FFFF&}offered{\c&H00FFFFFF&} the approved alternatives.
+Dialogue: 0,0:08:16.42,0:08:16.73,TikTok,,0,0,0,,offered {\c&H0000FFFF&}the{\c&H00FFFFFF&} approved alternatives.
+Dialogue: 0,0:08:16.73,0:08:18.53,TikTok,,0,0,0,,offered the {\c&H0000FFFF&}approved{\c&H00FFFFFF&} alternatives.
+Dialogue: 0,0:08:18.53,0:08:19.33,TikTok,,0,0,0,,offered the approved {\c&H0000FFFF&}alternatives.{\c&H00FFFFFF&}
+Dialogue: 0,0:08:19.33,0:08:19.56,TikTok,,0,0,0,,{\c&H0000FFFF&}My{\c&H00FFFFFF&} supervisor later confirmed I'd
+Dialogue: 0,0:08:19.56,0:08:20.26,TikTok,,0,0,0,,My {\c&H0000FFFF&}supervisor{\c&H00FFFFFF&} later confirmed I'd
+Dialogue: 0,0:08:20.26,0:08:20.69,TikTok,,0,0,0,,My supervisor {\c&H0000FFFF&}later{\c&H00FFFFFF&} confirmed I'd
+Dialogue: 0,0:08:20.69,0:08:21.35,TikTok,,0,0,0,,My supervisor later {\c&H0000FFFF&}confirmed{\c&H00FFFFFF&} I'd
+Dialogue: 0,0:08:21.35,0:08:21.58,TikTok,,0,0,0,,My supervisor later confirmed {\c&H0000FFFF&}I'd{\c&H00FFFFFF&}
+Dialogue: 0,0:08:21.58,0:08:22.18,TikTok,,0,0,0,,{\c&H0000FFFF&}followed{\c&H00FFFFFF&} the correct procedure.
+Dialogue: 0,0:08:22.18,0:08:22.48,TikTok,,0,0,0,,followed {\c&H0000FFFF&}the{\c&H00FFFFFF&} correct procedure.
+Dialogue: 0,0:08:22.48,0:08:23.17,TikTok,,0,0,0,,followed the {\c&H0000FFFF&}correct{\c&H00FFFFFF&} procedure.
+Dialogue: 0,0:08:23.17,0:08:24.43,TikTok,,0,0,0,,followed the correct {\c&H0000FFFF&}procedure.{\c&H00FFFFFF&}
+Dialogue: 0,0:08:25.03,0:08:25.44,TikTok,,0,0,0,,{\c&H0000FFFF&}That's{\c&H00FFFFFF&} reassuring. Now,
+Dialogue: 0,0:08:25.44,0:08:26.10,TikTok,,0,0,0,,That's {\c&H0000FFFF&}reassuring.{\c&H00FFFFFF&} Now,
+Dialogue: 0,0:08:26.10,0:08:26.84,TikTok,,0,0,0,,That's reassuring. {\c&H0000FFFF&}Now,{\c&H00FFFFFF&}
+Dialogue: 0,0:08:26.84,0:08:27.12,TikTok,,0,0,0,,{\c&H0000FFFF&}our{\c&H00FFFFFF&} campaign supports customers across
+Dialogue: 0,0:08:27.12,0:08:27.91,TikTok,,0,0,0,,our {\c&H0000FFFF&}campaign{\c&H00FFFFFF&} supports customers across
+Dialogue: 0,0:08:27.91,0:08:28.47,TikTok,,0,0,0,,our campaign {\c&H0000FFFF&}supports{\c&H00FFFFFF&} customers across
+Dialogue: 0,0:08:28.47,0:08:29.25,TikTok,,0,0,0,,our campaign supports {\c&H0000FFFF&}customers{\c&H00FFFFFF&} across
+Dialogue: 0,0:08:29.25,0:08:29.71,TikTok,,0,0,0,,our campaign supports customers {\c&H0000FFFF&}across{\c&H00FFFFFF&}
+Dialogue: 0,0:08:29.71,0:08:30.38,TikTok,,0,0,0,,{\c&H0000FFFF&}different{\c&H00FFFFFF&} time zones.
+Dialogue: 0,0:08:30.38,0:08:30.73,TikTok,,0,0,0,,different {\c&H0000FFFF&}time{\c&H00FFFFFF&} zones.
+Dialogue: 0,0:08:30.73,0:08:31.13,TikTok,,0,0,0,,different time {\c&H0000FFFF&}zones.{\c&H00FFFFFF&}
+Dialogue: 0,0:08:31.13,0:08:31.48,TikTok,,0,0,0,,{\c&H0000FFFF&}Some{\c&H00FFFFFF&} shifts include evenings and
+Dialogue: 0,0:08:31.48,0:08:33.11,TikTok,,0,0,0,,Some {\c&H0000FFFF&}shifts{\c&H00FFFFFF&} include evenings and
+Dialogue: 0,0:08:33.11,0:08:33.63,TikTok,,0,0,0,,Some shifts {\c&H0000FFFF&}include{\c&H00FFFFFF&} evenings and
+Dialogue: 0,0:08:33.63,0:08:34.25,TikTok,,0,0,0,,Some shifts include {\c&H0000FFFF&}evenings{\c&H00FFFFFF&} and
+Dialogue: 0,0:08:34.25,0:08:34.60,TikTok,,0,0,0,,Some shifts include evenings {\c&H0000FFFF&}and{\c&H00FFFFFF&}
+Dialogue: 0,0:08:34.60,0:08:35.16,TikTok,,0,0,0,,{\c&H0000FFFF&}weekends,{\c&H00FFFFFF&} especially during seasonal peaks.
+Dialogue: 0,0:08:35.16,0:08:35.82,TikTok,,0,0,0,,weekends, {\c&H0000FFFF&}especially{\c&H00FFFFFF&} during seasonal peaks.
+Dialogue: 0,0:08:35.82,0:08:36.66,TikTok,,0,0,0,,weekends, especially {\c&H0000FFFF&}during{\c&H00FFFFFF&} seasonal peaks.
+Dialogue: 0,0:08:36.66,0:08:37.23,TikTok,,0,0,0,,weekends, especially during {\c&H0000FFFF&}seasonal{\c&H00FFFFFF&} peaks.
+Dialogue: 0,0:08:37.23,0:08:37.63,TikTok,,0,0,0,,weekends, especially during seasonal {\c&H0000FFFF&}peaks.{\c&H00FFFFFF&}
+Dialogue: 0,0:08:37.63,0:08:37.85,TikTok,,0,0,0,,{\c&H0000FFFF&}In{\c&H00FFFFFF&} your previous roles,
+Dialogue: 0,0:08:37.85,0:08:38.20,TikTok,,0,0,0,,In {\c&H0000FFFF&}your{\c&H00FFFFFF&} previous roles,
+Dialogue: 0,0:08:38.20,0:08:39.81,TikTok,,0,0,0,,In your {\c&H0000FFFF&}previous{\c&H00FFFFFF&} roles,
+Dialogue: 0,0:08:39.81,0:08:40.28,TikTok,,0,0,0,,In your previous {\c&H0000FFFF&}roles,{\c&H00FFFFFF&}
+Dialogue: 0,0:08:40.28,0:08:40.56,TikTok,,0,0,0,,{\c&H0000FFFF&}how{\c&H00FFFFFF&} did you manage a
+Dialogue: 0,0:08:40.56,0:08:40.84,TikTok,,0,0,0,,how {\c&H0000FFFF&}did{\c&H00FFFFFF&} you manage a
+Dialogue: 0,0:08:40.84,0:08:41.13,TikTok,,0,0,0,,how did {\c&H0000FFFF&}you{\c&H00FFFFFF&} manage a
+Dialogue: 0,0:08:41.13,0:08:41.93,TikTok,,0,0,0,,how did you {\c&H0000FFFF&}manage{\c&H00FFFFFF&} a
+Dialogue: 0,0:08:41.93,0:08:42.06,TikTok,,0,0,0,,how did you manage {\c&H0000FFFF&}a{\c&H00FFFFFF&}
+Dialogue: 0,0:08:42.06,0:08:42.63,TikTok,,0,0,0,,{\c&H0000FFFF&}changing{\c&H00FFFFFF&} schedule, and what did
+Dialogue: 0,0:08:42.63,0:08:43.19,TikTok,,0,0,0,,changing {\c&H0000FFFF&}schedule,{\c&H00FFFFFF&} and what did
+Dialogue: 0,0:08:43.19,0:08:43.48,TikTok,,0,0,0,,changing schedule, {\c&H0000FFFF&}and{\c&H00FFFFFF&} what did
+Dialogue: 0,0:08:43.48,0:08:43.82,TikTok,,0,0,0,,changing schedule, and {\c&H0000FFFF&}what{\c&H00FFFFFF&} did
+Dialogue: 0,0:08:43.82,0:08:44.41,TikTok,,0,0,0,,changing schedule, and what {\c&H0000FFFF&}did{\c&H00FFFFFF&}
+Dialogue: 0,0:08:44.41,0:08:44.69,TikTok,,0,0,0,,{\c&H0000FFFF&}you{\c&H00FFFFFF&} do when the
+Dialogue: 0,0:08:44.69,0:08:44.90,TikTok,,0,0,0,,you {\c&H0000FFFF&}do{\c&H00FFFFFF&} when the
+Dialogue: 0,0:08:44.90,0:08:45.25,TikTok,,0,0,0,,you do {\c&H0000FFFF&}when{\c&H00FFFFFF&} the
+Dialogue: 0,0:08:45.25,0:08:45.54,TikTok,,0,0,0,,you do when {\c&H0000FFFF&}the{\c&H00FFFFFF&}
+Dialogue: 0,0:08:45.54,0:08:46.10,TikTok,,0,0,0,,{\c&H0000FFFF&}workload{\c&H00FFFFFF&} became overwhelming?
+Dialogue: 0,0:08:46.10,0:08:46.56,TikTok,,0,0,0,,workload {\c&H0000FFFF&}became{\c&H00FFFFFF&} overwhelming?
+Dialogue: 0,0:08:46.56,0:08:47.62,TikTok,,0,0,0,,workload became {\c&H0000FFFF&}overwhelming?{\c&H00FFFFFF&}
+Dialogue: 0,0:08:48.26,0:08:48.40,TikTok,,0,0,0,,{\c&H0000FFFF&}I{\c&H00FFFFFF&} worked rotating shifts for
+Dialogue: 0,0:08:48.40,0:08:48.88,TikTok,,0,0,0,,I {\c&H0000FFFF&}worked{\c&H00FFFFFF&} rotating shifts for
+Dialogue: 0,0:08:48.88,0:08:49.47,TikTok,,0,0,0,,I worked {\c&H0000FFFF&}rotating{\c&H00FFFFFF&} shifts for
+Dialogue: 0,0:08:49.47,0:08:49.96,TikTok,,0,0,0,,I worked rotating {\c&H0000FFFF&}shifts{\c&H00FFFFFF&} for
+Dialogue: 0,0:08:49.96,0:08:50.25,TikTok,,0,0,0,,I worked rotating shifts {\c&H0000FFFF&}for{\c&H00FFFFFF&}
+Dialogue: 0,0:08:50.25,0:08:50.74,TikTok,,0,0,0,,{\c&H0000FFFF&}nearly{\c&H00FFFFFF&} two years,
+Dialogue: 0,0:08:50.74,0:08:51.04,TikTok,,0,0,0,,nearly {\c&H0000FFFF&}two{\c&H00FFFFFF&} years,
+Dialogue: 0,0:08:51.04,0:08:51.46,TikTok,,0,0,0,,nearly two {\c&H0000FFFF&}years,{\c&H00FFFFFF&}
+Dialogue: 0,0:08:51.46,0:08:51.68,TikTok,,0,0,0,,{\c&H0000FFFF&}so{\c&H00FFFFFF&} I'm familiar with that
+Dialogue: 0,0:08:51.68,0:08:52.57,TikTok,,0,0,0,,so {\c&H0000FFFF&}I'm{\c&H00FFFFFF&} familiar with that
+Dialogue: 0,0:08:52.57,0:08:53.22,TikTok,,0,0,0,,so I'm {\c&H0000FFFF&}familiar{\c&H00FFFFFF&} with that
+Dialogue: 0,0:08:53.22,0:08:53.58,TikTok,,0,0,0,,so I'm familiar {\c&H0000FFFF&}with{\c&H00FFFFFF&} that
+Dialogue: 0,0:08:53.58,0:08:53.95,TikTok,,0,0,0,,so I'm familiar with {\c&H0000FFFF&}that{\c&H00FFFFFF&}
+Dialogue: 0,0:08:53.95,0:08:54.49,TikTok,,0,0,0,,{\c&H0000FFFF&}routine.{\c&H00FFFFFF&} During peak periods,
+Dialogue: 0,0:08:54.49,0:08:56.37,TikTok,,0,0,0,,routine. {\c&H0000FFFF&}During{\c&H00FFFFFF&} peak periods,
+Dialogue: 0,0:08:56.37,0:08:56.73,TikTok,,0,0,0,,routine. During {\c&H0000FFFF&}peak{\c&H00FFFFFF&} periods,
+Dialogue: 0,0:08:56.73,0:08:57.41,TikTok,,0,0,0,,routine. During peak {\c&H0000FFFF&}periods,{\c&H00FFFFFF&}
+Dialogue: 0,0:08:57.41,0:08:57.64,TikTok,,0,0,0,,{\c&H0000FFFF&}I'd{\c&H00FFFFFF&} prioritize the issue in
+Dialogue: 0,0:08:57.64,0:08:58.33,TikTok,,0,0,0,,I'd {\c&H0000FFFF&}prioritize{\c&H00FFFFFF&} the issue in
+Dialogue: 0,0:08:58.33,0:08:58.62,TikTok,,0,0,0,,I'd prioritize {\c&H0000FFFF&}the{\c&H00FFFFFF&} issue in
+Dialogue: 0,0:08:58.62,0:08:59.05,TikTok,,0,0,0,,I'd prioritize the {\c&H0000FFFF&}issue{\c&H00FFFFFF&} in
+Dialogue: 0,0:08:59.05,0:08:59.27,TikTok,,0,0,0,,I'd prioritize the issue {\c&H0000FFFF&}in{\c&H00FFFFFF&}
+Dialogue: 0,0:08:59.27,0:08:59.70,TikTok,,0,0,0,,{\c&H0000FFFF&}front{\c&H00FFFFFF&} of me rather than
+Dialogue: 0,0:08:59.70,0:08:59.98,TikTok,,0,0,0,,front {\c&H0000FFFF&}of{\c&H00FFFFFF&} me rather than
+Dialogue: 0,0:08:59.98,0:09:00.21,TikTok,,0,0,0,,front of {\c&H0000FFFF&}me{\c&H00FFFFFF&} rather than
+Dialogue: 0,0:09:00.21,0:09:00.69,TikTok,,0,0,0,,front of me {\c&H0000FFFF&}rather{\c&H00FFFFFF&} than
+Dialogue: 0,0:09:00.69,0:09:01.05,TikTok,,0,0,0,,front of me rather {\c&H0000FFFF&}than{\c&H00FFFFFF&}
+Dialogue: 0,0:09:01.05,0:09:01.48,TikTok,,0,0,0,,{\c&H0000FFFF&}worry{\c&H00FFFFFF&} about the entire queue.
+Dialogue: 0,0:09:01.48,0:09:01.90,TikTok,,0,0,0,,worry {\c&H0000FFFF&}about{\c&H00FFFFFF&} the entire queue.
+Dialogue: 0,0:09:01.90,0:09:02.20,TikTok,,0,0,0,,worry about {\c&H0000FFFF&}the{\c&H00FFFFFF&} entire queue.
+Dialogue: 0,0:09:02.20,0:09:02.69,TikTok,,0,0,0,,worry about the {\c&H0000FFFF&}entire{\c&H00FFFFFF&} queue.
+Dialogue: 0,0:09:02.69,0:09:03.11,TikTok,,0,0,0,,worry about the entire {\c&H0000FFFF&}queue.{\c&H00FFFFFF&}
+Dialogue: 0,0:09:03.11,0:09:03.25,TikTok,,0,0,0,,{\c&H0000FFFF&}I{\c&H00FFFFFF&} also used short breaks
+Dialogue: 0,0:09:03.25,0:09:03.75,TikTok,,0,0,0,,I {\c&H0000FFFF&}also{\c&H00FFFFFF&} used short breaks
+Dialogue: 0,0:09:03.75,0:09:04.94,TikTok,,0,0,0,,I also {\c&H0000FFFF&}used{\c&H00FFFFFF&} short breaks
+Dialogue: 0,0:09:04.94,0:09:05.36,TikTok,,0,0,0,,I also used {\c&H0000FFFF&}short{\c&H00FFFFFF&} breaks
+Dialogue: 0,0:09:05.36,0:09:05.84,TikTok,,0,0,0,,I also used short {\c&H0000FFFF&}breaks{\c&H00FFFFFF&}
+Dialogue: 0,0:09:05.84,0:09:06.13,TikTok,,0,0,0,,{\c&H0000FFFF&}to{\c&H00FFFFFF&} reset. There were days
+Dialogue: 0,0:09:06.13,0:09:06.61,TikTok,,0,0,0,,to {\c&H0000FFFF&}reset.{\c&H00FFFFFF&} There were days
+Dialogue: 0,0:09:06.61,0:09:07.04,TikTok,,0,0,0,,to reset. {\c&H0000FFFF&}There{\c&H00FFFFFF&} were days
+Dialogue: 0,0:09:07.04,0:09:08.57,TikTok,,0,0,0,,to reset. There {\c&H0000FFFF&}were{\c&H00FFFFFF&} days
+Dialogue: 0,0:09:08.57,0:09:08.93,TikTok,,0,0,0,,to reset. There were {\c&H0000FFFF&}days{\c&H00FFFFFF&}
+Dialogue: 0,0:09:08.93,0:09:09.30,TikTok,,0,0,0,,{\c&H0000FFFF&}when{\c&H00FFFFFF&} I'd handled back-to-back calls
+Dialogue: 0,0:09:09.30,0:09:09.52,TikTok,,0,0,0,,when {\c&H0000FFFF&}I'd{\c&H00FFFFFF&} handled back-to-back calls
+Dialogue: 0,0:09:09.52,0:09:10.06,TikTok,,0,0,0,,when I'd {\c&H0000FFFF&}handled{\c&H00FFFFFF&} back-to-back calls
+Dialogue: 0,0:09:10.06,0:09:10.75,TikTok,,0,0,0,,when I'd handled {\c&H0000FFFF&}back-to-back{\c&H00FFFFFF&} calls
+Dialogue: 0,0:09:10.75,0:09:11.18,TikTok,,0,0,0,,when I'd handled back-to-back {\c&H0000FFFF&}calls{\c&H00FFFFFF&}
+Dialogue: 0,0:09:11.18,0:09:11.47,TikTok,,0,0,0,,{\c&H0000FFFF&}for{\c&H00FFFFFF&} hours, but I still
+Dialogue: 0,0:09:11.47,0:09:11.90,TikTok,,0,0,0,,for {\c&H0000FFFF&}hours,{\c&H00FFFFFF&} but I still
+Dialogue: 0,0:09:11.90,0:09:12.20,TikTok,,0,0,0,,for hours, {\c&H0000FFFF&}but{\c&H00FFFFFF&} I still
+Dialogue: 0,0:09:12.20,0:09:12.34,TikTok,,0,0,0,,for hours, but {\c&H0000FFFF&}I{\c&H00FFFFFF&} still
+Dialogue: 0,0:09:12.34,0:09:13.44,TikTok,,0,0,0,,for hours, but I {\c&H0000FFFF&}still{\c&H00FFFFFF&}
+Dialogue: 0,0:09:13.44,0:09:13.80,TikTok,,0,0,0,,{\c&H0000FFFF&}made{\c&H00FFFFFF&} sure my
+Dialogue: 0,0:09:13.80,0:09:14.17,TikTok,,0,0,0,,made {\c&H0000FFFF&}sure{\c&H00FFFFFF&} my
+Dialogue: 0,0:09:14.17,0:09:14.39,TikTok,,0,0,0,,made sure {\c&H0000FFFF&}my{\c&H00FFFFFF&}
+Dialogue: 0,0:09:14.39,0:09:14.82,TikTok,,0,0,0,,{\c&H0000FFFF&}notes{\c&H00FFFFFF&} were accurate.
+Dialogue: 0,0:09:14.82,0:09:15.18,TikTok,,0,0,0,,notes {\c&H0000FFFF&}were{\c&H00FFFFFF&} accurate.
+Dialogue: 0,0:09:15.18,0:09:16.31,TikTok,,0,0,0,,notes were {\c&H0000FFFF&}accurate.{\c&H00FFFFFF&}
+Dialogue: 0,0:09:16.91,0:09:17.34,TikTok,,0,0,0,,{\c&H0000FFFF&}Before{\c&H00FFFFFF&} we finish,
+Dialogue: 0,0:09:17.34,0:09:17.53,TikTok,,0,0,0,,Before {\c&H0000FFFF&}we{\c&H00FFFFFF&} finish,
+Dialogue: 0,0:09:17.53,0:09:17.96,TikTok,,0,0,0,,Before we {\c&H0000FFFF&}finish,{\c&H00FFFFFF&}
+Dialogue: 0,0:09:17.96,0:09:18.15,TikTok,,0,0,0,,{\c&H0000FFFF&}I'd{\c&H00FFFFFF&} like to know why
+Dialogue: 0,0:09:18.15,0:09:18.69,TikTok,,0,0,0,,I'd {\c&H0000FFFF&}like{\c&H00FFFFFF&} to know why
+Dialogue: 0,0:09:18.69,0:09:18.89,TikTok,,0,0,0,,I'd like {\c&H0000FFFF&}to{\c&H00FFFFFF&} know why
+Dialogue: 0,0:09:18.89,0:09:19.21,TikTok,,0,0,0,,I'd like to {\c&H0000FFFF&}know{\c&H00FFFFFF&} why
+Dialogue: 0,0:09:19.21,0:09:19.47,TikTok,,0,0,0,,I'd like to know {\c&H0000FFFF&}why{\c&H00FFFFFF&}
+Dialogue: 0,0:09:19.47,0:09:19.79,TikTok,,0,0,0,,{\c&H0000FFFF&}this{\c&H00FFFFFF&} particular position appealed to
+Dialogue: 0,0:09:19.79,0:09:20.45,TikTok,,0,0,0,,this {\c&H0000FFFF&}particular{\c&H00FFFFFF&} position appealed to
+Dialogue: 0,0:09:20.45,0:09:20.97,TikTok,,0,0,0,,this particular {\c&H0000FFFF&}position{\c&H00FFFFFF&} appealed to
+Dialogue: 0,0:09:20.97,0:09:21.59,TikTok,,0,0,0,,this particular position {\c&H0000FFFF&}appealed{\c&H00FFFFFF&} to
+Dialogue: 0,0:09:21.59,0:09:21.78,TikTok,,0,0,0,,this particular position appealed {\c&H0000FFFF&}to{\c&H00FFFFFF&}
+Dialogue: 0,0:09:21.78,0:09:22.04,TikTok,,0,0,0,,{\c&H0000FFFF&}you.{\c&H00FFFFFF&} You've worked in both
+Dialogue: 0,0:09:22.04,0:09:23.33,TikTok,,0,0,0,,you. {\c&H0000FFFF&}You've{\c&H00FFFFFF&} worked in both
+Dialogue: 0,0:09:23.33,0:09:23.75,TikTok,,0,0,0,,you. You've {\c&H0000FFFF&}worked{\c&H00FFFFFF&} in both
+Dialogue: 0,0:09:23.75,0:09:23.95,TikTok,,0,0,0,,you. You've worked {\c&H0000FFFF&}in{\c&H00FFFFFF&} both
+Dialogue: 0,0:09:23.95,0:09:24.26,TikTok,,0,0,0,,you. You've worked in {\c&H0000FFFF&}both{\c&H00FFFFFF&}
+Dialogue: 0,0:09:24.26,0:09:24.88,TikTok,,0,0,0,,{\c&H0000FFFF&}customer{\c&H00FFFFFF&} service and technical support.
+Dialogue: 0,0:09:24.88,0:09:25.35,TikTok,,0,0,0,,customer {\c&H0000FFFF&}service{\c&H00FFFFFF&} and technical support.
+Dialogue: 0,0:09:25.35,0:09:25.61,TikTok,,0,0,0,,customer service {\c&H0000FFFF&}and{\c&H00FFFFFF&} technical support.
+Dialogue: 0,0:09:25.61,0:09:26.24,TikTok,,0,0,0,,customer service and {\c&H0000FFFF&}technical{\c&H00FFFFFF&} support.
+Dialogue: 0,0:09:26.24,0:09:26.71,TikTok,,0,0,0,,customer service and technical {\c&H0000FFFF&}support.{\c&H00FFFFFF&}
+Dialogue: 0,0:09:26.71,0:09:27.03,TikTok,,0,0,0,,{\c&H0000FFFF&}What{\c&H00FFFFFF&} would you like to
+Dialogue: 0,0:09:27.03,0:09:28.06,TikTok,,0,0,0,,What {\c&H0000FFFF&}would{\c&H00FFFFFF&} you like to
+Dialogue: 0,0:09:28.06,0:09:28.32,TikTok,,0,0,0,,What would {\c&H0000FFFF&}you{\c&H00FFFFFF&} like to
+Dialogue: 0,0:09:28.32,0:09:28.64,TikTok,,0,0,0,,What would you {\c&H0000FFFF&}like{\c&H00FFFFFF&} to
+Dialogue: 0,0:09:28.64,0:09:28.84,TikTok,,0,0,0,,What would you like {\c&H0000FFFF&}to{\c&H00FFFFFF&}
+Dialogue: 0,0:09:28.84,0:09:29.03,TikTok,,0,0,0,,{\c&H0000FFFF&}be{\c&H00FFFFFF&} doing a year from
+Dialogue: 0,0:09:29.03,0:09:29.40,TikTok,,0,0,0,,be {\c&H0000FFFF&}doing{\c&H00FFFFFF&} a year from
+Dialogue: 0,0:09:29.40,0:09:29.53,TikTok,,0,0,0,,be doing {\c&H0000FFFF&}a{\c&H00FFFFFF&} year from
+Dialogue: 0,0:09:29.53,0:09:29.84,TikTok,,0,0,0,,be doing a {\c&H0000FFFF&}year{\c&H00FFFFFF&} from
+Dialogue: 0,0:09:29.84,0:09:30.16,TikTok,,0,0,0,,be doing a year {\c&H0000FFFF&}from{\c&H00FFFFFF&}
+Dialogue: 0,0:09:30.16,0:09:30.42,TikTok,,0,0,0,,{\c&H0000FFFF&}now{\c&H00FFFFFF&} if you
+Dialogue: 0,0:09:30.42,0:09:30.68,TikTok,,0,0,0,,now {\c&H0000FFFF&}if{\c&H00FFFFFF&} you
+Dialogue: 0,0:09:30.68,0:09:30.94,TikTok,,0,0,0,,now if {\c&H0000FFFF&}you{\c&H00FFFFFF&}
+Dialogue: 0,0:09:30.94,0:09:31.36,TikTok,,0,0,0,,{\c&H0000FFFF&}joined{\c&H00FFFFFF&} our team?
+Dialogue: 0,0:09:31.36,0:09:31.62,TikTok,,0,0,0,,joined {\c&H0000FFFF&}our{\c&H00FFFFFF&} team?
+Dialogue: 0,0:09:31.62,0:09:32.47,TikTok,,0,0,0,,joined our {\c&H0000FFFF&}team?{\c&H00FFFFFF&}
+Dialogue: 0,0:09:33.11,0:09:33.25,TikTok,,0,0,0,,{\c&H0000FFFF&}I{\c&H00FFFFFF&} applied because your team
+Dialogue: 0,0:09:33.25,0:09:33.79,TikTok,,0,0,0,,I {\c&H0000FFFF&}applied{\c&H00FFFFFF&} because your team
+Dialogue: 0,0:09:33.79,0:09:34.33,TikTok,,0,0,0,,I applied {\c&H0000FFFF&}because{\c&H00FFFFFF&} your team
+Dialogue: 0,0:09:34.33,0:09:34.70,TikTok,,0,0,0,,I applied because {\c&H0000FFFF&}your{\c&H00FFFFFF&} team
+Dialogue: 0,0:09:34.70,0:09:35.07,TikTok,,0,0,0,,I applied because your {\c&H0000FFFF&}team{\c&H00FFFFFF&}
+Dialogue: 0,0:09:35.07,0:09:35.49,TikTok,,0,0,0,,{\c&H0000FFFF&}seems{\c&H00FFFFFF&} to invest in training
+Dialogue: 0,0:09:35.49,0:09:35.72,TikTok,,0,0,0,,seems {\c&H0000FFFF&}to{\c&H00FFFFFF&} invest in training
+Dialogue: 0,0:09:35.72,0:09:36.21,TikTok,,0,0,0,,seems to {\c&H0000FFFF&}invest{\c&H00FFFFFF&} in training
+Dialogue: 0,0:09:36.21,0:09:36.43,TikTok,,0,0,0,,seems to invest {\c&H0000FFFF&}in{\c&H00FFFFFF&} training
+Dialogue: 0,0:09:36.43,0:09:37.03,TikTok,,0,0,0,,seems to invest in {\c&H0000FFFF&}training{\c&H00FFFFFF&}
+Dialogue: 0,0:09:37.03,0:09:37.51,TikTok,,0,0,0,,{\c&H0000FFFF&}rather{\c&H00FFFFFF&} than expecting agents to
+Dialogue: 0,0:09:37.51,0:09:37.88,TikTok,,0,0,0,,rather {\c&H0000FFFF&}than{\c&H00FFFFFF&} expecting agents to
+Dialogue: 0,0:09:37.88,0:09:38.53,TikTok,,0,0,0,,rather than {\c&H0000FFFF&}expecting{\c&H00FFFFFF&} agents to
+Dialogue: 0,0:09:38.53,0:09:39.07,TikTok,,0,0,0,,rather than expecting {\c&H0000FFFF&}agents{\c&H00FFFFFF&} to
+Dialogue: 0,0:09:39.07,0:09:39.30,TikTok,,0,0,0,,rather than expecting agents {\c&H0000FFFF&}to{\c&H00FFFFFF&}
+Dialogue: 0,0:09:39.30,0:09:39.78,TikTok,,0,0,0,,{\c&H0000FFFF&}figure{\c&H00FFFFFF&} everything out alone.
+Dialogue: 0,0:09:39.78,0:09:40.48,TikTok,,0,0,0,,figure {\c&H0000FFFF&}everything{\c&H00FFFFFF&} out alone.
+Dialogue: 0,0:09:40.48,0:09:42.07,TikTok,,0,0,0,,figure everything {\c&H0000FFFF&}out{\c&H00FFFFFF&} alone.
+Dialogue: 0,0:09:42.07,0:09:42.50,TikTok,,0,0,0,,figure everything out {\c&H0000FFFF&}alone.{\c&H00FFFFFF&}
+Dialogue: 0,0:09:42.50,0:09:42.72,TikTok,,0,0,0,,{\c&H0000FFFF&}In{\c&H00FFFFFF&} my last position,
+Dialogue: 0,0:09:42.72,0:09:42.95,TikTok,,0,0,0,,In {\c&H0000FFFF&}my{\c&H00FFFFFF&} last position,
+Dialogue: 0,0:09:42.95,0:09:43.31,TikTok,,0,0,0,,In my {\c&H0000FFFF&}last{\c&H00FFFFFF&} position,
+Dialogue: 0,0:09:43.31,0:09:43.91,TikTok,,0,0,0,,In my last {\c&H0000FFFF&}position,{\c&H00FFFFFF&}
+Dialogue: 0,0:09:43.91,0:09:44.05,TikTok,,0,0,0,,{\c&H0000FFFF&}I{\c&H00FFFFFF&} enjoyed helping new hires
+Dialogue: 0,0:09:44.05,0:09:44.59,TikTok,,0,0,0,,I {\c&H0000FFFF&}enjoyed{\c&H00FFFFFF&} helping new hires
+Dialogue: 0,0:09:44.59,0:09:45.13,TikTok,,0,0,0,,I enjoyed {\c&H0000FFFF&}helping{\c&H00FFFFFF&} new hires
+Dialogue: 0,0:09:45.13,0:09:45.43,TikTok,,0,0,0,,I enjoyed helping {\c&H0000FFFF&}new{\c&H00FFFFFF&} hires
+Dialogue: 0,0:09:45.43,0:09:45.86,TikTok,,0,0,0,,I enjoyed helping new {\c&H0000FFFF&}hires{\c&H00FFFFFF&}
+Dialogue: 0,0:09:45.86,0:09:46.16,TikTok,,0,0,0,,{\c&H0000FFFF&}and{\c&H00FFFFFF&} solving issues that required
+Dialogue: 0,0:09:46.16,0:09:46.70,TikTok,,0,0,0,,and {\c&H0000FFFF&}solving{\c&H00FFFFFF&} issues that required
+Dialogue: 0,0:09:46.70,0:09:47.18,TikTok,,0,0,0,,and solving {\c&H0000FFFF&}issues{\c&H00FFFFFF&} that required
+Dialogue: 0,0:09:47.18,0:09:47.55,TikTok,,0,0,0,,and solving issues {\c&H0000FFFF&}that{\c&H00FFFFFF&} required
+Dialogue: 0,0:09:47.55,0:09:49.56,TikTok,,0,0,0,,and solving issues that {\c&H0000FFFF&}required{\c&H00FFFFFF&}
+Dialogue: 0,0:09:49.56,0:09:50.16,TikTok,,0,0,0,,{\c&H0000FFFF&}patience.{\c&H00FFFFFF&} If I joined,
+Dialogue: 0,0:09:50.16,0:09:50.38,TikTok,,0,0,0,,patience. {\c&H0000FFFF&}If{\c&H00FFFFFF&} I joined,
+Dialogue: 0,0:09:50.38,0:09:50.52,TikTok,,0,0,0,,patience. If {\c&H0000FFFF&}I{\c&H00FFFFFF&} joined,
+Dialogue: 0,0:09:50.52,0:09:51.01,TikTok,,0,0,0,,patience. If I {\c&H0000FFFF&}joined,{\c&H00FFFFFF&}
+Dialogue: 0,0:09:51.01,0:09:51.23,TikTok,,0,0,0,,{\c&H0000FFFF&}I'd{\c&H00FFFFFF&} want to become a
+Dialogue: 0,0:09:51.23,0:09:51.60,TikTok,,0,0,0,,I'd {\c&H0000FFFF&}want{\c&H00FFFFFF&} to become a
+Dialogue: 0,0:09:51.60,0:09:51.83,TikTok,,0,0,0,,I'd want {\c&H0000FFFF&}to{\c&H00FFFFFF&} become a
+Dialogue: 0,0:09:51.83,0:09:52.31,TikTok,,0,0,0,,I'd want to {\c&H0000FFFF&}become{\c&H00FFFFFF&} a
+Dialogue: 0,0:09:52.31,0:09:52.45,TikTok,,0,0,0,,I'd want to become {\c&H0000FFFF&}a{\c&H00FFFFFF&}
+Dialogue: 0,0:09:52.45,0:09:53.05,TikTok,,0,0,0,,{\c&H0000FFFF&}reliable{\c&H00FFFFFF&} senior agent first.
+Dialogue: 0,0:09:53.05,0:09:53.53,TikTok,,0,0,0,,reliable {\c&H0000FFFF&}senior{\c&H00FFFFFF&} agent first.
+Dialogue: 0,0:09:53.53,0:09:54.02,TikTok,,0,0,0,,reliable senior {\c&H0000FFFF&}agent{\c&H00FFFFFF&} first.
+Dialogue: 0,0:09:54.02,0:09:55.79,TikTok,,0,0,0,,reliable senior agent {\c&H0000FFFF&}first.{\c&H00FFFFFF&}
+Dialogue: 0,0:09:55.79,0:09:56.49,TikTok,,0,0,0,,{\c&H0000FFFF&}Eventually,{\c&H00FFFFFF&} I'd be interested in
+Dialogue: 0,0:09:56.49,0:09:57.01,TikTok,,0,0,0,,Eventually, {\c&H0000FFFF&}I'd{\c&H00FFFFFF&} be interested in
+Dialogue: 0,0:09:57.01,0:09:57.24,TikTok,,0,0,0,,Eventually, I'd {\c&H0000FFFF&}be{\c&H00FFFFFF&} interested in
+Dialogue: 0,0:09:57.24,0:09:57.93,TikTok,,0,0,0,,Eventually, I'd be {\c&H0000FFFF&}interested{\c&H00FFFFFF&} in
+Dialogue: 0,0:09:57.93,0:09:58.16,TikTok,,0,0,0,,Eventually, I'd be interested {\c&H0000FFFF&}in{\c&H00FFFFFF&}
+Dialogue: 0,0:09:58.16,0:09:58.76,TikTok,,0,0,0,,{\c&H0000FFFF&}quality{\c&H00FFFFFF&} assurance or coaching,
+Dialogue: 0,0:09:58.76,0:09:59.41,TikTok,,0,0,0,,quality {\c&H0000FFFF&}assurance{\c&H00FFFFFF&} or coaching,
+Dialogue: 0,0:09:59.41,0:09:59.63,TikTok,,0,0,0,,quality assurance {\c&H0000FFFF&}or{\c&H00FFFFFF&} coaching,
+Dialogue: 0,0:09:59.63,0:10:00.23,TikTok,,0,0,0,,quality assurance or {\c&H0000FFFF&}coaching,{\c&H00FFFFFF&}
+Dialogue: 0,0:10:00.23,0:10:01.20,TikTok,,0,0,0,,{\c&H0000FFFF&}provided{\c&H00FFFFFF&} I'd earned that opportunity.
+Dialogue: 0,0:10:01.20,0:10:01.43,TikTok,,0,0,0,,provided {\c&H0000FFFF&}I'd{\c&H00FFFFFF&} earned that opportunity.
+Dialogue: 0,0:10:01.43,0:10:02.13,TikTok,,0,0,0,,provided I'd {\c&H0000FFFF&}earned{\c&H00FFFFFF&} that opportunity.
+Dialogue: 0,0:10:02.13,0:10:02.50,TikTok,,0,0,0,,provided I'd earned {\c&H0000FFFF&}that{\c&H00FFFFFF&} opportunity.
+Dialogue: 0,0:10:02.50,0:10:03.91,TikTok,,0,0,0,,provided I'd earned that {\c&H0000FFFF&}opportunity.{\c&H00FFFFFF&}
+Dialogue: 0,0:10:04.27,0:10:05.48,TikTok,,0,0,0,,{\c&H0000FFFF&}Thank{\c&H00FFFFFF&} you. That's a realistic
+Dialogue: 0,0:10:05.48,0:10:05.90,TikTok,,0,0,0,,Thank {\c&H0000FFFF&}you.{\c&H00FFFFFF&} That's a realistic
+Dialogue: 0,0:10:05.90,0:10:06.49,TikTok,,0,0,0,,Thank you. {\c&H0000FFFF&}That's{\c&H00FFFFFF&} a realistic
+Dialogue: 0,0:10:06.49,0:10:06.69,TikTok,,0,0,0,,Thank you. That's {\c&H0000FFFF&}a{\c&H00FFFFFF&} realistic
+Dialogue: 0,0:10:06.69,0:10:07.96,TikTok,,0,0,0,,Thank you. That's a {\c&H0000FFFF&}realistic{\c&H00FFFFFF&}
+Dialogue: 0,0:10:07.96,0:10:08.47,TikTok,,0,0,0,,{\c&H0000FFFF&}goal.{\c&H00FFFFFF&} Do you have any
+Dialogue: 0,0:10:08.47,0:10:08.78,TikTok,,0,0,0,,goal. {\c&H0000FFFF&}Do{\c&H00FFFFFF&} you have any
+Dialogue: 0,0:10:08.78,0:10:09.83,TikTok,,0,0,0,,goal. Do {\c&H0000FFFF&}you{\c&H00FFFFFF&} have any
+Dialogue: 0,0:10:09.83,0:10:10.33,TikTok,,0,0,0,,goal. Do you {\c&H0000FFFF&}have{\c&H00FFFFFF&} any
+Dialogue: 0,0:10:10.33,0:10:10.75,TikTok,,0,0,0,,goal. Do you have {\c&H0000FFFF&}any{\c&H00FFFFFF&}
+Dialogue: 0,0:10:10.75,0:10:11.98,TikTok,,0,0,0,,{\c&H0000FFFF&}questions{\c&H00FFFFFF&} for me?
+Dialogue: 0,0:10:11.98,0:10:12.46,TikTok,,0,0,0,,questions {\c&H0000FFFF&}for{\c&H00FFFFFF&} me?
+Dialogue: 0,0:10:12.46,0:10:12.77,TikTok,,0,0,0,,questions for {\c&H0000FFFF&}me?{\c&H00FFFFFF&}
+Dialogue: 0,0:10:12.77,0:10:13.83,TikTok,,0,0,0,,{\c&H0000FFFF&}Candidates{\c&H00FFFFFF&} sometimes feel they should
+Dialogue: 0,0:10:13.83,0:10:14.73,TikTok,,0,0,0,,Candidates {\c&H0000FFFF&}sometimes{\c&H00FFFFFF&} feel they should
+Dialogue: 0,0:10:14.73,0:10:15.30,TikTok,,0,0,0,,Candidates sometimes {\c&H0000FFFF&}feel{\c&H00FFFFFF&} they should
+Dialogue: 0,0:10:15.30,0:10:16.31,TikTok,,0,0,0,,Candidates sometimes feel {\c&H0000FFFF&}they{\c&H00FFFFFF&} should
+Dialogue: 0,0:10:16.31,0:10:17.24,TikTok,,0,0,0,,Candidates sometimes feel they {\c&H0000FFFF&}should{\c&H00FFFFFF&}
+Dialogue: 0,0:10:17.24,0:10:17.83,TikTok,,0,0,0,,{\c&H0000FFFF&}avoid{\c&H00FFFFFF&} difficult questions,
+Dialogue: 0,0:10:17.83,0:10:18.73,TikTok,,0,0,0,,avoid {\c&H0000FFFF&}difficult{\c&H00FFFFFF&} questions,
+Dialogue: 0,0:10:18.73,0:10:19.68,TikTok,,0,0,0,,avoid difficult {\c&H0000FFFF&}questions,{\c&H00FFFFFF&}
+Dialogue: 0,0:10:19.68,0:10:20.10,TikTok,,0,0,0,,{\c&H0000FFFF&}but{\c&H00FFFFFF&} I think it's important
+Dialogue: 0,0:10:20.10,0:10:20.29,TikTok,,0,0,0,,but {\c&H0000FFFF&}I{\c&H00FFFFFF&} think it's important
+Dialogue: 0,0:10:20.29,0:10:21.40,TikTok,,0,0,0,,but I {\c&H0000FFFF&}think{\c&H00FFFFFF&} it's important
+Dialogue: 0,0:10:21.40,0:10:21.82,TikTok,,0,0,0,,but I think {\c&H0000FFFF&}it's{\c&H00FFFFFF&} important
+Dialogue: 0,0:10:21.82,0:10:22.72,TikTok,,0,0,0,,but I think it's {\c&H0000FFFF&}important{\c&H00FFFFFF&}
+Dialogue: 0,0:10:22.72,0:10:23.22,TikTok,,0,0,0,,{\c&H0000FFFF&}that{\c&H00FFFFFF&} you understand the role
+Dialogue: 0,0:10:23.22,0:10:23.64,TikTok,,0,0,0,,that {\c&H0000FFFF&}you{\c&H00FFFFFF&} understand the role
+Dialogue: 0,0:10:23.64,0:10:24.60,TikTok,,0,0,0,,that you {\c&H0000FFFF&}understand{\c&H00FFFFFF&} the role
+Dialogue: 0,0:10:24.60,0:10:25.02,TikTok,,0,0,0,,that you understand {\c&H0000FFFF&}the{\c&H00FFFFFF&} role
+Dialogue: 0,0:10:25.02,0:10:25.52,TikTok,,0,0,0,,that you understand the {\c&H0000FFFF&}role{\c&H00FFFFFF&}
+Dialogue: 0,0:10:25.52,0:10:26.58,TikTok,,0,0,0,,{\c&H0000FFFF&}before{\c&H00FFFFFF&} accepting an offer.
+Dialogue: 0,0:10:26.58,0:10:27.77,TikTok,,0,0,0,,before {\c&H0000FFFF&}accepting{\c&H00FFFFFF&} an offer.
+Dialogue: 0,0:10:27.77,0:10:29.30,TikTok,,0,0,0,,before accepting {\c&H0000FFFF&}an{\c&H00FFFFFF&} offer.
+Dialogue: 0,0:10:29.30,0:10:30.45,TikTok,,0,0,0,,before accepting an {\c&H0000FFFF&}offer.{\c&H00FFFFFF&}
+Dialogue: 0,0:10:31.09,0:10:31.36,TikTok,,0,0,0,,{\c&H0000FFFF&}Yes,{\c&H00FFFFFF&} two questions,
+Dialogue: 0,0:10:31.36,0:10:31.93,TikTok,,0,0,0,,Yes, {\c&H0000FFFF&}two{\c&H00FFFFFF&} questions,
+Dialogue: 0,0:10:31.93,0:10:32.51,TikTok,,0,0,0,,Yes, two {\c&H0000FFFF&}questions,{\c&H00FFFFFF&}
+Dialogue: 0,0:10:32.51,0:10:32.71,TikTok,,0,0,0,,{\c&H0000FFFF&}if{\c&H00FFFFFF&} that's all right.
+Dialogue: 0,0:10:32.71,0:10:33.10,TikTok,,0,0,0,,if {\c&H0000FFFF&}that's{\c&H00FFFFFF&} all right.
+Dialogue: 0,0:10:33.10,0:10:33.37,TikTok,,0,0,0,,if that's {\c&H0000FFFF&}all{\c&H00FFFFFF&} right.
+Dialogue: 0,0:10:33.37,0:10:34.18,TikTok,,0,0,0,,if that's all {\c&H0000FFFF&}right.{\c&H00FFFFFF&}
+Dialogue: 0,0:10:34.18,0:10:34.45,TikTok,,0,0,0,,{\c&H0000FFFF&}How{\c&H00FFFFFF&} was success measured during
+Dialogue: 0,0:10:34.45,0:10:34.72,TikTok,,0,0,0,,How {\c&H0000FFFF&}was{\c&H00FFFFFF&} success measured during
+Dialogue: 0,0:10:34.72,0:10:35.20,TikTok,,0,0,0,,How was {\c&H0000FFFF&}success{\c&H00FFFFFF&} measured during
+Dialogue: 0,0:10:35.20,0:10:35.74,TikTok,,0,0,0,,How was success {\c&H0000FFFF&}measured{\c&H00FFFFFF&} during
+Dialogue: 0,0:10:35.74,0:10:36.24,TikTok,,0,0,0,,How was success measured {\c&H0000FFFF&}during{\c&H00FFFFFF&}
+Dialogue: 0,0:10:36.24,0:10:36.51,TikTok,,0,0,0,,{\c&H0000FFFF&}the{\c&H00FFFFFF&} first ninety days?
+Dialogue: 0,0:10:36.51,0:10:38.09,TikTok,,0,0,0,,the {\c&H0000FFFF&}first{\c&H00FFFFFF&} ninety days?
+Dialogue: 0,0:10:38.09,0:10:38.53,TikTok,,0,0,0,,the first {\c&H0000FFFF&}ninety{\c&H00FFFFFF&} days?
+Dialogue: 0,0:10:38.53,0:10:38.86,TikTok,,0,0,0,,the first ninety {\c&H0000FFFF&}days?{\c&H00FFFFFF&}
+Dialogue: 0,0:10:38.86,0:10:39.13,TikTok,,0,0,0,,{\c&H0000FFFF&}And{\c&H00FFFFFF&} when new agents struggled,
+Dialogue: 0,0:10:39.13,0:10:39.46,TikTok,,0,0,0,,And {\c&H0000FFFF&}when{\c&H00FFFFFF&} new agents struggled,
+Dialogue: 0,0:10:39.46,0:10:39.73,TikTok,,0,0,0,,And when {\c&H0000FFFF&}new{\c&H00FFFFFF&} agents struggled,
+Dialogue: 0,0:10:39.73,0:10:40.17,TikTok,,0,0,0,,And when new {\c&H0000FFFF&}agents{\c&H00FFFFFF&} struggled,
+Dialogue: 0,0:10:40.17,0:10:41.21,TikTok,,0,0,0,,And when new agents {\c&H0000FFFF&}struggled,{\c&H00FFFFFF&}
+Dialogue: 0,0:10:41.21,0:10:41.54,TikTok,,0,0,0,,{\c&H0000FFFF&}what{\c&H00FFFFFF&} kind of support did
+Dialogue: 0,0:10:41.54,0:10:41.87,TikTok,,0,0,0,,what {\c&H0000FFFF&}kind{\c&H00FFFFFF&} of support did
+Dialogue: 0,0:10:41.87,0:10:42.08,TikTok,,0,0,0,,what kind {\c&H0000FFFF&}of{\c&H00FFFFFF&} support did
+Dialogue: 0,0:10:42.08,0:10:42.56,TikTok,,0,0,0,,what kind of {\c&H0000FFFF&}support{\c&H00FFFFFF&} did
+Dialogue: 0,0:10:42.56,0:10:42.83,TikTok,,0,0,0,,what kind of support {\c&H0000FFFF&}did{\c&H00FFFFFF&}
+Dialogue: 0,0:10:42.83,0:10:43.10,TikTok,,0,0,0,,{\c&H0000FFFF&}the{\c&H00FFFFFF&} team usually provide?
+Dialogue: 0,0:10:43.10,0:10:43.43,TikTok,,0,0,0,,the {\c&H0000FFFF&}team{\c&H00FFFFFF&} usually provide?
+Dialogue: 0,0:10:43.43,0:10:43.92,TikTok,,0,0,0,,the team {\c&H0000FFFF&}usually{\c&H00FFFFFF&} provide?
+Dialogue: 0,0:10:43.92,0:10:45.97,TikTok,,0,0,0,,the team usually {\c&H0000FFFF&}provide?{\c&H00FFFFFF&}
+Dialogue: 0,0:10:45.97,0:10:46.18,TikTok,,0,0,0,,{\c&H0000FFFF&}At{\c&H00FFFFFF&} my previous company,
+Dialogue: 0,0:10:46.18,0:10:46.38,TikTok,,0,0,0,,At {\c&H0000FFFF&}my{\c&H00FFFFFF&} previous company,
+Dialogue: 0,0:10:46.38,0:10:46.92,TikTok,,0,0,0,,At my {\c&H0000FFFF&}previous{\c&H00FFFFFF&} company,
+Dialogue: 0,0:10:46.92,0:10:47.59,TikTok,,0,0,0,,At my previous {\c&H0000FFFF&}company,{\c&H00FFFFFF&}
+Dialogue: 0,0:10:47.59,0:10:47.86,TikTok,,0,0,0,,{\c&H0000FFFF&}the{\c&H00FFFFFF&} strongest agents weren't always
+Dialogue: 0,0:10:47.86,0:10:48.44,TikTok,,0,0,0,,the {\c&H0000FFFF&}strongest{\c&H00FFFFFF&} agents weren't always
+Dialogue: 0,0:10:48.44,0:10:48.88,TikTok,,0,0,0,,the strongest {\c&H0000FFFF&}agents{\c&H00FFFFFF&} weren't always
+Dialogue: 0,0:10:48.88,0:10:49.31,TikTok,,0,0,0,,the strongest agents {\c&H0000FFFF&}weren't{\c&H00FFFFFF&} always
+Dialogue: 0,0:10:49.31,0:10:49.75,TikTok,,0,0,0,,the strongest agents weren't {\c&H0000FFFF&}always{\c&H00FFFFFF&}
+Dialogue: 0,0:10:49.75,0:10:50.02,TikTok,,0,0,0,,{\c&H0000FFFF&}the{\c&H00FFFFFF&} fastest learners,
+Dialogue: 0,0:10:50.02,0:10:50.51,TikTok,,0,0,0,,the {\c&H0000FFFF&}fastest{\c&H00FFFFFF&} learners,
+Dialogue: 0,0:10:50.51,0:10:51.31,TikTok,,0,0,0,,the fastest {\c&H0000FFFF&}learners,{\c&H00FFFFFF&}
+Dialogue: 0,0:10:51.31,0:10:51.58,TikTok,,0,0,0,,{\c&H0000FFFF&}but{\c&H00FFFFFF&} they were the ones
+Dialogue: 0,0:10:51.58,0:10:52.25,TikTok,,0,0,0,,but {\c&H0000FFFF&}they{\c&H00FFFFFF&} were the ones
+Dialogue: 0,0:10:52.25,0:10:52.58,TikTok,,0,0,0,,but they {\c&H0000FFFF&}were{\c&H00FFFFFF&} the ones
+Dialogue: 0,0:10:52.58,0:10:52.85,TikTok,,0,0,0,,but they were {\c&H0000FFFF&}the{\c&H00FFFFFF&} ones
+Dialogue: 0,0:10:52.85,0:10:53.18,TikTok,,0,0,0,,but they were the {\c&H0000FFFF&}ones{\c&H00FFFFFF&}
+Dialogue: 0,0:10:53.18,0:10:53.45,TikTok,,0,0,0,,{\c&H0000FFFF&}who{\c&H00FFFFFF&} received useful coaching.
+Dialogue: 0,0:10:53.45,0:10:53.98,TikTok,,0,0,0,,who {\c&H0000FFFF&}received{\c&H00FFFFFF&} useful coaching.
+Dialogue: 0,0:10:53.98,0:10:54.42,TikTok,,0,0,0,,who received {\c&H0000FFFF&}useful{\c&H00FFFFFF&} coaching.
+Dialogue: 0,0:10:54.42,0:10:55.59,TikTok,,0,0,0,,who received useful {\c&H0000FFFF&}coaching.{\c&H00FFFFFF&}
+Dialogue: 0,0:10:56.19,0:10:56.60,TikTok,,0,0,0,,{\c&H0000FFFF&}Those{\c&H00FFFFFF&} are good questions.
+Dialogue: 0,0:10:56.60,0:10:56.95,TikTok,,0,0,0,,Those {\c&H0000FFFF&}are{\c&H00FFFFFF&} good questions.
+Dialogue: 0,0:10:56.95,0:10:57.31,TikTok,,0,0,0,,Those are {\c&H0000FFFF&}good{\c&H00FFFFFF&} questions.
+Dialogue: 0,0:10:57.31,0:10:58.43,TikTok,,0,0,0,,Those are good {\c&H0000FFFF&}questions.{\c&H00FFFFFF&}
+Dialogue: 0,0:10:58.43,0:10:58.90,TikTok,,0,0,0,,{\c&H0000FFFF&}During{\c&H00FFFFFF&} training, we focus on
+Dialogue: 0,0:10:58.90,0:10:59.74,TikTok,,0,0,0,,During {\c&H0000FFFF&}training,{\c&H00FFFFFF&} we focus on
+Dialogue: 0,0:10:59.74,0:10:59.96,TikTok,,0,0,0,,During training, {\c&H0000FFFF&}we{\c&H00FFFFFF&} focus on
+Dialogue: 0,0:10:59.96,0:11:00.37,TikTok,,0,0,0,,During training, we {\c&H0000FFFF&}focus{\c&H00FFFFFF&} on
+Dialogue: 0,0:11:00.37,0:11:00.59,TikTok,,0,0,0,,During training, we focus {\c&H0000FFFF&}on{\c&H00FFFFFF&}
+Dialogue: 0,0:11:00.59,0:11:01.26,TikTok,,0,0,0,,{\c&H0000FFFF&}attendance,{\c&H00FFFFFF&} knowledge checks,
+Dialogue: 0,0:11:01.26,0:11:01.89,TikTok,,0,0,0,,attendance, {\c&H0000FFFF&}knowledge{\c&H00FFFFFF&} checks,
+Dialogue: 0,0:11:01.89,0:11:02.50,TikTok,,0,0,0,,attendance, knowledge {\c&H0000FFFF&}checks,{\c&H00FFFFFF&}
+Dialogue: 0,0:11:02.50,0:11:02.79,TikTok,,0,0,0,,{\c&H0000FFFF&}and{\c&H00FFFFFF&} communication. Once agents start
+Dialogue: 0,0:11:02.79,0:11:03.60,TikTok,,0,0,0,,and {\c&H0000FFFF&}communication.{\c&H00FFFFFF&} Once agents start
+Dialogue: 0,0:11:03.60,0:11:04.81,TikTok,,0,0,0,,and communication. {\c&H0000FFFF&}Once{\c&H00FFFFFF&} agents start
+Dialogue: 0,0:11:04.81,0:11:05.28,TikTok,,0,0,0,,and communication. Once {\c&H0000FFFF&}agents{\c&H00FFFFFF&} start
+Dialogue: 0,0:11:05.28,0:11:05.70,TikTok,,0,0,0,,and communication. Once agents {\c&H0000FFFF&}start{\c&H00FFFFFF&}
+Dialogue: 0,0:11:05.70,0:11:06.17,TikTok,,0,0,0,,{\c&H0000FFFF&}taking{\c&H00FFFFFF&} calls, quality matters more
+Dialogue: 0,0:11:06.17,0:11:06.58,TikTok,,0,0,0,,taking {\c&H0000FFFF&}calls,{\c&H00FFFFFF&} quality matters more
+Dialogue: 0,0:11:06.58,0:11:07.49,TikTok,,0,0,0,,taking calls, {\c&H0000FFFF&}quality{\c&H00FFFFFF&} matters more
+Dialogue: 0,0:11:07.49,0:11:08.01,TikTok,,0,0,0,,taking calls, quality {\c&H0000FFFF&}matters{\c&H00FFFFFF&} more
+Dialogue: 0,0:11:08.01,0:11:08.37,TikTok,,0,0,0,,taking calls, quality matters {\c&H0000FFFF&}more{\c&H00FFFFFF&}
+Dialogue: 0,0:11:08.37,0:11:08.72,TikTok,,0,0,0,,{\c&H0000FFFF&}than{\c&H00FFFFFF&} speed. New hires receive
+Dialogue: 0,0:11:08.72,0:11:09.14,TikTok,,0,0,0,,than {\c&H0000FFFF&}speed.{\c&H00FFFFFF&} New hires receive
+Dialogue: 0,0:11:09.14,0:11:09.43,TikTok,,0,0,0,,than speed. {\c&H0000FFFF&}New{\c&H00FFFFFF&} hires receive
+Dialogue: 0,0:11:09.43,0:11:10.14,TikTok,,0,0,0,,than speed. New {\c&H0000FFFF&}hires{\c&H00FFFFFF&} receive
+Dialogue: 0,0:11:10.14,0:11:10.67,TikTok,,0,0,0,,than speed. New hires {\c&H0000FFFF&}receive{\c&H00FFFFFF&}
+Dialogue: 0,0:11:10.67,0:11:11.14,TikTok,,0,0,0,,{\c&H0000FFFF&}weekly{\c&H00FFFFFF&} coaching, and we review
+Dialogue: 0,0:11:11.14,0:11:11.72,TikTok,,0,0,0,,weekly {\c&H0000FFFF&}coaching,{\c&H00FFFFFF&} and we review
+Dialogue: 0,0:11:11.72,0:11:12.01,TikTok,,0,0,0,,weekly coaching, {\c&H0000FFFF&}and{\c&H00FFFFFF&} we review
+Dialogue: 0,0:11:12.01,0:11:12.22,TikTok,,0,0,0,,weekly coaching, and {\c&H0000FFFF&}we{\c&H00FFFFFF&} review
+Dialogue: 0,0:11:12.22,0:11:12.88,TikTok,,0,0,0,,weekly coaching, and we {\c&H0000FFFF&}review{\c&H00FFFFFF&}
+Dialogue: 0,0:11:12.88,0:11:13.45,TikTok,,0,0,0,,{\c&H0000FFFF&}recorded{\c&H00FFFFFF&} calls together.
+Dialogue: 0,0:11:13.45,0:11:13.93,TikTok,,0,0,0,,recorded {\c&H0000FFFF&}calls{\c&H00FFFFFF&} together.
+Dialogue: 0,0:11:13.93,0:11:14.50,TikTok,,0,0,0,,recorded calls {\c&H0000FFFF&}together.{\c&H00FFFFFF&}
+Dialogue: 0,0:11:14.50,0:11:14.86,TikTok,,0,0,0,,{\c&H0000FFFF&}We've{\c&H00FFFFFF&} found that people improve
+Dialogue: 0,0:11:14.86,0:11:16.11,TikTok,,0,0,0,,We've {\c&H0000FFFF&}found{\c&H00FFFFFF&} that people improve
+Dialogue: 0,0:11:16.11,0:11:16.47,TikTok,,0,0,0,,We've found {\c&H0000FFFF&}that{\c&H00FFFFFF&} people improve
+Dialogue: 0,0:11:16.47,0:11:16.94,TikTok,,0,0,0,,We've found that {\c&H0000FFFF&}people{\c&H00FFFFFF&} improve
+Dialogue: 0,0:11:16.94,0:11:17.53,TikTok,,0,0,0,,We've found that people {\c&H0000FFFF&}improve{\c&H00FFFFFF&}
+Dialogue: 0,0:11:17.53,0:11:18.06,TikTok,,0,0,0,,{\c&H0000FFFF&}faster{\c&H00FFFFFF&} when feedback is specific
+Dialogue: 0,0:11:18.06,0:11:18.41,TikTok,,0,0,0,,faster {\c&H0000FFFF&}when{\c&H00FFFFFF&} feedback is specific
+Dialogue: 0,0:11:18.41,0:11:19.13,TikTok,,0,0,0,,faster when {\c&H0000FFFF&}feedback{\c&H00FFFFFF&} is specific
+Dialogue: 0,0:11:19.13,0:11:19.35,TikTok,,0,0,0,,faster when feedback {\c&H0000FFFF&}is{\c&H00FFFFFF&} specific
+Dialogue: 0,0:11:19.35,0:11:19.98,TikTok,,0,0,0,,faster when feedback is {\c&H0000FFFF&}specific{\c&H00FFFFFF&}
+Dialogue: 0,0:11:19.98,0:11:20.27,TikTok,,0,0,0,,{\c&H0000FFFF&}and{\c&H00FFFFFF&} respectful. We should have
+Dialogue: 0,0:11:20.27,0:11:21.25,TikTok,,0,0,0,,and {\c&H0000FFFF&}respectful.{\c&H00FFFFFF&} We should have
+Dialogue: 0,0:11:21.25,0:11:21.46,TikTok,,0,0,0,,and respectful. {\c&H0000FFFF&}We{\c&H00FFFFFF&} should have
+Dialogue: 0,0:11:21.46,0:11:22.82,TikTok,,0,0,0,,and respectful. We {\c&H0000FFFF&}should{\c&H00FFFFFF&} have
+Dialogue: 0,0:11:22.82,0:11:23.17,TikTok,,0,0,0,,and respectful. We should {\c&H0000FFFF&}have{\c&H00FFFFFF&}
+Dialogue: 0,0:11:23.17,0:11:23.39,TikTok,,0,0,0,,{\c&H0000FFFF&}an{\c&H00FFFFFF&} update on your
+Dialogue: 0,0:11:23.39,0:11:23.92,TikTok,,0,0,0,,an {\c&H0000FFFF&}update{\c&H00FFFFFF&} on your
+Dialogue: 0,0:11:23.92,0:11:24.14,TikTok,,0,0,0,,an update {\c&H0000FFFF&}on{\c&H00FFFFFF&} your
+Dialogue: 0,0:11:24.14,0:11:24.49,TikTok,,0,0,0,,an update on {\c&H0000FFFF&}your{\c&H00FFFFFF&}
+Dialogue: 0,0:11:24.49,0:11:25.21,TikTok,,0,0,0,,{\c&H0000FFFF&}application{\c&H00FFFFFF&} by Friday.
+Dialogue: 0,0:11:25.21,0:11:25.43,TikTok,,0,0,0,,application {\c&H0000FFFF&}by{\c&H00FFFFFF&} Friday.
+Dialogue: 0,0:11:25.43,0:11:26.41,TikTok,,0,0,0,,application by {\c&H0000FFFF&}Friday.{\c&H00FFFFFF&}
+Dialogue: 0,0:11:27.17,0:11:27.53,TikTok,,0,0,0,,{\c&H0000FFFF&}Thank{\c&H00FFFFFF&} you, Ana.
+Dialogue: 0,0:11:27.53,0:11:27.78,TikTok,,0,0,0,,Thank {\c&H0000FFFF&}you,{\c&H00FFFFFF&} Ana.
+Dialogue: 0,0:11:27.78,0:11:28.61,TikTok,,0,0,0,,Thank you, {\c&H0000FFFF&}Ana.{\c&H00FFFFFF&}
+Dialogue: 0,0:11:28.61,0:11:28.73,TikTok,,0,0,0,,{\c&H0000FFFF&}I{\c&H00FFFFFF&} appreciate how clearly you've
+Dialogue: 0,0:11:28.73,0:11:29.31,TikTok,,0,0,0,,I {\c&H0000FFFF&}appreciate{\c&H00FFFFFF&} how clearly you've
+Dialogue: 0,0:11:29.31,0:11:29.56,TikTok,,0,0,0,,I appreciate {\c&H0000FFFF&}how{\c&H00FFFFFF&} clearly you've
+Dialogue: 0,0:11:29.56,0:11:30.02,TikTok,,0,0,0,,I appreciate how {\c&H0000FFFF&}clearly{\c&H00FFFFFF&} you've
+Dialogue: 0,0:11:30.02,0:11:30.38,TikTok,,0,0,0,,I appreciate how clearly {\c&H0000FFFF&}you've{\c&H00FFFFFF&}
+Dialogue: 0,0:11:30.38,0:11:30.92,TikTok,,0,0,0,,{\c&H0000FFFF&}explained{\c&H00FFFFFF&} the expectations.
+Dialogue: 0,0:11:30.92,0:11:31.17,TikTok,,0,0,0,,explained {\c&H0000FFFF&}the{\c&H00FFFFFF&} expectations.
+Dialogue: 0,0:11:31.17,0:11:31.83,TikTok,,0,0,0,,explained the {\c&H0000FFFF&}expectations.{\c&H00FFFFFF&}
+Dialogue: 0,0:11:31.83,0:11:32.20,TikTok,,0,0,0,,{\c&H0000FFFF&}This{\c&H00FFFFFF&} conversation has helped me
+Dialogue: 0,0:11:32.20,0:11:33.44,TikTok,,0,0,0,,This {\c&H0000FFFF&}conversation{\c&H00FFFFFF&} has helped me
+Dialogue: 0,0:11:33.44,0:11:33.69,TikTok,,0,0,0,,This conversation {\c&H0000FFFF&}has{\c&H00FFFFFF&} helped me
+Dialogue: 0,0:11:33.69,0:11:34.10,TikTok,,0,0,0,,This conversation has {\c&H0000FFFF&}helped{\c&H00FFFFFF&} me
+Dialogue: 0,0:11:34.10,0:11:34.29,TikTok,,0,0,0,,This conversation has helped {\c&H0000FFFF&}me{\c&H00FFFFFF&}
+Dialogue: 0,0:11:34.29,0:11:34.87,TikTok,,0,0,0,,{\c&H0000FFFF&}understand{\c&H00FFFFFF&} the role much better.
+Dialogue: 0,0:11:34.87,0:11:35.18,TikTok,,0,0,0,,understand {\c&H0000FFFF&}the{\c&H00FFFFFF&} role much better.
+Dialogue: 0,0:11:35.18,0:11:35.49,TikTok,,0,0,0,,understand the {\c&H0000FFFF&}role{\c&H00FFFFFF&} much better.
+Dialogue: 0,0:11:35.49,0:11:35.79,TikTok,,0,0,0,,understand the role {\c&H0000FFFF&}much{\c&H00FFFFFF&} better.
+Dialogue: 0,0:11:35.79,0:11:36.20,TikTok,,0,0,0,,understand the role much {\c&H0000FFFF&}better.{\c&H00FFFFFF&}
+Dialogue: 0,0:11:36.20,0:11:36.70,TikTok,,0,0,0,,{\c&H0000FFFF&}Whatever{\c&H00FFFFFF&} happens, I'm glad we
+Dialogue: 0,0:11:36.70,0:11:37.15,TikTok,,0,0,0,,Whatever {\c&H0000FFFF&}happens,{\c&H00FFFFFF&} I'm glad we
+Dialogue: 0,0:11:37.15,0:11:38.63,TikTok,,0,0,0,,Whatever happens, {\c&H0000FFFF&}I'm{\c&H00FFFFFF&} glad we
+Dialogue: 0,0:11:38.63,0:11:38.93,TikTok,,0,0,0,,Whatever happens, I'm {\c&H0000FFFF&}glad{\c&H00FFFFFF&} we
+Dialogue: 0,0:11:38.93,0:11:39.12,TikTok,,0,0,0,,Whatever happens, I'm glad {\c&H0000FFFF&}we{\c&H00FFFFFF&}
+Dialogue: 0,0:11:39.12,0:11:39.37,TikTok,,0,0,0,,{\c&H0000FFFF&}had{\c&H00FFFFFF&} the chance to speak.
+Dialogue: 0,0:11:39.37,0:11:39.80,TikTok,,0,0,0,,had {\c&H0000FFFF&}the{\c&H00FFFFFF&} chance to speak.
+Dialogue: 0,0:11:39.80,0:11:40.21,TikTok,,0,0,0,,had the {\c&H0000FFFF&}chance{\c&H00FFFFFF&} to speak.
+Dialogue: 0,0:11:40.21,0:11:40.40,TikTok,,0,0,0,,had the chance {\c&H0000FFFF&}to{\c&H00FFFFFF&} speak.
+Dialogue: 0,0:11:40.40,0:11:40.76,TikTok,,0,0,0,,had the chance to {\c&H0000FFFF&}speak.{\c&H00FFFFFF&}
+Dialogue: 0,0:11:40.76,0:11:40.88,TikTok,,0,0,0,,{\c&H0000FFFF&}I{\c&H00FFFFFF&} look forward to hearing
+Dialogue: 0,0:11:40.88,0:11:41.18,TikTok,,0,0,0,,I {\c&H0000FFFF&}look{\c&H00FFFFFF&} forward to hearing
+Dialogue: 0,0:11:41.18,0:11:41.64,TikTok,,0,0,0,,I look {\c&H0000FFFF&}forward{\c&H00FFFFFF&} to hearing
+Dialogue: 0,0:11:41.64,0:11:42.37,TikTok,,0,0,0,,I look forward {\c&H0000FFFF&}to{\c&H00FFFFFF&} hearing
+Dialogue: 0,0:11:42.37,0:11:42.96,TikTok,,0,0,0,,I look forward to {\c&H0000FFFF&}hearing{\c&H00FFFFFF&}
+Dialogue: 0,0:11:42.96,0:11:43.27,TikTok,,0,0,0,,{\c&H0000FFFF&}from{\c&H00FFFFFF&} you, and I hope
+Dialogue: 0,0:11:43.27,0:11:43.52,TikTok,,0,0,0,,from {\c&H0000FFFF&}you,{\c&H00FFFFFF&} and I hope
+Dialogue: 0,0:11:43.52,0:11:43.77,TikTok,,0,0,0,,from you, {\c&H0000FFFF&}and{\c&H00FFFFFF&} I hope
+Dialogue: 0,0:11:43.77,0:11:43.88,TikTok,,0,0,0,,from you, and {\c&H0000FFFF&}I{\c&H00FFFFFF&} hope
+Dialogue: 0,0:11:43.88,0:11:44.69,TikTok,,0,0,0,,from you, and I {\c&H0000FFFF&}hope{\c&H00FFFFFF&}
+Dialogue: 0,0:11:44.69,0:11:44.94,TikTok,,0,0,0,,{\c&H0000FFFF&}you{\c&H00FFFFFF&} have a great rest
+Dialogue: 0,0:11:44.94,0:11:45.25,TikTok,,0,0,0,,you {\c&H0000FFFF&}have{\c&H00FFFFFF&} a great rest
+Dialogue: 0,0:11:45.25,0:11:45.36,TikTok,,0,0,0,,you have {\c&H0000FFFF&}a{\c&H00FFFFFF&} great rest
+Dialogue: 0,0:11:45.36,0:11:45.72,TikTok,,0,0,0,,you have a {\c&H0000FFFF&}great{\c&H00FFFFFF&} rest
+Dialogue: 0,0:11:45.72,0:11:46.03,TikTok,,0,0,0,,you have a great {\c&H0000FFFF&}rest{\c&H00FFFFFF&}
+Dialogue: 0,0:11:46.03,0:11:46.22,TikTok,,0,0,0,,{\c&H0000FFFF&}of{\c&H00FFFFFF&} your day.
+Dialogue: 0,0:11:46.22,0:11:46.53,TikTok,,0,0,0,,of {\c&H0000FFFF&}your{\c&H00FFFFFF&} day.
+Dialogue: 0,0:11:46.53,0:11:47.39,TikTok,,0,0,0,,of your {\c&H0000FFFF&}day.{\c&H00FFFFFF&}
+Dialogue: 0,0:11:48.07,0:11:48.44,TikTok,,0,0,0,,{\c&H0000FFFF&}Thank{\c&H00FFFFFF&} you, John.
+Dialogue: 0,0:11:48.44,0:11:48.70,TikTok,,0,0,0,,Thank {\c&H0000FFFF&}you,{\c&H00FFFFFF&} John.
+Dialogue: 0,0:11:48.70,0:11:49.02,TikTok,,0,0,0,,Thank you, {\c&H0000FFFF&}John.{\c&H00FFFFFF&}
+Dialogue: 0,0:11:49.02,0:11:49.69,TikTok,,0,0,0,,{\c&H0000FFFF&}It{\c&H00FFFFFF&} was a pleasure meeting
+Dialogue: 0,0:11:49.69,0:11:49.96,TikTok,,0,0,0,,It {\c&H0000FFFF&}was{\c&H00FFFFFF&} a pleasure meeting
+Dialogue: 0,0:11:49.96,0:11:50.22,TikTok,,0,0,0,,It was {\c&H0000FFFF&}a{\c&H00FFFFFF&} pleasure meeting
+Dialogue: 0,0:11:50.22,0:11:50.73,TikTok,,0,0,0,,It was a {\c&H0000FFFF&}pleasure{\c&H00FFFFFF&} meeting
+Dialogue: 0,0:11:50.73,0:11:51.20,TikTok,,0,0,0,,It was a pleasure {\c&H0000FFFF&}meeting{\c&H00FFFFFF&}
+Dialogue: 0,0:11:51.20,0:11:52.04,TikTok,,0,0,0,,{\c&H0000FFFF&}you.{\c&H00FFFFFF&} Take care,
+Dialogue: 0,0:11:52.04,0:11:52.42,TikTok,,0,0,0,,you. {\c&H0000FFFF&}Take{\c&H00FFFFFF&} care,
+Dialogue: 0,0:11:52.42,0:11:52.74,TikTok,,0,0,0,,you. Take {\c&H0000FFFF&}care,{\c&H00FFFFFF&}
+Dialogue: 0,0:11:52.74,0:11:53.00,TikTok,,0,0,0,,{\c&H0000FFFF&}and{\c&H00FFFFFF&} enjoy the rest
+Dialogue: 0,0:11:53.00,0:11:53.37,TikTok,,0,0,0,,and {\c&H0000FFFF&}enjoy{\c&H00FFFFFF&} the rest
+Dialogue: 0,0:11:53.37,0:11:53.63,TikTok,,0,0,0,,and enjoy {\c&H0000FFFF&}the{\c&H00FFFFFF&} rest
+Dialogue: 0,0:11:53.63,0:11:53.95,TikTok,,0,0,0,,and enjoy the {\c&H0000FFFF&}rest{\c&H00FFFFFF&}
+Dialogue: 0,0:11:53.95,0:11:54.15,TikTok,,0,0,0,,{\c&H0000FFFF&}of{\c&H00FFFFFF&} your day.
+Dialogue: 0,0:11:54.15,0:11:54.47,TikTok,,0,0,0,,of {\c&H0000FFFF&}your{\c&H00FFFFFF&} day.
+Dialogue: 0,0:11:54.47,0:11:55.30,TikTok,,0,0,0,,of your {\c&H0000FFFF&}day.{\c&H00FFFFFF&}

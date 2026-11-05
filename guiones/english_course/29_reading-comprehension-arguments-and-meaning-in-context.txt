@@ -1,0 +1,135 @@
+[TITULO]
+29. Reading Comprehension: Arguments and Meaning in Context | English B1–B2
+
+[MODO_VIDEO]
+stick
+
+[PORCENTAJE_MINIMO_STICK]
+100
+
+[PERMITIR_FONDOS_AUTOMATICOS]
+no
+
+[RESOLUCION]
+1920x1080
+
+[VOZ_QWEN]
+Vivian
+
+[MUSICA]
+none
+
+[USAR_EFECTOS_SONIDO]
+no
+
+[CAST]
+ANA = humanoids/ana_young_woman
+JHON = humanoids/jhon_young_man
+PAUL = humanoids/paul_old_man
+TOMY = humanoids/tomy_teenager
+
+[GUION]
+
+[ESCENA e29_intro | FONDO=office | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+Welcome to episode 29 of our English practice series. Today we are exploring reading comprehension: arguments and meaning in context. You do not need to know every word to understand a strong argument. Here is our situation: I reads a newspaper-style article about public libraries. Imagine you're explaining this idea to a friend over coffee. We are not memorizing random words today. We are learning how a sentence changes its message. I will show you a real example, explain the choice, and give you a small challenge. Pause the video if you want more time to answer. Follow the yellow key phrases and the simple explanations in white.
+
+[TEXTO | CONTENIDO=TODAY'S TOPIC | X=0.50 | Y=0.10 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Reading Comprehension: Arguments and Meaning in Context. | X=0.50 | Y=0.21 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=42 | COLOR=#FFFFFF | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA e29_p1_a | FONDO=office | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+Let's build on that with a different example. Our next idea is skimming. Listen to this example: The article argues that libraries still matter. Skim headings and opening lines to understand purpose before reading every detail. Be careful with a common mistake: Avoid translating every sentence during the first reading. Say the correct example aloud: The article argues that libraries still matter. Now let us test this idea before we continue.
+
+[TEXTO | CONTENIDO=Skimming | X=0.50 | Y=0.10 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Skim headings and opening lines to understand purpose before reading every detail. | X=0.50 | Y=0.21 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=42 | COLOR=#FFFFFF | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA e29_p1_q | FONDO=office | CAMARA=closeup | OBJETIVO=PAUL]
+[PAUL | ACCION=speak_front | VOZ=Ryan | PAUSA=0.2]
+Ana, can I try? What is the central claim? I want to make my own sentence.
+
+[ESCENA e29_p1_r | FONDO=classroom | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+Absolutely. Pause for a moment and speak your answer aloud. Try to keep the meaning clear and use the pattern we just practiced. One correct model is: The article argues that libraries still matter. If your first attempt was different, check the meaning and try again. That is how confidence grows.
+
+[ESCENA e29_p2_a | FONDO=classroom | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+Now, here is a detail people often miss. Our next idea is scanning. Listen to this example: The study surveyed two hundred visitors. Scan for a specific number, name, or date when the question asks for one detail. Be careful with a common mistake: Avoid slowly rereading the entire article for a single number. Say the correct example aloud: The study surveyed two hundred visitors. Now let us test this idea before we continue.
+
+[TEXTO | CONTENIDO=Scanning | X=0.50 | Y=0.10 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Scan for a specific number, name, or date when the question asks for one detail. | X=0.50 | Y=0.21 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=42 | COLOR=#FFFFFF | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA e29_p2_q | FONDO=office | CAMARA=closeup | OBJETIVO=PAUL]
+[PAUL | ACCION=speak_front | VOZ=Ryan | PAUSA=0.2]
+Ana, can I try? Find the number of participants. I want to make my own sentence.
+
+[ESCENA e29_p2_r | FONDO=classroom | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+Absolutely. Pause for a moment and speak your answer aloud. Try to keep the meaning clear and use the pattern we just practiced. One correct model is: The study surveyed two hundred visitors. If your first attempt was different, check the meaning and try again. That is how confidence grows.
+
+[ESCENA e29_p3_a | FONDO=classroom | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+Time for a practical test. Our next idea is context clues. Listen to this example: The hall was packed; there were no empty seats. Packed means crowded here; surrounding words explain the unfamiliar word. Be careful with a common mistake: Avoid choosing the first dictionary meaning without checking context. Say the correct example aloud: The hall was packed; there were no empty seats. Now let us test this idea before we continue.
+
+[TEXTO | CONTENIDO=Context Clues | X=0.50 | Y=0.10 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Packed means crowded here; surrounding words explain the unfamiliar word. | X=0.50 | Y=0.21 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=42 | COLOR=#FFFFFF | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA e29_p3_q | FONDO=office | CAMARA=closeup | OBJETIVO=PAUL]
+[PAUL | ACCION=speak_front | VOZ=Ryan | PAUSA=0.2]
+Ana, can I try? Infer the meaning of packed. I want to make my own sentence.
+
+[ESCENA e29_p3_r | FONDO=classroom | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+Absolutely. Pause for a moment and speak your answer aloud. Try to keep the meaning clear and use the pattern we just practiced. One correct model is: The hall was packed; there were no empty seats. If your first attempt was different, check the meaning and try again. That is how confidence grows.
+
+[ESCENA e29_p4_a | FONDO=office | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+Let's make this useful in a real conversation. Our next idea is claim and evidence. Listen to this example: The writer claims longer hours would help, citing evening attendance. A claim is what the writer argues; evidence is support for that claim. Be careful with a common mistake: Avoid treating a personal example as conclusive scientific proof. Say the correct example aloud: The writer claims longer hours would help, citing evening attendance. Now let us test this idea before we continue.
+
+[TEXTO | CONTENIDO=Claim and Evidence | X=0.50 | Y=0.10 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=A claim is what the writer argues; evidence is support for that claim. | X=0.50 | Y=0.21 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=42 | COLOR=#FFFFFF | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA e29_p4_q | FONDO=office | CAMARA=closeup | OBJETIVO=PAUL]
+[PAUL | ACCION=speak_front | VOZ=Ryan | PAUSA=0.2]
+Ana, can I try? Identify the claim and its support. I want to make my own sentence.
+
+[ESCENA e29_p4_r | FONDO=classroom | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+Absolutely. Pause for a moment and speak your answer aloud. Try to keep the meaning clear and use the pattern we just practiced. One correct model is: The writer claims longer hours would help, citing evening attendance. If your first attempt was different, check the meaning and try again. That is how confidence grows.
+
+[ESCENA e29_p5_a | FONDO=classroom | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+The next contrast is especially helpful. Our next idea is tone and purpose. Listen to this example: The author urges the council to extend opening hours. Urges suggests persuasion; other texts may simply inform, entertain, or criticize. Be careful with a common mistake: Avoid assuming every text is neutral. Say the correct example aloud: The author urges the council to extend opening hours. Now let us test this idea before we continue.
+
+[TEXTO | CONTENIDO=Tone and Purpose | X=0.50 | Y=0.10 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Urges suggests persuasion; other texts may simply inform, entertain, or criticize. | X=0.50 | Y=0.21 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=42 | COLOR=#FFFFFF | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA e29_p5_q | FONDO=office | CAMARA=closeup | OBJETIVO=PAUL]
+[PAUL | ACCION=speak_front | VOZ=Ryan | PAUSA=0.2]
+Ana, can I try? Is the writer informing or persuading? I want to make my own sentence.
+
+[ESCENA e29_p5_r | FONDO=classroom | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+Absolutely. Pause for a moment and speak your answer aloud. Try to keep the meaning clear and use the pattern we just practiced. One correct model is: The author urges the council to extend opening hours. If your first attempt was different, check the meaning and try again. That is how confidence grows.
+
+[ESCENA e29_p6_a | FONDO=classroom | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+One more important piece of the puzzle. Our next idea is critical reading. Listen to this example: One study found a benefit, but the sample was small. Acknowledge limitations when evaluating whether an argument is convincing. Be careful with a common mistake: Avoid confusing confidence with strong evidence. Say the correct example aloud: One study found a benefit, but the sample was small. Now let us test this idea before we continue.
+
+[TEXTO | CONTENIDO=Critical Reading | X=0.50 | Y=0.10 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Acknowledge limitations when evaluating whether an argument is convincing. | X=0.50 | Y=0.21 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=42 | COLOR=#FFFFFF | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA e29_p6_q | FONDO=office | CAMARA=closeup | OBJETIVO=PAUL]
+[PAUL | ACCION=speak_front | VOZ=Ryan | PAUSA=0.2]
+Ana, can I try? Name a question you would ask the author. I want to make my own sentence.
+
+[ESCENA e29_p6_r | FONDO=classroom | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+Absolutely. Pause for a moment and speak your answer aloud. Try to keep the meaning clear and use the pattern we just practiced. One correct model is: One study found a benefit, but the sample was small. If your first attempt was different, check the meaning and try again. That is how confidence grows.
+
+[ESCENA e29_recap | FONDO=office | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+Excellent work. We have covered six useful ideas today: skimming; scanning; context clues; claim and evidence; tone and purpose; critical reading. The real goal is not memorizing a definition and forgetting it tomorrow. It is hearing a sentence and understanding why the speaker chose those words. For your final challenge, record yourself explaining two examples from this episode, without looking at the screen. Then listen to your recording. Is the meaning clear? Did you include the key structure? You can watch again and compare your version with the examples. Thanks for learning with me. If this lesson helped, subscribe for the next episode, and tell me in the comments which example you want to practice in a real conversation. See you soon.
+
+[TEXTO | CONTENIDO=YOUR TURN | X=0.50 | Y=0.10 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Practice two examples aloud. | X=0.50 | Y=0.21 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=42 | COLOR=#FFFFFF | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]

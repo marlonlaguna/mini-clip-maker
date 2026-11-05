@@ -1,0 +1,79 @@
+[TITULO]
+La cena de los hipócritas 19: Final de temporada: La gran humillación
+[MODO_VIDEO]
+stick
+[PORCENTAJE_MINIMO_STICK]
+100
+[PERMITIR_FONDOS_AUTOMATICOS]
+no
+[RESOLUCION]
+1080x1920
+[MUSICA]
+epic final.mp3
+[VOLUMEN_MUSICA]
+0.045
+[USAR_EFECTOS_SONIDO]
+no
+[VOLUMEN_EFECTOS]
+0.20
+[MAX_EFECTOS_SONIDO]
+8
+[CAST]
+ANA = humanoids/ana_young_woman
+BRYAN = humanoids/el_bryan
+JUAN = humanoids/jhon_young_man
+KAREN = humanoids/karen_kimberly
+PABLO = humanoids/paul_old_man
+TOMAS = humanoids/tomy_teenager
+
+[GUION]
+[ESCENA 19_apertura | FONDO=honduras_house | DURACION=1.5 | CAMARA=normal]
+[ANA | ACCION=idle | POSICION=1]
+
+[ESCENA 19_01 | FONDO=honduras_house | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | PAUSA=0.15]
+¡Juan, Bryan! ¡Hoy se termina su jueguito! ¡Tomás, poné el audio!
+
+[ESCENA 19_02 | FONDO=honduras_house | CAMARA=closeup | OBJETIVO=TOMAS]
+[TOMAS | ACCION=speak_front | PAUSA=0.15]
+Aquí dice que apostaron cinco mil bolas a ver quién engañaba a Ana.
+
+[ESCENA 19_03 | FONDO=honduras_house | CAMARA=closeup | OBJETIVO=JUAN]
+[JUAN | ACCION=speak_front | PAUSA=0.15]
+¡Eso fue una broma! ¡Nadie se tomó en serio la apuesta!
+
+[ESCENA 19_04 | FONDO=honduras_house | CAMARA=closeup | OBJETIVO=BRYAN]
+[BRYAN | ACCION=speak_front | PAUSA=0.15]
+Mami, lo nuestro sí fue real. ¡La química no se compra!
+
+[ESCENA 19_05 | FONDO=honduras_house | CAMARA=closeup | OBJETIVO=KAREN]
+[KAREN | ACCION=speak_front | PAUSA=0.15]
+¡Callate! ¡También apostaste que yo nunca me enteraría!
+
+[ESCENA 19_06 | FONDO=honduras_house | CAMARA=closeup | OBJETIVO=PABLO]
+[PABLO | ACCION=speak_front | PAUSA=0.15]
+Como mediador, declaro culpables a los dos. Son cinco mil por cabeza.
+
+[ESCENA 19_07 | FONDO=honduras_house | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | PAUSA=0.15]
+¡Yo fui la víctima perfecta! ¡Pero hasta aquí llegaron mis desgracias!
+
+[ESCENA 19_08 | FONDO=honduras_house | CAMARA=closeup | OBJETIVO=KAREN]
+[KAREN | ACCION=speak_front | PAUSA=0.15]
+Por una vez estamos de acuerdo. Nosotras nos vamos sin ustedes.
+
+[ESCENA 19_09 | FONDO=honduras_house | CAMARA=closeup | OBJETIVO=JUAN]
+[JUAN | ACCION=speak_front | PAUSA=0.15]
+¡Pero Ana! ¡Todavía estamos casados!
+
+[ESCENA 19_10 | FONDO=honduras_house | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | PAUSA=0.15]
+¡Y vos todavía debés cuarenta mil bolas! ¡Arreglate con Pablo!
+
+[ESCENA 19_11 | FONDO=honduras_house | CAMARA=closeup | OBJETIVO=TOMAS]
+[TOMAS | ACCION=speak_front | PAUSA=0.15]
+La transmisión llegó a un millón de vistas. ¡Nos están ofreciendo una serie!
+
+[ESCENA 19_12 | FONDO=honduras_house | CAMARA=closeup | OBJETIVO=TOMAS]
+[TOMAS | ACCION=speak_front | PAUSA=0.15]
+Raza, suscríbanse. Terminó la temporada... pero Juan acaba de subir otra mentira.

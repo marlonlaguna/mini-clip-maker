@@ -25,8 +25,7 @@ MAX_NEW_TOKENS = 768
 MAX_RETRIES = 3
 REPETITION_PENALTY = 1.15
 PAUSE_SECONDS = 0.18
-VELOCIDAD_VOZ = 1.10
-
+VELOCIDAD_VOZ = 0.9
 
 def acelerar_voz(audio, rate):
     entrada = io.BytesIO()

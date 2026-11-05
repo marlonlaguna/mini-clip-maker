@@ -1,0 +1,40 @@
+[TITULO]
+HCH: El chisme de Perico Tierno
+
+[MODO_VIDEO]
+stick
+
+[PORCENTAJE_MINIMO_STICK]
+100
+
+[PERMITIR_FONDOS_AUTOMATICOS]
+no
+
+[RESOLUCION]
+1080x1920
+
+[MUSICA]
+hch_ultimo_momento.mp3
+
+[VOLUMEN_MUSICA]
+0.04
+
+[USAR_EFECTOS_SONIDO]
+no
+
+[CAST]
+ARIELA = humanoids/ariela_caceres
+
+[GUION]
+
+[ESCENA ultimo_momento | FONDO=hch | CAMARA=closeup | OBJETIVO=ARIELA]
+[ARIELA | ACCION=speak_front | PAUSA=0.5]
+¡Último momento! ¡Ey, ustedes! ¿Ya vieron el tremendo chisme que anda circulando sobre la hija de Perico Tierno?
+
+[ESCENA rumor | FONDO=hch | CAMARA=closeup | OBJETIVO=ARIELA]
+[ARIELA | ACCION=speak_front | PAUSA=0.6]
+mirenle los hombros, yo digo que es hombre esa maje y la mula de manzana de adan que se carga.
+
+[ESCENA remate | FONDO=hch | CAMARA=closeup | OBJETIVO=ARIELA]
+[ARIELA | ACCION=speak_front | PAUSA=0.7]
+ ¡Noticias al estilo único de HCH!

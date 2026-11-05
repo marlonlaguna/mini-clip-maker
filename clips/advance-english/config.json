@@ -1,0 +1,21 @@
+{
+  "titulo": "advance-english",
+  "resolucion": "1080x1920",
+  "musica": "soft_corporate.mp3",
+  "volumen_musica": 0.055,
+  "estilo_visual": "",
+  "paleta": "",
+  "seed": null,
+  "negative_prompt": "",
+  "personajes": {},
+  "cast": "ANA = humanoids/ana_young_woman\nJHON = humanoids/jhon_young_man",
+  "modo_video": "stick",
+  "porcentaje_minimo_stick": 100.0,
+  "permitir_fondos_automaticos": true,
+  "usar_efectos_sonido": false,
+  "volumen_efectos": 0.35,
+  "max_efectos_sonido": 8,
+  "imagen_final": "",
+  "subtitulos_karaoke": true,
+  "duracion_imagen_final": 4.0
+}

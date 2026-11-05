@@ -1,0 +1,198 @@
+[TITULO]
+Backend Developer Job Interview Practice: Java and Spring Boot
+
+[MODO_VIDEO]
+stick
+
+[PORCENTAJE_MINIMO_STICK]
+100
+
+[PERMITIR_FONDOS_AUTOMATICOS]
+no
+
+[RESOLUCION]
+1920x1080
+
+[MUSICA]
+none
+
+[USAR_EFECTOS_SONIDO]
+no
+
+[CAST]
+ANA = humanoids/ana_young_woman
+JHON = humanoids/jhon_young_man
+
+[GUION]
+
+[ESCENA intro | FONDO=office | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.3]
+Welcome to this backend developer interview practice. I’m Ana, your interviewer. Today, we’ll practice common Java and Spring Boot interview questions. Here’s how it works: I’ll ask a question, then you’ll have ten seconds to answer out loud. After the pause, Jhon will share one possible answer. Don’t worry about memorizing his words. Focus on explaining your own experience clearly, with examples when you can.
+[TEXTO | CONTENIDO=BACKEND DEVELOPER INTERVIEW | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=48 | COLOR=#FFD84D | FONDO=#152B49DD | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Java and Spring Boot | X=0.50 | Y=0.21 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=38 | COLOR=#FFFFFF | FONDO=#152B49DD | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=12]
+
+[ESCENA question_01 | FONDO=office | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.3]
+Question one. Tell me about yourself and your experience as a backend developer. Which technologies have you used, and what kind of systems have you worked on?
+[TEXTO | CONTENIDO=PROFESSIONAL SUMMARY | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=46 | COLOR=#FFD84D | FONDO=#152B49DD | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=A short overview of your skills and experience. | X=0.50 | Y=0.21 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=32 | COLOR=#FFFFFF | FONDO=#152B49DD | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=12]
+
+[ESCENA pause_01 | FONDO=office | DURACION=10 | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=idle]
+[TEXTO | CONTENIDO=YOUR TURN: Introduce yourself in 3 or 4 sentences. | X=0.50 | Y=0.16 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=40 | COLOR=#FFFFFF | FONDO=#152B49DD | BORDE=#FFD84D | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA answer_01 | FONDO=office | CAMARA=closeup | OBJETIVO=JHON]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.3]
+I’m a backend developer who mainly works with Java and Spring Boot. I’ve built REST APIs, connected applications to relational databases, and worked with other developers to deliver features. I try to write code that is clear, testable, and easy to maintain. Recently, I’ve also been improving my knowledge of automated testing, application security, and cloud deployment.
+[TEXTO | CONTENIDO=MAINTAINABLE CODE | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=46 | COLOR=#FFD84D | FONDO=#152B49DD | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Code that is easy to understand, test, and change. | X=0.50 | Y=0.21 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=31 | COLOR=#FFFFFF | FONDO=#152B49DD | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=12]
+
+[ESCENA question_02 | FONDO=office | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.3]
+Question two. What is Spring Boot, and why would you choose it instead of configuring a Spring application completely from scratch?
+[TEXTO | CONTENIDO=SPRING BOOT | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=48 | COLOR=#FFD84D | FONDO=#152B49DD | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Tools and defaults that help build Spring apps faster. | X=0.50 | Y=0.21 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=30 | COLOR=#FFFFFF | FONDO=#152B49DD | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=12]
+
+[ESCENA pause_02 | FONDO=office | DURACION=10 | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=idle]
+[TEXTO | CONTENIDO=YOUR TURN: Explain two benefits of Spring Boot. | X=0.50 | Y=0.16 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=40 | COLOR=#FFFFFF | FONDO=#152B49DD | BORDE=#FFD84D | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA answer_02 | FONDO=office | CAMARA=closeup | OBJETIVO=JHON]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.3]
+Spring Boot makes it easier to create production-ready Spring applications. It provides auto-configuration, starter dependencies, and tools for running an application with an embedded server. That reduces repetitive setup and helps a team get started quickly. I still need to understand the configuration, though. Spring Boot simplifies many decisions; it doesn’t remove the need to design the application properly.
+[TEXTO | CONTENIDO=AUTO-CONFIGURATION | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFD84D | FONDO=#152B49DD | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Spring Boot sets up common components based on your app. | X=0.50 | Y=0.21 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=29 | COLOR=#FFFFFF | FONDO=#152B49DD | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=12]
+
+[ESCENA question_03 | FONDO=office | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.3]
+Question three. What is dependency injection? Can you explain why constructor injection is often a good choice in a Spring Boot application?
+[TEXTO | CONTENIDO=DEPENDENCY INJECTION | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFD84D | FONDO=#152B49DD | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=An object receives the other objects it needs. | X=0.50 | Y=0.21 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=31 | COLOR=#FFFFFF | FONDO=#152B49DD | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=12]
+
+[ESCENA pause_03 | FONDO=office | DURACION=10 | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=idle]
+[TEXTO | CONTENIDO=YOUR TURN: Define dependency injection and give one benefit. | X=0.50 | Y=0.16 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=38 | COLOR=#FFFFFF | FONDO=#152B49DD | BORDE=#FFD84D | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA answer_03 | FONDO=office | CAMARA=closeup | OBJETIVO=JHON]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.3]
+Dependency injection means a class receives the objects it depends on instead of creating those objects itself. In Spring, the container manages these objects, which are usually called beans. Constructor injection makes the required dependencies visible and helps prevent an object from being created without them. It also makes unit testing easier because I can pass mock dependencies directly into the constructor.
+[TEXTO | CONTENIDO=CONSTRUCTOR INJECTION | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=42 | COLOR=#FFD84D | FONDO=#152B49DD | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Required dependencies are provided when an object is created. | X=0.50 | Y=0.21 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=28 | COLOR=#FFFFFF | FONDO=#152B49DD | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=12]
+
+[ESCENA question_04 | FONDO=office | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.3]
+Question four. What makes an API RESTful, and how would you choose between GET, POST, PUT, and PATCH?
+[TEXTO | CONTENIDO=REST API | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=48 | COLOR=#FFD84D | FONDO=#152B49DD | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=An interface that lets systems exchange data over HTTP. | X=0.50 | Y=0.21 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=30 | COLOR=#FFFFFF | FONDO=#152B49DD | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=12]
+
+[ESCENA pause_04 | FONDO=office | DURACION=10 | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=idle]
+[TEXTO | CONTENIDO=YOUR TURN: Explain the purpose of GET, POST, PUT, and PATCH. | X=0.50 | Y=0.16 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=36 | COLOR=#FFFFFF | FONDO=#152B49DD | BORDE=#FFD84D | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA answer_04 | FONDO=office | CAMARA=closeup | OBJETIVO=JHON]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.3]
+A REST API exposes resources through predictable URLs and uses HTTP methods to describe the requested action. GET retrieves data. POST usually creates a resource or starts an operation. PUT replaces a resource or its representation, while PATCH updates part of it. I also use suitable status codes, validate incoming data, and keep the API contract consistent so clients can understand the response.
+[TEXTO | CONTENIDO=HTTP METHODS | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=46 | COLOR=#FFD84D | FONDO=#152B49DD | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Methods describe what a client wants the server to do. | X=0.50 | Y=0.21 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=29 | COLOR=#FFFFFF | FONDO=#152B49DD | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=12]
+
+[ESCENA question_05 | FONDO=office | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.3]
+Question five. How do you validate a request and handle errors in a Spring Boot REST API?
+[TEXTO | CONTENIDO=VALIDATION AND ERROR HANDLING | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=39 | COLOR=#FFD84D | FONDO=#152B49DD | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Check input and return a clear error when something is wrong. | X=0.50 | Y=0.21 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=27 | COLOR=#FFFFFF | FONDO=#152B49DD | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=12]
+
+[ESCENA pause_05 | FONDO=office | DURACION=10 | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=idle]
+[TEXTO | CONTENIDO=YOUR TURN: Mention validation annotations and centralized error handling. | X=0.50 | Y=0.16 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=36 | COLOR=#FFFFFF | FONDO=#152B49DD | BORDE=#FFD84D | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA answer_05 | FONDO=office | CAMARA=closeup | OBJETIVO=JHON]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.3]
+I validate input at the API boundary, often using Bean Validation annotations such as NotBlank, Size, or Email together with the Valid annotation on a request object. For errors, I use a centralized handler with ControllerAdvice and ExceptionHandler. That lets me return a consistent status code and a useful error message without exposing internal details such as stack traces or sensitive information.
+[TEXTO | CONTENIDO=BEAN VALIDATION | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=44 | COLOR=#FFD84D | FONDO=#152B49DD | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Rules that check whether input data is acceptable. | X=0.50 | Y=0.21 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=30 | COLOR=#FFFFFF | FONDO=#152B49DD | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=12]
+
+[ESCENA question_06 | FONDO=office | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.3]
+Question six. What are JPA and Hibernate, and how would you explain the difference between lazy and eager loading?
+[TEXTO | CONTENIDO=JPA AND HIBERNATE | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFD84D | FONDO=#152B49DD | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Tools for mapping Java objects to database data. | X=0.50 | Y=0.21 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=30 | COLOR=#FFFFFF | FONDO=#152B49DD | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=12]
+
+[ESCENA pause_06 | FONDO=office | DURACION=10 | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=idle]
+[TEXTO | CONTENIDO=YOUR TURN: Explain lazy loading and eager loading. | X=0.50 | Y=0.16 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=38 | COLOR=#FFFFFF | FONDO=#152B49DD | BORDE=#FFD84D | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA answer_06 | FONDO=office | CAMARA=closeup | OBJETIVO=JHON]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.3]
+JPA is a Java specification for working with relational data through objects, and Hibernate is a popular implementation of that specification. With lazy loading, related data is fetched when the application accesses it. With eager loading, it is fetched earlier as part of the query or loading process. I choose fetch strategies carefully because loading too much data can slow an endpoint, while loading too little can cause extra queries.
+[TEXTO | CONTENIDO=LAZY VS EAGER LOADING | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=42 | COLOR=#FFD84D | FONDO=#152B49DD | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Load related data later, or load it earlier. | X=0.50 | Y=0.21 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=31 | COLOR=#FFFFFF | FONDO=#152B49DD | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=12]
+
+[ESCENA question_07 | FONDO=office | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.3]
+Question seven. What does the Transactional annotation do, and what problems can transactions help prevent?
+[TEXTO | CONTENIDO=DATABASE TRANSACTION | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=45 | COLOR=#FFD84D | FONDO=#152B49DD | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=A group of database actions treated as one unit. | X=0.50 | Y=0.21 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=30 | COLOR=#FFFFFF | FONDO=#152B49DD | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=12]
+
+[ESCENA pause_07 | FONDO=office | DURACION=10 | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=idle]
+[TEXTO | CONTENIDO=YOUR TURN: Explain why a transaction matters. | X=0.50 | Y=0.16 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=40 | COLOR=#FFFFFF | FONDO=#152B49DD | BORDE=#FFD84D | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA answer_07 | FONDO=office | CAMARA=closeup | OBJETIVO=JHON]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.3]
+A transaction groups related database operations into one unit. If the operations succeed, the transaction can commit. If an eligible failure occurs, it can roll back so the database does not keep only part of the change. In Spring, Transactional is commonly used at the service layer. I also pay attention to transaction boundaries and rollback rules, especially when a workflow updates several related records.
+[TEXTO | CONTENIDO=@TRANSACTIONAL | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=46 | COLOR=#FFD84D | FONDO=#152B49DD | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Keep related database changes consistent. | X=0.50 | Y=0.21 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=31 | COLOR=#FFFFFF | FONDO=#152B49DD | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=12]
+
+[ESCENA question_08 | FONDO=office | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.3]
+Question eight. How would you protect a REST API, and what is the difference between authentication and authorization?
+[TEXTO | CONTENIDO=API SECURITY | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=47 | COLOR=#FFD84D | FONDO=#152B49DD | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Check who the user is and what the user can do. | X=0.50 | Y=0.21 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=29 | COLOR=#FFFFFF | FONDO=#152B49DD | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=12]
+
+[ESCENA pause_08 | FONDO=office | DURACION=10 | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=idle]
+[TEXTO | CONTENIDO=YOUR TURN: Define authentication and authorization. | X=0.50 | Y=0.16 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=38 | COLOR=#FFFFFF | FONDO=#152B49DD | BORDE=#FFD84D | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA answer_08 | FONDO=office | CAMARA=closeup | OBJETIVO=JHON]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.3]
+Authentication verifies who the user is. Authorization decides what that user is allowed to do. I would use Spring Security to define access rules, protect sensitive endpoints, and validate credentials or tokens correctly. For a token-based API, I would consider a well-designed OAuth 2.0 or JWT-based setup when appropriate. I would also require HTTPS, avoid logging secrets, and check permissions on the server for every protected operation.
+[TEXTO | CONTENIDO=AUTHENTICATION VS AUTHORIZATION | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=39 | COLOR=#FFD84D | FONDO=#152B49DD | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Identity is who you are; authorization is what you may do. | X=0.50 | Y=0.21 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=27 | COLOR=#FFFFFF | FONDO=#152B49DD | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=12]
+
+[ESCENA question_09 | FONDO=office | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.3]
+Question nine. How do you test a Spring Boot application? When would you use a unit test instead of an integration test?
+[TEXTO | CONTENIDO=UNIT TESTS AND INTEGRATION TESTS | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=38 | COLOR=#FFD84D | FONDO=#152B49DD | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Test one small part, or test several parts working together. | X=0.50 | Y=0.21 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=28 | COLOR=#FFFFFF | FONDO=#152B49DD | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=12]
+
+[ESCENA pause_09 | FONDO=office | DURACION=10 | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=idle]
+[TEXTO | CONTENIDO=YOUR TURN: Compare unit tests and integration tests. | X=0.50 | Y=0.16 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=38 | COLOR=#FFFFFF | FONDO=#152B49DD | BORDE=#FFD84D | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA answer_09 | FONDO=office | CAMARA=closeup | OBJETIVO=JHON]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.3]
+A unit test checks a small piece of logic in isolation, often with dependencies replaced by mocks. An integration test checks whether several parts work together, such as a controller, service, repository, or database configuration. In Spring Boot, I might use JUnit and Mockito for unit tests, and Spring Boot Test or MockMvc for integration-style tests. I focus on important behavior, edge cases, and failure scenarios, not only on reaching a coverage percentage.
+[TEXTO | CONTENIDO=UNIT TEST | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=46 | COLOR=#FFD84D | FONDO=#152B49DD | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Checks one small part in isolation. | X=0.50 | Y=0.21 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=31 | COLOR=#FFFFFF | FONDO=#152B49DD | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=12]
+
+[ESCENA question_10 | FONDO=office | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.3]
+Final question. An API endpoint suddenly becomes slow in production. How would you investigate the problem and decide what to fix first?
+[TEXTO | CONTENIDO=PRODUCTION TROUBLESHOOTING | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=42 | COLOR=#FFD84D | FONDO=#152B49DD | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Find the cause using evidence before changing code. | X=0.50 | Y=0.21 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=30 | COLOR=#FFFFFF | FONDO=#152B49DD | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=12]
+
+[ESCENA pause_10 | FONDO=office | DURACION=10 | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=idle]
+[TEXTO | CONTENIDO=YOUR TURN: Give a step-by-step troubleshooting plan. | X=0.50 | Y=0.16 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=38 | COLOR=#FFFFFF | FONDO=#152B49DD | BORDE=#FFD84D | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA answer_10 | FONDO=office | CAMARA=closeup | OBJETIVO=JHON]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.3]
+First, I would confirm the impact and check monitoring data, logs, and traces around the time the slowdown began. I would look at response times, error rates, resource usage, and database query performance. Then I would try to reproduce the issue and identify the bottleneck before changing anything. Possible causes include an inefficient query, missing index, external service delay, or excessive work in the request. After a targeted fix, I would test it and compare the metrics again.
+[TEXTO | CONTENIDO=OBSERVABILITY | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=46 | COLOR=#FFD84D | FONDO=#152B49DD | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Use logs, metrics, and traces to understand an application. | X=0.50 | Y=0.21 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=29 | COLOR=#FFFFFF | FONDO=#152B49DD | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=12]
+
+[ESCENA closing | FONDO=office | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.3]
+That’s the end of our practice interview. Remember, a strong answer is not just a definition. Explain the idea in your own words, give a practical example, and mention the trade-offs when they matter. Pause the video and try each question again using your own projects and experience. Thanks for practicing with us, and good luck with your next backend developer interview!
+[TEXTO | CONTENIDO=PRACTICE. EXPLAIN. GIVE AN EXAMPLE. | X=0.50 | Y=0.14 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=42 | COLOR=#FFD84D | FONDO=#152B49DD | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Java and Spring Boot Interview Practice | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=32 | COLOR=#FFFFFF | FONDO=#152B49DD | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=12]

@@ -1,0 +1,34 @@
+[TITULO]
+Prueba de cámaras hospital
+
+[MODO_VIDEO]
+stick
+
+[RESOLUCION]
+1080x1920
+
+[CAST]
+PETER = humanoids/jhon_young_man
+ANA = humanoids/ana_young_woman
+
+[GUION]
+[ESCENA 1 | FONDO=hospital_escuela_emergencias | DURACION=3 | CAMARA=normal]
+[PETER | ACCION=idle | POSICION=1]
+[ANA | ACCION=idle | POSICION=2]
+
+[ESCENA 2 | FONDO=hospital_escuela_emergencias | DURACION=3 | CAMARA=panoramica]
+[PETER | ACCION=front_walk | POSICION=1 | MOVIMIENTO=right]
+[ANA | ACCION=idle | POSICION=2]
+
+[ESCENA 3 | FONDO=hospital_escuela_emergencias | DURACION=3 | CAMARA=seguimiento | OBJETIVO=PETER]
+[PETER | ACCION=front_walk | POSICION=1 | MOVIMIENTO=right]
+
+[ESCENA 4 | FONDO=hospital_escuela_emergencias | DURACION=3 | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | POSICION=1 | VOZ=Serena]
+Esto es un primer plano automático.
+
+[ESCENA 5 | FONDO=hospital_escuela_emergencias | DURACION=3 | CAMARA=contrapicado | OBJETIVO=PETER]
+[PETER | ACCION=front_point | POSICION=1]
+
+[ESCENA 6 | FONDO=hospital_escuela_emergencias | DURACION=3 | CAMARA=zoom_in | OBJETIVO=ANA]
+[ANA | ACCION=afraid | POSICION=1]

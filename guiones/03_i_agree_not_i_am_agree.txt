@@ -1,0 +1,46 @@
+[TITULO]
+Stop Saying I Am Agree! English Mistake
+
+[MODO_VIDEO]
+stick
+
+[PORCENTAJE_MINIMO_STICK]
+100
+
+[PERMITIR_FONDOS_AUTOMATICOS]
+no
+
+[RESOLUCION]
+1080x1920
+
+[MUSICA]
+none
+
+[USAR_EFECTOS_SONIDO]
+no
+
+[CAST]
+ANA = humanoids/ana_young_woman
+JHON = humanoids/jhon_young_man
+
+[GUION]
+
+[ESCENA 001_hook | FONDO=office | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.25]
+Quick English test: is it “I am agree” or “I agree”?
+
+[ESCENA 002_correct | FONDO=office | CAMARA=closeup | OBJETIVO=JHON]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.25]
+The correct phrase is “I agree.” Agree is a verb, so you don’t need “am.”
+
+[ESCENA 003_examples | FONDO=office | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.25]
+You can also say, “I completely agree,” or “I agree with you on that.”
+
+[ESCENA 004_explain | FONDO=office | CAMARA=closeup | OBJETIVO=JHON]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.25]
+Small mistakes can make your English sound less natural, but they’re easy to fix.
+
+[ESCENA 005_subscribe | FONDO=office | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.25]
+Follow for quick English lessons that help you speak with more confidence.

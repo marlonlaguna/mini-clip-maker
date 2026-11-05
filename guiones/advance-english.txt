@@ -1,0 +1,149 @@
+
+[TITULO]
+Call Center Job Interview - Advanced English in the Past
+
+[MODO_VIDEO]
+stick
+
+[PORCENTAJE_MINIMO_STICK]
+100
+
+[PERMITIR_FONDOS_AUTOMATICOS]
+si
+
+[RESOLUCION]
+1080x1920
+
+[SUBTITULOS_KARAOKE]
+si
+
+[MUSICA]
+soft_corporate.mp3
+
+[VOLUMEN_MUSICA]
+0.055
+
+[USAR_EFECTOS_SONIDO]
+no
+
+[CAST]
+ANA = humanoids/ana_young_woman
+JHON = humanoids/jhon_young_man
+
+[GUION]
+
+[ESCENA 001 | FONDO=office_lobby | CAMARA=normal]
+[ANA | ACCION=speak_front | VOZ=Vivian]
+Good morning, John. I'm Ana Martinez, the customer experience supervisor. Thanks for coming in. Did you have any trouble finding the building? The traffic had been particularly bad earlier, and a few candidates arrived later than they had expected.
+
+[ESCENA 002 | FONDO=office_lobby | CAMARA=closeup | OBJETIVO=JHON]
+[JHON | ACCION=speak_front_closeup | VOZ=Ryan]
+Good morning, Ana. It's a pleasure to meet you. Actually, I had left home a little earlier because I knew the roads could get busy. I got here about fifteen minutes ago, so I had enough time to check in and review my notes.
+
+[ESCENA 003 | FONDO=interview_room | CAMARA=normal]
+[ANA | ACCION=speak_front | VOZ=Vivian]
+Excellent. Please, have a seat. Before we start, I'd like this to feel like a conversation rather than an interrogation. I looked through your resume yesterday. You spent almost three years supporting customers for a telecommunications company. Could you walk me through what you did there?
+
+[ESCENA 004 | FONDO=interview_room | CAMARA=closeup | OBJETIVO=JHON]
+[JHON | ACCION=speak_front_closeup | VOZ=Ryan]
+Of course. I started as a frontline agent handling billing questions, service interruptions, and account changes for customers in the United States. After about a year, I was promoted to senior agent. By then, I had already learned how to handle escalations, document complicated cases, and support newer colleagues during busy shifts.
+
+[ESCENA 005 | FONDO=interview_room | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front_closeup | VOZ=Vivian]
+What made you leave that position? I noticed there was a short gap between that job and your most recent role. I'm not concerned about the gap itself. I'd just like to understand what had happened and what you were looking for next.
+
+[ESCENA 006 | FONDO=interview_room | CAMARA=normal]
+[JHON | ACCION=speak_front | VOZ=Ryan]
+The company had lost a major client, and our department was restructured. Several teams were reduced, including mine. I had been considering a move into a more technical support environment anyway, so I used the next few months to improve my English and complete online courses in customer service systems. After that, I joined a smaller support team on a temporary contract.
+
+[ESCENA 007 | FONDO=call_center_floor | CAMARA=panoramica]
+[ANA | ACCION=speak_front | VOZ=Vivian]
+That makes sense. Let me ask about performance. At your previous company, what targets were you expected to meet? We track customer satisfaction, quality scores, attendance, and average handling time. Sometimes those metrics pull in different directions, so I'm interested in how you balanced them.
+
+[ESCENA 008 | FONDO=call_center_floor | CAMARA=closeup | OBJETIVO=JHON]
+[JHON | ACCION=speak_front_closeup | VOZ=Ryan]
+Our satisfaction target was eighty-five percent, and the quality target was ninety percent. During my last six months, I consistently exceeded both. My handling time had initially been higher than the team's average because I spent too long explaining every detail. Once my supervisor had pointed that out, I learned to be clearer without rushing customers.
+
+[ESCENA 009 | FONDO=call_center_floor | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front_closeup | VOZ=Vivian]
+Can you give me a specific example of a difficult customer? I'd like to hear what the problem was, what you did, and how the situation ended. It doesn't have to be a perfect success story. In fact, I'm often more interested in what people learned when things went wrong.
+
+[ESCENA 010 | FONDO=call_center_floor | CAMARA=normal]
+[JHON | ACCION=speak_front | VOZ=Ryan]
+One evening, a customer called because his internet had been disconnected just before an important work presentation. He was furious. He said he had already spoken to two agents and neither had solved the issue. While he was explaining, I checked the account and discovered that a payment had been applied to the wrong service number.
+
+[ESCENA 011 | FONDO=call_center_floor | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front_closeup | VOZ=Vivian]
+That sounds stressful, especially because he had already lost confidence in the company. What did you say to him? And how did you avoid making a promise you might not have been able to keep?
+
+[ESCENA 012 | FONDO=call_center_floor | CAMARA=closeup | OBJETIVO=JHON]
+[JHON | ACCION=speak_front_closeup | VOZ=Ryan]
+First, I acknowledged that we'd let him down. I didn't interrupt or blame the previous agents. I explained what I had found and told him I would contact billing while he remained on the line. I couldn't guarantee an immediate reconnection, so I gave him an honest estimate and kept updating him. The service was restored before the call ended.
+
+[ESCENA 013 | FONDO=training_room | CAMARA=normal]
+[ANA | ACCION=speak_front | VOZ=Vivian]
+Good. You took ownership without pretending you controlled everything. Now, tell me about a mistake you made. Everyone makes them, particularly when they're learning new systems. What matters is whether you recognized the problem and changed your approach afterward.
+
+[ESCENA 014 | FONDO=training_room | CAMARA=closeup | OBJETIVO=JHON]
+[JHON | ACCION=speak_front_closeup | VOZ=Ryan]
+Early in my career, I misunderstood a customer's request and changed the wrong feature on her account. I had assumed I knew what she wanted instead of confirming it. She called back, understandably upset. I corrected the change, documented the incident, and apologized. Since then, I've always repeated the requested action before submitting anything that affects an account.
+
+[ESCENA 015 | FONDO=training_room | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front_closeup | VOZ=Vivian]
+I appreciate that answer. Let's talk about feedback. Have you ever disagreed with a team leader's evaluation? For example, suppose a quality analyst marked down a call even though you believed you had followed the procedure. How would you have handled that?
+
+[ESCENA 016 | FONDO=training_room | CAMARA=normal]
+[JHON | ACCION=speak_front | VOZ=Ryan]
+That actually happened. A call was marked down because I hadn't read a required disclosure word for word. I thought my explanation had covered the same information, but the policy required exact wording. I asked for a coaching session, listened to the recording, and realized the analyst was right. Afterward, I created a checklist, and my compliance scores improved.
+
+[ESCENA 017 | FONDO=operations_room | CAMARA=normal]
+[ANA | ACCION=speak_front | VOZ=Vivian]
+Imagine our systems went down during a busy shift. Customers had been waiting for several minutes, and your supervisor couldn't tell you when access would return. What would you do while the outage continued? I'm looking for judgment, not a technical fix you wouldn't be authorized to perform.
+
+[ESCENA 018 | FONDO=operations_room | CAMARA=closeup | OBJETIVO=JHON]
+[JHON | ACCION=speak_front_closeup | VOZ=Ryan]
+I'd follow the outage procedure, verify the approved message, and avoid inventing a restoration time. I'd explain the limitation calmly and record whatever information the backup process allowed. If a customer had an urgent safety-related issue, I'd follow the escalation protocol. At my last job, we experienced something similar, and regular updates helped reduce repeat calls.
+
+[ESCENA 019 | FONDO=operations_room | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front_closeup | VOZ=Vivian]
+Let's switch to privacy. Have you ever had someone ask for information they weren't authorized to receive? Our agents sometimes deal with relatives or coworkers who sound convincing, but we can't disclose account details without proper verification.
+
+[ESCENA 020 | FONDO=operations_room | CAMARA=normal]
+[JHON | ACCION=speak_front | VOZ=Ryan]
+Yes. A caller once claimed to be the account holder's manager and insisted that he needed access immediately. He knew the customer's name and address, but he couldn't pass verification. I politely explained that I couldn't share account information. He became irritated, yet I stayed consistent and offered the approved alternatives. My supervisor later confirmed I'd followed the correct procedure.
+
+[ESCENA 021 | FONDO=interview_room | CAMARA=normal]
+[ANA | ACCION=speak_front | VOZ=Vivian]
+That's reassuring. Now, our campaign supports customers across different time zones. Some shifts include evenings and weekends, especially during seasonal peaks. In your previous roles, how did you manage a changing schedule, and what did you do when the workload became overwhelming?
+
+[ESCENA 022 | FONDO=interview_room | CAMARA=closeup | OBJETIVO=JHON]
+[JHON | ACCION=speak_front_closeup | VOZ=Ryan]
+I worked rotating shifts for nearly two years, so I'm familiar with that routine. During peak periods, I'd prioritize the issue in front of me rather than worry about the entire queue. I also used short breaks to reset. There were days when I'd handled back-to-back calls for hours, but I still made sure my notes were accurate.
+
+[ESCENA 023 | FONDO=interview_room | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front_closeup | VOZ=Vivian]
+Before we finish, I'd like to know why this particular position appealed to you. You've worked in both customer service and technical support. What would you like to be doing a year from now if you joined our team?
+
+[ESCENA 024 | FONDO=interview_room | CAMARA=closeup | OBJETIVO=JHON]
+[JHON | ACCION=speak_front_closeup | VOZ=Ryan]
+I applied because your team seems to invest in training rather than expecting agents to figure everything out alone. In my last position, I enjoyed helping new hires and solving issues that required patience. If I joined, I'd want to become a reliable senior agent first. Eventually, I'd be interested in quality assurance or coaching, provided I'd earned that opportunity.
+
+[ESCENA 025 | FONDO=meeting_room | CAMARA=normal]
+[ANA | ACCION=speak_front | VOZ=Vivian]
+Thank you. That's a realistic goal. Do you have any questions for me? Candidates sometimes feel they should avoid difficult questions, but I think it's important that you understand the role before accepting an offer.
+
+[ESCENA 026 | FONDO=meeting_room | CAMARA=closeup | OBJETIVO=JHON]
+[JHON | ACCION=speak_front_closeup | VOZ=Ryan]
+Yes, two questions, if that's all right. How was success measured during the first ninety days? And when new agents struggled, what kind of support did the team usually provide? At my previous company, the strongest agents weren't always the fastest learners, but they were the ones who received useful coaching.
+
+[ESCENA 027 | FONDO=meeting_room | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front_closeup | VOZ=Vivian]
+Those are good questions. During training, we focus on attendance, knowledge checks, and communication. Once agents start taking calls, quality matters more than speed. New hires receive weekly coaching, and we review recorded calls together. We've found that people improve faster when feedback is specific and respectful. We should have an update on your application by Friday.
+
+[ESCENA 028 | FONDO=office_lobby | CAMARA=closeup | OBJETIVO=JHON]
+[JHON | ACCION=speak_front_closeup | VOZ=Ryan]
+Thank you, Ana. I appreciate how clearly you've explained the expectations. This conversation has helped me understand the role much better. Whatever happens, I'm glad we had the chance to speak. I look forward to hearing from you, and I hope you have a great rest of your day.
+
+[ESCENA 029 | FONDO=office_lobby | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front_closeup | VOZ=Vivian]
+Thank you, John. It was a pleasure meeting you. Take care, and enjoy the rest of your day.

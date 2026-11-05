@@ -1,0 +1,135 @@
+[TITULO]
+03. Past Simple, Past Continuous and Irregular Verbs | English B1–B2
+
+[MODO_VIDEO]
+stick
+
+[PORCENTAJE_MINIMO_STICK]
+100
+
+[PERMITIR_FONDOS_AUTOMATICOS]
+no
+
+[RESOLUCION]
+1920x1080
+
+[VOZ_QWEN]
+Vivian
+
+[MUSICA]
+none
+
+[USAR_EFECTOS_SONIDO]
+no
+
+[CAST]
+ANA = humanoids/ana_young_woman
+JHON = humanoids/jhon_young_man
+PAUL = humanoids/paul_old_man
+TOMY = humanoids/tomy_teenager
+
+[GUION]
+
+[ESCENA e03_intro | FONDO=office | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+Welcome to episode 3 of our English practice series. Today we are exploring past simple, past continuous and irregular verbs. Imagine a normal evening interrupted by a very unexpected phone call. Here is our situation: I tells the story of a mysterious missing invitation. Before we begin, forget the idea that every grammar rule has to sound complicated. Think about what the speaker wants to communicate. Is it a fact, a memory, a plan, or an opinion? Once the meaning is clear, the English structure starts to make sense. Let's test that idea together. Follow the yellow key phrases and the simple explanations in white.
+
+[TEXTO | CONTENIDO=TODAY'S TOPIC | X=0.50 | Y=0.10 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Past Simple, Past Continuous and Irregular Verbs. | X=0.50 | Y=0.21 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=42 | COLOR=#FFFFFF | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA e03_p1_a | FONDO=office | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+Let's build on that with a different example. Our next idea is finished past. Listen to this example: I opened the email at six. Past simple describes a completed event at a known or understood past time. Be careful with a common mistake: Do not use the present form for a completed yesterday event. Say the correct example aloud: I opened the email at six. Now let us test this idea before we continue.
+
+[TEXTO | CONTENIDO=Finished Past | X=0.50 | Y=0.10 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Past simple describes a completed event at a known or understood past time. | X=0.50 | Y=0.21 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=42 | COLOR=#FFFFFF | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA e03_p1_q | FONDO=office | CAMARA=closeup | OBJETIVO=TOMY]
+[TOMY | ACCION=speak_front | VOZ=Ryan | PAUSA=0.2]
+Ana, can I try? Name one thing you finished yesterday. I want to make my own sentence.
+
+[ESCENA e03_p1_r | FONDO=classroom | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+Absolutely. Pause for a moment and speak your answer aloud. Try to keep the meaning clear and use the pattern we just practiced. One correct model is: I opened the email at six. If your first attempt was different, check the meaning and try again. That is how confidence grows.
+
+[ESCENA e03_p2_a | FONDO=classroom | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+Now, here is a detail people often miss. Our next idea is background action. Listen to this example: I was cooking when the phone rang. Past continuous sets the scene; past simple often describes the interruption. Be careful with a common mistake: Avoid I was cook; use was or were plus verb ing. Say the correct example aloud: I was cooking when the phone rang. Now let us test this idea before we continue.
+
+[TEXTO | CONTENIDO=Background Action | X=0.50 | Y=0.10 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Past continuous sets the scene; past simple often describes the interruption. | X=0.50 | Y=0.21 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=42 | COLOR=#FFFFFF | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA e03_p2_q | FONDO=office | CAMARA=closeup | OBJETIVO=TOMY]
+[TOMY | ACCION=speak_front | VOZ=Ryan | PAUSA=0.2]
+Ana, can I try? What were you doing when your phone last rang? I want to make my own sentence.
+
+[ESCENA e03_p2_r | FONDO=classroom | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+Absolutely. Pause for a moment and speak your answer aloud. Try to keep the meaning clear and use the pattern we just practiced. One correct model is: I was cooking when the phone rang. If your first attempt was different, check the meaning and try again. That is how confidence grows.
+
+[ESCENA e03_p3_a | FONDO=classroom | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+Time for a practical test. Our next idea is two activities. Listen to this example: While I was reading, my brother was studying. Use past continuous for two actions that were happening at the same time. Be careful with a common mistake: Do not confuse while with a requirement that both verbs be simple past. Say the correct example aloud: While I was reading, my brother was studying. Now let us test this idea before we continue.
+
+[TEXTO | CONTENIDO=Two Activities | X=0.50 | Y=0.10 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Use past continuous for two actions that were happening at the same time. | X=0.50 | Y=0.21 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=42 | COLOR=#FFFFFF | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA e03_p3_q | FONDO=office | CAMARA=closeup | OBJETIVO=TOMY]
+[TOMY | ACCION=speak_front | VOZ=Ryan | PAUSA=0.2]
+Ana, can I try? Describe two things happening simultaneously. I want to make my own sentence.
+
+[ESCENA e03_p3_r | FONDO=classroom | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+Absolutely. Pause for a moment and speak your answer aloud. Try to keep the meaning clear and use the pattern we just practiced. One correct model is: While I was reading, my brother was studying. If your first attempt was different, check the meaning and try again. That is how confidence grows.
+
+[ESCENA e03_p4_a | FONDO=office | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+Let's make this useful in a real conversation. Our next idea is regular verbs. Listen to this example: We visited the museum and watched a film. Most regular past verbs add ed, though pronunciation varies. Be careful with a common mistake: Avoid pronouncing every ed as a full extra syllable. Say the correct example aloud: We visited the museum and watched a film. Now let us test this idea before we continue.
+
+[TEXTO | CONTENIDO=Regular Verbs | X=0.50 | Y=0.10 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Most regular past verbs add ed, though pronunciation varies. | X=0.50 | Y=0.21 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=42 | COLOR=#FFFFFF | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA e03_p4_q | FONDO=office | CAMARA=closeup | OBJETIVO=TOMY]
+[TOMY | ACCION=speak_front | VOZ=Ryan | PAUSA=0.2]
+Ana, can I try? Give two regular past-tense verbs. I want to make my own sentence.
+
+[ESCENA e03_p4_r | FONDO=classroom | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+Absolutely. Pause for a moment and speak your answer aloud. Try to keep the meaning clear and use the pattern we just practiced. One correct model is: We visited the museum and watched a film. If your first attempt was different, check the meaning and try again. That is how confidence grows.
+
+[ESCENA e03_p5_a | FONDO=classroom | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+The next contrast is especially helpful. Our next idea is irregular verbs. Listen to this example: I went home, saw the message, and wrote back. Common irregular verbs have unique past forms that must be learned in context. Be careful with a common mistake: Do not say goed, seed, or writed. Say the correct example aloud: I went home, saw the message, and wrote back. Now let us test this idea before we continue.
+
+[TEXTO | CONTENIDO=Irregular Verbs | X=0.50 | Y=0.10 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Common irregular verbs have unique past forms that must be learned in context. | X=0.50 | Y=0.21 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=42 | COLOR=#FFFFFF | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA e03_p5_q | FONDO=office | CAMARA=closeup | OBJETIVO=TOMY]
+[TOMY | ACCION=speak_front | VOZ=Ryan | PAUSA=0.2]
+Ana, can I try? Retell the events with went, saw, and wrote. I want to make my own sentence.
+
+[ESCENA e03_p5_r | FONDO=classroom | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+Absolutely. Pause for a moment and speak your answer aloud. Try to keep the meaning clear and use the pattern we just practiced. One correct model is: I went home, saw the message, and wrote back. If your first attempt was different, check the meaning and try again. That is how confidence grows.
+
+[ESCENA e03_p6_a | FONDO=classroom | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+One more important piece of the puzzle. Our next idea is narrative sequence. Listen to this example: First I arrived. Then I realized I had the wrong ticket. Use past simple to move a story forward from one completed action to another. Be careful with a common mistake: Do not use past continuous for every event in a fast sequence. Say the correct example aloud: First I arrived. Then I realized I had the wrong ticket. Now let us test this idea before we continue.
+
+[TEXTO | CONTENIDO=Narrative Sequence | X=0.50 | Y=0.10 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Use past simple to move a story forward from one completed action to another. | X=0.50 | Y=0.21 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=42 | COLOR=#FFFFFF | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA e03_p6_q | FONDO=office | CAMARA=closeup | OBJETIVO=TOMY]
+[TOMY | ACCION=speak_front | VOZ=Ryan | PAUSA=0.2]
+Ana, can I try? Tell a three-event story about a journey. I want to make my own sentence.
+
+[ESCENA e03_p6_r | FONDO=classroom | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+Absolutely. Pause for a moment and speak your answer aloud. Try to keep the meaning clear and use the pattern we just practiced. One correct model is: First I arrived. Then I realized I had the wrong ticket. If your first attempt was different, check the meaning and try again. That is how confidence grows.
+
+[ESCENA e03_recap | FONDO=office | CAMARA=closeup | OBJETIVO=ANA]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.2]
+Excellent work. We have covered six useful ideas today: finished past; background action; two activities; regular verbs; irregular verbs; narrative sequence. The real goal is not memorizing a definition and forgetting it tomorrow. It is hearing a sentence and understanding why the speaker chose those words. For your final challenge, record yourself explaining two examples from this episode, without looking at the screen. Then listen to your recording. Is the meaning clear? Did you include the key structure? You can watch again and compare your version with the examples. Thanks for learning with me. If this lesson helped, subscribe for the next episode, and tell me in the comments which example you want to practice in a real conversation. See you soon.
+
+[TEXTO | CONTENIDO=YOUR TURN | X=0.50 | Y=0.10 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=68 | COLOR=#FFE45C | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Practice two examples aloud. | X=0.50 | Y=0.21 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=42 | COLOR=#FFFFFF | FONDO=#14243BDD | BORDE=#FFFFFF33 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]

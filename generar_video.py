@@ -365,10 +365,9 @@ def _concatenar_clips(
     ])
 
 
-def _resolver_musica(config):
-    nombre = str(
-        config.get("musica", "")
-    ).strip()
+def _resolver_musica_nombre(nombre):
+    """Resuelve un archivo dentro de musica/, conservando rutas absolutas."""
+    nombre = str(nombre or "").strip()
 
     if not nombre:
         return None
@@ -388,6 +387,66 @@ def _resolver_musica(config):
         return candidata
 
     return None
+
+
+def _resolver_musica(config):
+    return _resolver_musica_nombre(config.get("musica", ""))
+
+
+def _leer_musica_storyboard(ruta_video, config, duracion):
+    """Lee los cambios de música por escena desde stick_storyboard.json."""
+    try:
+        volumen_base = max(0.0, float(config.get("volumen_musica", 0.10)))
+    except (TypeError, ValueError):
+        volumen_base = 0.10
+    # La música global empieza al inicio y se mantiene hasta un cambio explícito.
+    cambios = [(0.0, _resolver_musica(config), volumen_base, "global")]
+    ruta_storyboard = Path(ruta_video).parent / "stick_storyboard.json"
+    if ruta_storyboard.exists():
+        try:
+            data = json.loads(ruta_storyboard.read_text(encoding="utf-8"))
+        except Exception as exc:
+            print(f"[MUSICA] No pude leer stick_storyboard.json: {exc}")
+            data = {}
+        for escena in data.get("storyboard", []):
+            # Clave ausente: conservar la música anterior.
+            if "music" not in escena or escena.get("music") is None:
+                continue
+            nombre = str(escena.get("music") or "").strip()
+            try:
+                inicio = max(0.0, float(escena.get("start", 0.0)))
+            except (TypeError, ValueError):
+                inicio = 0.0
+            try:
+                volumen = (volumen_base if escena.get("music_volume") is None
+                           else max(0.0, float(escena["music_volume"])))
+            except (TypeError, ValueError):
+                volumen = volumen_base
+            if nombre.lower() in {"", "none", "no", "ninguna", "ninguno", "silencio"}:
+                cambios.append((inicio, None, volumen, str(escena.get("script_scene", "?"))))
+                continue
+            ruta = _resolver_musica_nombre(nombre)
+            if ruta is None:
+                raise FileNotFoundError(
+                    f"[MUSICA] Escena {escena.get('script_scene', '?')}: no existe {nombre!r} en musica/"
+                )
+            cambios.append((inicio, ruta, volumen, str(escena.get("script_scene", "?"))))
+
+    cambios.sort(key=lambda item: item[0])
+    efectivos = []
+    for cambio in cambios:
+        if efectivos and abs(efectivos[-1][0] - cambio[0]) < 1e-6:
+            efectivos[-1] = cambio
+        elif not efectivos or cambio[1] != efectivos[-1][1] or cambio[2] != efectivos[-1][2]:
+            efectivos.append(cambio)
+
+    segmentos = []
+    for indice, (inicio, ruta, volumen, escena) in enumerate(efectivos):
+        fin = efectivos[indice + 1][0] if indice + 1 < len(efectivos) else float(duracion)
+        if ruta is not None and fin - inicio > 0.02:
+            segmentos.append({"path": ruta, "start": inicio, "duration": fin - inicio,
+                              "volume": volumen, "scene": escena})
+    return segmentos
 
 
 def _resolver_imagen_final(config):
@@ -691,14 +750,7 @@ def _render_final(
     duracion,
     config
 ):
-    musica = _resolver_musica(config)
-
-    volumen_musica = float(
-        config.get(
-            "volumen_musica",
-            0.10
-        )
-    )
+    musicas = _leer_musica_storyboard(ruta_video, config, duracion)
 
     volumen_efectos = float(
         config.get(
@@ -720,16 +772,13 @@ def _render_final(
     ]
 
     indice_siguiente = 2
-    indice_musica = None
+    indices_musica = []
 
-    if musica:
-        indice_musica = indice_siguiente
+    for musica in musicas:
+        indice = indice_siguiente
         indice_siguiente += 1
-
-        comando += [
-            "-stream_loop", "-1",
-            "-i", musica,
-        ]
+        comando += ["-stream_loop", "-1", "-i", musica["path"]]
+        indices_musica.append((indice, musica))
 
     indices_efectos = []
 
@@ -771,24 +820,22 @@ def _render_final(
 
     pistas_audio = ["[1:a]"]
 
-    if musica:
-        fade_inicio = max(
-            0.0,
-            duracion - 2.0
-        )
-
+    for numero, (indice, musica) in enumerate(indices_musica, start=1):
+        duracion_segmento = float(musica["duration"])
+        fundido = min(0.35, duracion_segmento / 2.0)
+        salida_fundido = max(0.0, duracion_segmento - fundido)
+        delay_ms = max(0, round(float(musica["start"]) * 1000.0))
+        label = f"music{numero}"
         filtros.append(
-            f"[{indice_musica}:a]"
-            f"volume={volumen_musica},"
-            f"afade=t=out:"
-            f"st={fade_inicio:.3f}:"
-            "d=2"
-            "[music]"
+            f"[{indice}:a]atrim=duration={duracion_segmento:.3f},asetpts=PTS-STARTPTS,"
+            f"volume={float(musica['volume']):.4f},"
+            f"afade=t=in:st=0:d={fundido:.3f},"
+            f"afade=t=out:st={salida_fundido:.3f}:d={fundido:.3f},"
+            f"adelay={delay_ms}:all=1[{label}]"
         )
-
-        pistas_audio.append(
-            "[music]"
-        )
+        pistas_audio.append(f"[{label}]")
+        print(f"[MUSICA] {musica['path'].name} @ {musica['start']:.2f}s "
+              f"dur={duracion_segmento:.2f}s vol={float(musica['volume']):.2f}")
 
     for numero, (
         indice,

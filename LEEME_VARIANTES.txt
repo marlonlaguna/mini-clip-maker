@@ -1,0 +1,28 @@
+VARIANTES VISUALES DE CLOSEUP
+==============================
+
+1. Copia las carpetas y archivos de este paquete sobre la raíz de Mini Clip Maker.
+
+2. No cambia ningún guion previo. VARIANTE es opcional.
+
+3. Uso desde el guion:
+
+   [ESCENA 3 | FONDO=hospital_escuela | CAMARA=closeup | OBJETIVO=KEVIN | VARIANTE=hospital]
+
+4. Convención automática de archivos dentro de la carpeta del character:
+
+   idle_closeup_hospital@1024x1024.png
+   speak_front_closeup_hospital@1024x1024.png
+
+   También se pueden usar otros nombres de variante:
+
+   idle_closeup_golpeado@1024x1024.png
+   speak_front_closeup_golpeado@1024x1024.png
+   idle_closeup_policia@1024x1024.png
+   speak_front_closeup_policia@1024x1024.png
+
+5. VARIANTE sólo se usa en PLANO=face/personaje o CAMARA=closeup. Si falta
+   uno de sus PNG, Mini Clip Maker conserva el closeup normal y muestra un
+   aviso, sin detener el render.
+
+6. Para diálogos consistentes, crea siempre ambos archivos: idle y speak_front.

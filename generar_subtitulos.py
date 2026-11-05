@@ -1,216 +1,142 @@
+"""Subtitulos ASS basados en el texto exacto y el timeline de Qwen.
+
+No transcribe audio ni requiere Whisper. La sincronizacion por palabra es
+ESTIMADA a partir de la duracion del bloque y su actividad vocal, no es
+alineacion forzada fonetica. El guion controla [SUBTITULOS_KARAOKE] si/no.
+"""
+from __future__ import annotations
+
 import json
+import math
+import re
 from pathlib import Path
-
-
-# =========================
-# CONFIGURACION
-# =========================
-
-MODELO_WHISPER = "small"
-IDIOMA = "es"
 
 FUENTE = "Arial"
 TAMANO_FUENTE = 64
-
 MARGIN_V = 180
-
 PLAY_RES_X = 1080
 PLAY_RES_Y = 1920
+PALABRAS_POR_GRUPO = 5
+AMARILLO_ASS = "&H0000FFFF&"  # BGR: amarillo
+BLANCO_ASS = "&H00FFFFFF&"
 
-
-# =========================
-# UTILIDADES
-# =========================
 
 def formatear_tiempo_ass(segundos: float) -> str:
-    """
-    Convierte segundos a formato ASS:
-    H:MM:SS.cc
-    """
-
-    horas = int(segundos // 3600)
-    minutos = int((segundos % 3600) // 60)
-
-    segundos_restantes = segundos % 60
-
-    segundos_enteros = int(segundos_restantes)
-
-    centesimas = int(
-        (segundos_restantes - segundos_enteros) * 100
-    )
-
-    return (
-        f"{horas}:"
-        f"{minutos:02d}:"
-        f"{segundos_enteros:02d}."
-        f"{centesimas:02d}"
-    )
+    # Centésimas redondeadas: evita marcas de tiempo que retroceden.
+    cent = max(0, round(float(segundos) * 100))
+    horas, resto = divmod(cent, 360000)
+    minutos, resto = divmod(resto, 6000)
+    seg, cs = divmod(resto, 100)
+    return f"{horas}:{minutos:02d}:{seg:02d}.{cs:02d}"
 
 
 def limpiar_texto(texto: str) -> str:
-    """
-    Limpia caracteres problemáticos para ASS.
-    """
-
-    texto = texto.strip()
-
-    texto = texto.replace("{", "")
-    texto = texto.replace("}", "")
-    texto = texto.replace("\n", " ")
-
-    return texto
+    # Los caracteres especiales ASS no deben interpretarse como comandos.
+    texto = re.sub(r"\s+", " ", str(texto)).strip()
+    return texto.replace("{", "(").replace("}", ")").replace("\\", "／")
 
 
-# =========================
-# GENERAR SUBTITULOS
-# =========================
+def _leer_json(ruta: Path, requerido=False):
+    if not ruta.is_file():
+        if requerido:
+            raise FileNotFoundError(
+                f"[SUBTITULOS] Falta {ruta}. Se necesita el timeline de Qwen; "
+                "no se volvera a usar Whisper como alternativa."
+            )
+        return {}
+    return json.loads(ruta.read_text(encoding="utf-8-sig"))
 
-def generar_subtitulos(
-    ruta_audio: str | Path,
-    ruta_subtitulos: str | Path,
-    modelo: str = MODELO_WHISPER
-) -> Path:
 
-    print("")
-    print("========================================")
-    print("[SUBTITULOS] INICIANDO GENERACION")
-    print("========================================")
+def _config_karaoke(ruta_audio: Path) -> bool:
+    config = _leer_json(ruta_audio.parent / "config.json")
+    valor = config.get("subtitulos_karaoke", False)
+    if isinstance(valor, bool):
+        return valor
+    return str(valor).strip().casefold() in {"si", "sí", "s", "yes", "true", "1"}
 
-    ruta_audio = Path(ruta_audio)
-    ruta_subtitulos = Path(ruta_subtitulos)
 
-    print(
-        f"[SUBTITULOS] Audio: "
-        f"{ruta_audio}"
-    )
+def _grupos(palabras: list[str]):
+    """Grupos de 3-5 palabras, procurando terminar en puntuacion."""
+    resultado = []
+    i = 0
+    while i < len(palabras):
+        restantes = len(palabras) - i
+        if restantes <= PALABRAS_POR_GRUPO:
+            resultado.append(palabras[i:])
+            break
+        n = PALABRAS_POR_GRUPO
+        # Respetar punto, coma o cierre interrogativo cuando sea posible.
+        for k in range(3, PALABRAS_POR_GRUPO + 1):
+            if re.search(r"[.!?;:,¡¿…]$", palabras[i + k - 1]):
+                n = k
+                break
+        if restantes - n in (1, 2):
+            n = max(3, restantes - 3)
+        resultado.append(palabras[i:i + n])
+        i += n
+    return resultado
 
-    print(
-        f"[SUBTITULOS] Salida: "
-        f"{ruta_subtitulos}"
-    )
 
-    print(
-        f"[SUBTITULOS] Modelo Whisper: "
-        f"{modelo}"
-    )
+def _peso(palabra: str) -> float:
+    # Heuristica de duracion (no reconocimiento ni alineacion fonetica).
+    letras = re.sub(r"[^\wáéíóúüñÁÉÍÓÚÜÑ]", "", palabra, flags=re.UNICODE)
+    return max(1.0, len(letras) ** 0.70)
 
-    # =========================
-    # VALIDACIONES
-    # =========================
 
-    if not ruta_audio.exists():
-        raise FileNotFoundError(
-            f"[SUBTITULOS] ERROR: "
-            f"No existe el audio: {ruta_audio}"
-        )
-
-    if ruta_audio.stat().st_size == 0:
-        raise ValueError(
-            "[SUBTITULOS] ERROR: "
-            "El archivo de audio está vacío."
-        )
-
-    ruta_subtitulos.parent.mkdir(
-        parents=True,
-        exist_ok=True
-    )
-
-    timeline_path = ruta_audio.with_suffix(".timeline.json")
-    timeline = json.loads(timeline_path.read_text(encoding="utf-8")) if timeline_path.is_file() else None
-    intentional_silence = timeline is not None and not timeline.get("blocks")
-    segmentos = []
-    if intentional_silence:
-        print("[SUBTITULOS] Guion sin diálogo: ASS vacío; se conservan las escenas y sus silencios.")
-    else:
-        # =========================
-        # CARGAR WHISPER
-        # =========================
-
-        print("")
-        print(
-            "[SUBTITULOS] Cargando Whisper en CPU..."
-        )
-
+def _intervalos_validos(bloque: dict, inicio: float, fin: float):
+    intervalos = []
+    for valor in bloque.get("speech_intervals", []):
+        if not isinstance(valor, (list, tuple)) or len(valor) < 2:
+            continue
         try:
-
-            from faster_whisper import WhisperModel
-
-            whisper = WhisperModel(
-                modelo,
-                device="cpu",
-                compute_type="int8"
-            )
-
-        except Exception as e:
-
-            print("")
-            print(
-                "[SUBTITULOS] ERROR cargando Whisper."
-            )
-
-            print(
-                f"[SUBTITULOS] Detalle: {e}"
-            )
-
-            raise
-
-        print(
-            "[SUBTITULOS] Modelo cargado correctamente."
-        )
-
-        # =========================
-        # TRANSCRIBIR
-        # =========================
-
-        print("")
-        print(
-            "[SUBTITULOS] Analizando audio..."
-        )
-
-        try:
-
-            segmentos, info = whisper.transcribe(
-                str(ruta_audio),
-                language=IDIOMA,
-                beam_size=5,
-                vad_filter=True
-            )
-
-            segmentos = list(segmentos)
-
-        except Exception as e:
-
-            print("")
-            print(
-                "[SUBTITULOS] ERROR transcribiendo audio."
-            )
-
-            print(
-                f"[SUBTITULOS] Detalle: {e}"
-            )
-
-            raise
-
-        if not segmentos:
-            raise RuntimeError(
-                "[SUBTITULOS] Whisper no detectó texto."
-            )
-
-        print(
-            f"[SUBTITULOS] Segmentos detectados: "
-            f"{len(segmentos)}"
-        )
+            a = max(inicio, float(valor[0]))
+            b = min(fin, float(valor[1]))
+        except (TypeError, ValueError):
+            continue
+        if b > a:
+            intervalos.append((a, b))
+    intervalos.sort()
+    unidos = []
+    for a, b in intervalos:
+        if unidos and a <= unidos[-1][1]:
+            unidos[-1] = (unidos[-1][0], max(b, unidos[-1][1]))
+        else:
+            unidos.append((a, b))
+    return unidos or [(inicio, fin)]
 
 
-    # =========================
-    # CABECERA ASS
-    # =========================
+def _tiempo_en_voz(intervalos, fraccion: float):
+    total = sum(b - a for a, b in intervalos)
+    pendiente = min(1.0, max(0.0, fraccion)) * total
+    for a, b in intervalos:
+        dur = b - a
+        if pendiente <= dur:
+            return a + pendiente
+        pendiente -= dur
+    return intervalos[-1][1]
 
-    cabecera = f"""[Script Info]
+
+def _marcas_palabras(bloque: dict, palabras: list[str], inicio: float, fin: float):
+    intervalos = _intervalos_validos(bloque, inicio, fin)
+    pesos = [_peso(p) for p in palabras]
+    total = sum(pesos)
+    acumulado = 0.0
+    marcas = []
+    for peso in pesos:
+        a = _tiempo_en_voz(intervalos, acumulado / total)
+        acumulado += peso
+        b = _tiempo_en_voz(intervalos, acumulado / total)
+        marcas.append((a, b))
+    return marcas
+
+
+def _cabecera():
+    return f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {PLAY_RES_X}
 PlayResY: {PLAY_RES_Y}
 ScaledBorderAndShadow: yes
+WrapStyle: 2
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
@@ -220,165 +146,79 @@ Style: TikTok,{FUENTE},{TAMANO_FUENTE},&H00FFFFFF,&H0000FFFF,&H00000000,&H640000
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
 
-    # =========================
-    # CREAR EVENTOS
-    # =========================
 
-    eventos = []
-    segmentos_timeline = []
+def _evento(inicio: float, fin: float, texto: str) -> str | None:
+    # Evitar eventos de duracion cero, que FFmpeg/libass puede ignorar.
+    if fin - inicio < 0.015:
+        return None
+    return (f"Dialogue: 0,{formatear_tiempo_ass(inicio)},"
+            f"{formatear_tiempo_ass(fin)},TikTok,,0,0,0,,{texto}")
 
-    print("")
-    print(
-        "[SUBTITULOS] Generando líneas..."
-    )
 
-    for indice, segmento in enumerate(
-        segmentos,
-        start=1
-    ):
+def generar_subtitulos(ruta_audio: str | Path, ruta_subtitulos: str | Path,
+                        modelo=None, karaoke=None) -> Path:
+    """Genera ASS y segmentos.json desde audio.timeline.json.
 
-        inicio = formatear_tiempo_ass(
-            segmento.start
-        )
-
-        fin = formatear_tiempo_ass(
-            segmento.end
-        )
-
-        texto = limpiar_texto(
-            segmento.text
-        )
-
+    'modelo' se acepta por compatibilidad con llamadas antiguas, pero se ignora.
+    """
+    ruta_audio = Path(ruta_audio)
+    ruta_subtitulos = Path(ruta_subtitulos)
+    if not ruta_audio.is_file() or ruta_audio.stat().st_size == 0:
+        raise FileNotFoundError(f"[SUBTITULOS] No existe audio valido: {ruta_audio}")
+    timeline = _leer_json(ruta_audio.with_suffix(".timeline.json"), requerido=True)
+    bloques = timeline.get("blocks")
+    if not isinstance(bloques, list):
+        raise ValueError("[SUBTITULOS] Timeline invalido: falta la lista 'blocks'.")
+    activo = _config_karaoke(ruta_audio) if karaoke is None else bool(karaoke)
+    eventos, segmentos = [], []
+    for bloque in bloques:
+        texto = limpiar_texto(bloque.get("text", ""))
         if not texto:
             continue
-
-        segmentos_timeline.append(
-            {
-                "start": float(segmento.start),
-                "end": float(segmento.end),
-                "text": texto,
-            }
-        )
-
-        print(
-            f"[SUBTITULOS] "
-            f"{indice:03d} | "
-            f"{segmento.start:.2f}s -> "
-            f"{segmento.end:.2f}s | "
-            f"{texto}"
-        )
-
-        linea = (
-            f"Dialogue: 0,"
-            f"{inicio},"
-            f"{fin},"
-            f"TikTok,,0,0,0,,"
-            f"{texto}"
-        )
-
-        eventos.append(
-            linea
-        )
-
-    if not eventos and not intentional_silence:
-        raise RuntimeError(
-            "[SUBTITULOS] ERROR: "
-            "No se generaron eventos de subtítulos."
-        )
-
-    # =========================
-    # GUARDAR ASS
-    # =========================
-
-    print("")
-    print(
-        "[SUBTITULOS] Guardando archivo ASS..."
-    )
-
-    try:
-
-        contenido = (
-            cabecera
-            + "\n"
-            + "\n".join(eventos)
-            + "\n"
-        )
-
-        ruta_subtitulos.write_text(
-            contenido,
-            encoding="utf-8"
-        )
-
-    except Exception as e:
-
-        print("")
-        print(
-            "[SUBTITULOS] ERROR guardando archivo."
-        )
-
-        print(
-            f"[SUBTITULOS] Detalle: {e}"
-        )
-
-        raise
-
-    # =========================
-    # GUARDAR TIMELINE WHISPER
-    # =========================
-
-    ruta_segmentos = (
-        ruta_subtitulos.parent
-        / "segmentos.json"
-    )
-
-    try:
-
-        ruta_segmentos.write_text(
-            json.dumps(
-                segmentos_timeline,
-                indent=2,
-                ensure_ascii=False
-            ),
-            encoding="utf-8"
-        )
-
-    except Exception as e:
-
-        print("")
-        print(
-            "[SUBTITULOS] ERROR guardando "
-            "segmentos.json."
-        )
-        print(
-            f"[SUBTITULOS] Detalle: {e}"
-        )
-        raise
-
-    print(
-        f"[SUBTITULOS] Timeline Whisper: "
-        f"{ruta_segmentos}"
-    )
-
-    # =========================
-    # RESULTADO
-    # =========================
-
-    print("")
-    print("========================================")
-    print("[SUBTITULOS] GENERACION COMPLETADA")
-    print("========================================")
-
-    print(
-        f"[SUBTITULOS] Archivo: "
-        f"{ruta_subtitulos}"
-    )
-
-    print(
-        f"[SUBTITULOS] Líneas generadas: "
-        f"{len(eventos)}"
-    )
-
-    print("========================================")
-    print("")
-
+        inicio, fin = float(bloque["start"]), float(bloque["end"])
+        if not math.isfinite(inicio) or not math.isfinite(fin) or fin <= inicio:
+            raise ValueError(f"[SUBTITULOS] Tiempos invalidos en bloque: {texto[:40]}")
+        palabras = texto.split()
+        marcas = _marcas_palabras(bloque, palabras, inicio, fin)
+        offset = 0
+        for grupo in _grupos(palabras):
+            n = len(grupo)
+            primer = marcas[offset][0]
+            ultimo = marcas[offset + n - 1][1]
+            # Mantener grupo visible durante las pausas internas del bloque.
+            if offset + n < len(marcas):
+                ultimo = max(ultimo, marcas[offset + n][0])
+            else:
+                ultimo = fin
+            grupo_texto = " ".join(grupo)
+            segmentos.append({"start": round(primer, 4), "end": round(ultimo, 4),
+                              "text": grupo_texto})
+            if activo:
+                # Una linea completa por estado. Solo la palabra actual amarilla.
+                for j in range(n):
+                    a = marcas[offset + j][0]
+                    b = (marcas[offset + j + 1][0] if j + 1 < n else ultimo)
+                    partes = []
+                    for k, palabra in enumerate(grupo):
+                        if k == j:
+                            partes.append(r"{\c" + AMARILLO_ASS + "}" + palabra +
+                                          r"{\c" + BLANCO_ASS + "}")
+                        else:
+                            partes.append(palabra)
+                    evento = _evento(a, b, " ".join(partes))
+                    if evento:
+                        eventos.append(evento)
+            else:
+                evento = _evento(primer, ultimo, grupo_texto)
+                if evento:
+                    eventos.append(evento)
+            offset += n
+    ruta_subtitulos.parent.mkdir(parents=True, exist_ok=True)
+    ruta_subtitulos.write_text(_cabecera() + "\n".join(eventos) + "\n", encoding="utf-8")
+    ruta_segmentos = ruta_subtitulos.parent / "segmentos.json"
+    ruta_segmentos.write_text(json.dumps(segmentos, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"[SUBTITULOS] Whisper eliminado; texto original del timeline Qwen.")
+    print(f"[SUBTITULOS] Karaoke: {'SI (estimado)' if activo else 'NO'}")
+    print(f"[SUBTITULOS] {len(segmentos)} grupos; {len(eventos)} eventos ASS.")
+    print(f"[SUBTITULOS] ASS: {ruta_subtitulos}; segmentos: {ruta_segmentos}")
     return ruta_subtitulos
