@@ -4,9 +4,9 @@ import json
 import unicodedata
 import subprocess
 import inspect
+import os
 from pathlib import Path
 
-from generar_guion import generar_guion
 from generar_audio import generar_audio
 from generar_subtitulos import generar_subtitulos
 from generar_imagenes import generar_imagenes
@@ -594,82 +594,12 @@ def _llamar_generar_subtitulos(
     )
 
 
-def _generar_guion_prompt(
-    titulo: str,
-    prompt: str,
-    duracion: int
-) -> str:
-
-    intentos = [
-
-        lambda: generar_guion(
-            titulo=titulo,
-            prompt=prompt,
-            duracion_segundos=duracion
-        ),
-
-        lambda: generar_guion(
-            prompt=prompt,
-            duracion_segundos=duracion
-        ),
-
-        lambda: generar_guion(
-            prompt,
-            duracion
-        ),
-
-        lambda: generar_guion(
-            titulo,
-            prompt,
-            duracion
-        ),
-    ]
-
-    ultimo_error = None
-
-    for intento in intentos:
-
-        try:
-
-            resultado = intento()
-
-            if isinstance(
-                resultado,
-                str
-            ):
-
-                return resultado.strip()
-
-            if isinstance(
-                resultado,
-                dict
-            ):
-
-                for clave in (
-                    "guion",
-                    "text",
-                    "texto",
-                    "content"
-                ):
-
-                    if clave in resultado:
-
-                        return str(
-                            resultado[clave]
-                        ).strip()
-
-        except TypeError as exc:
-
-            ultimo_error = exc
-
-            continue
-
+def _generar_guion_prompt(*args, **kwargs):
     raise RuntimeError(
-        "No pude llamar a "
-        "generar_guion() con "
-        f"la firma actual: "
-        f"{ultimo_error}"
+        "El modo --prompt está desactivado: Mini Clip Maker funciona desde "
+        "archivos [GUION] sin la API de OpenAI. Usa --guion."
     )
+
 
 
 def resolver_archivo_guion(
@@ -889,6 +819,54 @@ def crear_clip(
         / "video.mp4"
     )
 
+    # Validar CAST antes de invertir tiempo en sintetizar voces.
+    if config["modo_video"] in {"stick", "mixed"}:
+        from guion_escenas import parse_cast
+        from stick_engine.assets import AssetLibrary
+
+        reparto = config.get("cast") or config.get("personajes") or {}
+        cast_validado = parse_cast(reparto, AssetLibrary())
+        if not cast_validado:
+            raise ValueError(
+                "[CAST] vacío: declara personajes en el guion, "
+                "por ejemplo ANA = humanoids/ana"
+            )
+        print(f"[MAIN] CAST validado: {cast_validado}")
+        from guion_escenas import preparar_guion_visual
+        guion, _ = preparar_guion_visual(
+            guion, cast_validado, AssetLibrary(),
+            list(listar_efectos_sonido()) if config.get("usar_efectos_sonido", True) else [],
+            max_efectos=config.get("max_efectos_sonido", 8),
+            modo_video=config["modo_video"],
+            porcentaje_minimo_stick=config.get("porcentaje_minimo_stick", 70),
+        )
+
+    # Validar también los prompts del modo image ANTES de generar audio.
+    if config["modo_video"] == "image":
+        from guion_escenas import parse_scenes
+        escenas_imagen = parse_scenes(guion)
+        if not escenas_imagen:
+            raise ValueError("[IMAGENES] MODO_VIDEO=image requiere escenas explícitas")
+        for escena in escenas_imagen:
+            if not escena["fields"].get("PROMPT", "").strip():
+                raise ValueError(
+                    f"[IMAGENES] Escena {escena['id']}: falta PROMPT=..."
+                )
+        print(f"[MAIN] Imágenes: {len(escenas_imagen)} escenas con PROMPT validado")
+
+    ruta_audio_timeline = ruta_audio.with_suffix(".timeline.json")
+    guion_anterior = (
+        ruta_guion.read_text(encoding="utf-8-sig").strip()
+        if ruta_guion.is_file() else None
+    )
+    reutilizar_audio = (
+        os.environ.get("MCM_REUTILIZAR_AUDIO", "").strip().lower()
+        in {"1", "si", "sí", "true", "yes"}
+        and guion_anterior == guion.strip()
+        and ruta_audio.is_file()
+        and ruta_audio_timeline.is_file()
+    )
+
     ruta_guion.write_text(
         guion.strip(),
         encoding="utf-8"
@@ -909,14 +887,14 @@ def crear_clip(
         f"{config['modo_video'].upper()}"
     )
 
-    print(
-        "[MAIN] Generando audio..."
-    )
-
-    _llamar_generar_audio(
-        ruta_guion=ruta_guion,
-        ruta_audio=ruta_audio
-    )
+    if reutilizar_audio:
+        print("[MAIN] Reutilizando audio.wav y audio.timeline.json existentes.")
+    else:
+        print("[MAIN] Generando audio...")
+        _llamar_generar_audio(
+            ruta_guion=ruta_guion,
+            ruta_audio=ruta_audio
+        )
 
     duracion_real = (
         obtener_duracion_audio(
@@ -971,6 +949,22 @@ def crear_clip(
 
             segmentos_subtitulos = None
 
+    audio_timeline = None
+    if config["modo_video"] in {"stick", "mixed"}:
+        if ruta_audio_timeline.is_file():
+            audio_timeline = json.loads(
+                ruta_audio_timeline.read_text(encoding="utf-8-sig")
+            )
+            if not isinstance(audio_timeline, dict):
+                raise ValueError("[MAIN] audio.timeline.json debe ser un objeto JSON")
+            print(
+                f"[MAIN] Timeline Qwen: "
+                f"{len(audio_timeline.get('scenes', []))} escenas, "
+                f"{len(audio_timeline.get('blocks', []))} intervenciones."
+            )
+        else:
+            print("[MAIN] AVISO: falta audio.timeline.json; el motor estimará los tiempos.")
+
     efectos_sonido = listar_efectos_sonido()
 
     if config.get("usar_efectos_sonido", True):
@@ -1002,12 +996,15 @@ def crear_clip(
         clips_stick = (
             generar_stick_scenes(
 
-                # El worker Qwen recibe solo las escenas, pero el motor
-                # STICK necesita tambien la cabecera [CAST].
-                guion=(
-                    "[CAST]\n" + config["cast"].strip() + "\n\n[GUION]\n" + guion
-                    if config.get("cast", "").strip() else guion
+                # El guion solo contiene escenas; CAST se envía aparte.
+                guion=guion,
+
+                personajes_config=(
+                    config.get("cast") or config.get("personajes") or {}
                 ),
+
+                # No confundir los 315 grupos karaoke con las 29 escenas.
+                audio_timeline=audio_timeline,
 
                 duracion_segundos=(
                     duracion_real

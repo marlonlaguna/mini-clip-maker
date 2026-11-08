@@ -1,6 +1,5 @@
-
 [TITULO]
-Call Center Job Interview - Advanced English in the Past
+60 Essential English Words B1-B2 - Listen, Repeat and Learn
 
 [MODO_VIDEO]
 stick
@@ -9,7 +8,7 @@ stick
 100
 
 [PERMITIR_FONDOS_AUTOMATICOS]
-si
+no
 
 [RESOLUCION]
 1080x1920
@@ -18,10 +17,10 @@ si
 si
 
 [MUSICA]
-soft_corporate.mp3
+none
 
 [VOLUMEN_MUSICA]
-0.055
+0.00
 
 [USAR_EFECTOS_SONIDO]
 no
@@ -32,118 +31,434 @@ JHON = humanoids/jhon_young_man
 
 [GUION]
 
-[ESCENA 001 | FONDO=office_lobby | CAMARA=normal]
-[ANA | ACCION=speak_front | VOZ=Vivian]
-Good morning, John. I'm Ana Martinez, the customer experience supervisor. Thanks for coming in. Did you have any trouble finding the building? The traffic had been particularly bad earlier, and a few candidates arrived later than they had expected.
+[ESCENA 001 | FONDO=classroom | CAMARA=normal]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.3]
+Welcome! Today you will learn sixty useful English words. Listen to each word and its Spanish meaning three times. At the end, enjoy a short story in English using all sixty words.
+[TEXTO | CONTENIDO=60 ENGLISH WORDS | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=76 | COLOR=#FFDA6B | FONDO=#152B49DD | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=B1 - B2  /  LISTEN AND REPEAT | X=0.50 | Y=0.22 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#152B49DD | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
 
-[ESCENA 002 | FONDO=office_lobby | CAMARA=closeup | OBJETIVO=JHON]
-[JHON | ACCION=speak_front_closeup | VOZ=Ryan]
-Good morning, Ana. It's a pleasure to meet you. Actually, I had left home a little earlier because I knew the roads could get busy. I got here about fifteen minutes ago, so I had enough time to check in and review my notes.
+[ESCENA 002 | FONDO=classroom | CAMARA=normal]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.45]
+Achieve. Lograr o alcanzar. Achieve. Lograr o alcanzar. Achieve. Lograr o alcanzar.
+[TEXTO | CONTENIDO=ACHIEVE | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Lograr o alcanzar | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
 
-[ESCENA 003 | FONDO=interview_room | CAMARA=normal]
-[ANA | ACCION=speak_front | VOZ=Vivian]
-Excellent. Please, have a seat. Before we start, I'd like this to feel like a conversation rather than an interrogation. I looked through your resume yesterday. You spent almost three years supporting customers for a telecommunications company. Could you walk me through what you did there?
+[ESCENA 003 | FONDO=office | CAMARA=normal]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.45]
+Acknowledge. Reconocer o admitir. Acknowledge. Reconocer o admitir. Acknowledge. Reconocer o admitir.
+[TEXTO | CONTENIDO=ACKNOWLEDGE | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Reconocer o admitir | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
 
-[ESCENA 004 | FONDO=interview_room | CAMARA=closeup | OBJETIVO=JHON]
-[JHON | ACCION=speak_front_closeup | VOZ=Ryan]
-Of course. I started as a frontline agent handling billing questions, service interruptions, and account changes for customers in the United States. After about a year, I was promoted to senior agent. By then, I had already learned how to handle escalations, document complicated cases, and support newer colleagues during busy shifts.
+[ESCENA 004 | FONDO=classroom | CAMARA=normal]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.45]
+Afford. Poder permitirse o pagar. Afford. Poder permitirse o pagar. Afford. Poder permitirse o pagar.
+[TEXTO | CONTENIDO=AFFORD | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Poder permitirse o pagar | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
 
-[ESCENA 005 | FONDO=interview_room | CAMARA=closeup | OBJETIVO=ANA]
-[ANA | ACCION=speak_front_closeup | VOZ=Vivian]
-What made you leave that position? I noticed there was a short gap between that job and your most recent role. I'm not concerned about the gap itself. I'd just like to understand what had happened and what you were looking for next.
+[ESCENA 005 | FONDO=office | CAMARA=normal]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.45]
+Assess. Evaluar. Assess. Evaluar. Assess. Evaluar.
+[TEXTO | CONTENIDO=ASSESS | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Evaluar | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
 
-[ESCENA 006 | FONDO=interview_room | CAMARA=normal]
-[JHON | ACCION=speak_front | VOZ=Ryan]
-The company had lost a major client, and our department was restructured. Several teams were reduced, including mine. I had been considering a move into a more technical support environment anyway, so I used the next few months to improve my English and complete online courses in customer service systems. After that, I joined a smaller support team on a temporary contract.
+[ESCENA 006 | FONDO=classroom | CAMARA=normal]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.45]
+Assume. Suponer. Assume. Suponer. Assume. Suponer.
+[TEXTO | CONTENIDO=ASSUME | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Suponer | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
 
-[ESCENA 007 | FONDO=call_center_floor | CAMARA=panoramica]
-[ANA | ACCION=speak_front | VOZ=Vivian]
-That makes sense. Let me ask about performance. At your previous company, what targets were you expected to meet? We track customer satisfaction, quality scores, attendance, and average handling time. Sometimes those metrics pull in different directions, so I'm interested in how you balanced them.
+[ESCENA 007 | FONDO=office | CAMARA=normal]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.45]
+Avoid. Evitar. Avoid. Evitar. Avoid. Evitar.
+[TEXTO | CONTENIDO=AVOID | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Evitar | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
 
-[ESCENA 008 | FONDO=call_center_floor | CAMARA=closeup | OBJETIVO=JHON]
-[JHON | ACCION=speak_front_closeup | VOZ=Ryan]
-Our satisfaction target was eighty-five percent, and the quality target was ninety percent. During my last six months, I consistently exceeded both. My handling time had initially been higher than the team's average because I spent too long explaining every detail. Once my supervisor had pointed that out, I learned to be clearer without rushing customers.
+[ESCENA 008 | FONDO=classroom | CAMARA=normal]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.45]
+Claim. Afirmar o reclamar. Claim. Afirmar o reclamar. Claim. Afirmar o reclamar.
+[TEXTO | CONTENIDO=CLAIM | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Afirmar o reclamar | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
 
-[ESCENA 009 | FONDO=call_center_floor | CAMARA=closeup | OBJETIVO=ANA]
-[ANA | ACCION=speak_front_closeup | VOZ=Vivian]
-Can you give me a specific example of a difficult customer? I'd like to hear what the problem was, what you did, and how the situation ended. It doesn't have to be a perfect success story. In fact, I'm often more interested in what people learned when things went wrong.
+[ESCENA 009 | FONDO=office | CAMARA=normal]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.45]
+Cope. Afrontar o sobrellevar. Cope. Afrontar o sobrellevar. Cope. Afrontar o sobrellevar.
+[TEXTO | CONTENIDO=COPE | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Afrontar o sobrellevar | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
 
-[ESCENA 010 | FONDO=call_center_floor | CAMARA=normal]
-[JHON | ACCION=speak_front | VOZ=Ryan]
-One evening, a customer called because his internet had been disconnected just before an important work presentation. He was furious. He said he had already spoken to two agents and neither had solved the issue. While he was explaining, I checked the account and discovered that a payment had been applied to the wrong service number.
+[ESCENA 010 | FONDO=classroom | CAMARA=normal]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.45]
+Deny. Negar. Deny. Negar. Deny. Negar.
+[TEXTO | CONTENIDO=DENY | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Negar | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
 
-[ESCENA 011 | FONDO=call_center_floor | CAMARA=closeup | OBJETIVO=ANA]
-[ANA | ACCION=speak_front_closeup | VOZ=Vivian]
-That sounds stressful, especially because he had already lost confidence in the company. What did you say to him? And how did you avoid making a promise you might not have been able to keep?
+[ESCENA 011 | FONDO=office | CAMARA=normal]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.45]
+Deserve. Merecer. Deserve. Merecer. Deserve. Merecer.
+[TEXTO | CONTENIDO=DESERVE | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Merecer | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
 
-[ESCENA 012 | FONDO=call_center_floor | CAMARA=closeup | OBJETIVO=JHON]
-[JHON | ACCION=speak_front_closeup | VOZ=Ryan]
-First, I acknowledged that we'd let him down. I didn't interrupt or blame the previous agents. I explained what I had found and told him I would contact billing while he remained on the line. I couldn't guarantee an immediate reconnection, so I gave him an honest estimate and kept updating him. The service was restored before the call ended.
+[ESCENA 012 | FONDO=classroom | CAMARA=normal]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.45]
+Encourage. Animar o fomentar. Encourage. Animar o fomentar. Encourage. Animar o fomentar.
+[TEXTO | CONTENIDO=ENCOURAGE | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Animar o fomentar | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
 
-[ESCENA 013 | FONDO=training_room | CAMARA=normal]
-[ANA | ACCION=speak_front | VOZ=Vivian]
-Good. You took ownership without pretending you controlled everything. Now, tell me about a mistake you made. Everyone makes them, particularly when they're learning new systems. What matters is whether you recognized the problem and changed your approach afterward.
+[ESCENA 013 | FONDO=office | CAMARA=normal]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.45]
+Establish. Establecer. Establish. Establecer. Establish. Establecer.
+[TEXTO | CONTENIDO=ESTABLISH | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Establecer | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
 
-[ESCENA 014 | FONDO=training_room | CAMARA=closeup | OBJETIVO=JHON]
-[JHON | ACCION=speak_front_closeup | VOZ=Ryan]
-Early in my career, I misunderstood a customer's request and changed the wrong feature on her account. I had assumed I knew what she wanted instead of confirming it. She called back, understandably upset. I corrected the change, documented the incident, and apologized. Since then, I've always repeated the requested action before submitting anything that affects an account.
+[ESCENA 014 | FONDO=classroom | CAMARA=normal]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.45]
+Handle. Manejar o gestionar. Handle. Manejar o gestionar. Handle. Manejar o gestionar.
+[TEXTO | CONTENIDO=HANDLE | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Manejar o gestionar | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
 
-[ESCENA 015 | FONDO=training_room | CAMARA=closeup | OBJETIVO=ANA]
-[ANA | ACCION=speak_front_closeup | VOZ=Vivian]
-I appreciate that answer. Let's talk about feedback. Have you ever disagreed with a team leader's evaluation? For example, suppose a quality analyst marked down a call even though you believed you had followed the procedure. How would you have handled that?
+[ESCENA 015 | FONDO=office | CAMARA=normal]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.45]
+Involve. Implicar o involucrar. Involve. Implicar o involucrar. Involve. Implicar o involucrar.
+[TEXTO | CONTENIDO=INVOLVE | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Implicar o involucrar | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
 
-[ESCENA 016 | FONDO=training_room | CAMARA=normal]
-[JHON | ACCION=speak_front | VOZ=Ryan]
-That actually happened. A call was marked down because I hadn't read a required disclosure word for word. I thought my explanation had covered the same information, but the policy required exact wording. I asked for a coaching session, listened to the recording, and realized the analyst was right. Afterward, I created a checklist, and my compliance scores improved.
+[ESCENA 016 | FONDO=classroom | CAMARA=normal]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.45]
+Overcome. Superar. Overcome. Superar. Overcome. Superar.
+[TEXTO | CONTENIDO=OVERCOME | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Superar | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
 
-[ESCENA 017 | FONDO=operations_room | CAMARA=normal]
-[ANA | ACCION=speak_front | VOZ=Vivian]
-Imagine our systems went down during a busy shift. Customers had been waiting for several minutes, and your supervisor couldn't tell you when access would return. What would you do while the outage continued? I'm looking for judgment, not a technical fix you wouldn't be authorized to perform.
+[ESCENA 017 | FONDO=office | CAMARA=normal]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.45]
+Prevent. Prevenir o impedir. Prevent. Prevenir o impedir. Prevent. Prevenir o impedir.
+[TEXTO | CONTENIDO=PREVENT | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Prevenir o impedir | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
 
-[ESCENA 018 | FONDO=operations_room | CAMARA=closeup | OBJETIVO=JHON]
-[JHON | ACCION=speak_front_closeup | VOZ=Ryan]
-I'd follow the outage procedure, verify the approved message, and avoid inventing a restoration time. I'd explain the limitation calmly and record whatever information the backup process allowed. If a customer had an urgent safety-related issue, I'd follow the escalation protocol. At my last job, we experienced something similar, and regular updates helped reduce repeat calls.
+[ESCENA 018 | FONDO=classroom | CAMARA=normal]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.45]
+Realize. Darse cuenta. Realize. Darse cuenta. Realize. Darse cuenta.
+[TEXTO | CONTENIDO=REALIZE | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Darse cuenta | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
 
-[ESCENA 019 | FONDO=operations_room | CAMARA=closeup | OBJETIVO=ANA]
-[ANA | ACCION=speak_front_closeup | VOZ=Vivian]
-Let's switch to privacy. Have you ever had someone ask for information they weren't authorized to receive? Our agents sometimes deal with relatives or coworkers who sound convincing, but we can't disclose account details without proper verification.
+[ESCENA 019 | FONDO=office | CAMARA=normal]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.45]
+Require. Requerir o necesitar. Require. Requerir o necesitar. Require. Requerir o necesitar.
+[TEXTO | CONTENIDO=REQUIRE | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Requerir o necesitar | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
 
-[ESCENA 020 | FONDO=operations_room | CAMARA=normal]
-[JHON | ACCION=speak_front | VOZ=Ryan]
-Yes. A caller once claimed to be the account holder's manager and insisted that he needed access immediately. He knew the customer's name and address, but he couldn't pass verification. I politely explained that I couldn't share account information. He became irritated, yet I stayed consistent and offered the approved alternatives. My supervisor later confirmed I'd followed the correct procedure.
+[ESCENA 020 | FONDO=classroom | CAMARA=normal]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.45]
+Struggle. Luchar o tener dificultades. Struggle. Luchar o tener dificultades. Struggle. Luchar o tener dificultades.
+[TEXTO | CONTENIDO=STRUGGLE | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Luchar o tener dificultades | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
 
-[ESCENA 021 | FONDO=interview_room | CAMARA=normal]
-[ANA | ACCION=speak_front | VOZ=Vivian]
-That's reassuring. Now, our campaign supports customers across different time zones. Some shifts include evenings and weekends, especially during seasonal peaks. In your previous roles, how did you manage a changing schedule, and what did you do when the workload became overwhelming?
+[ESCENA 021 | FONDO=office | CAMARA=normal]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.45]
+Warn. Advertir. Warn. Advertir. Warn. Advertir.
+[TEXTO | CONTENIDO=WARN | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Advertir | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
 
-[ESCENA 022 | FONDO=interview_room | CAMARA=closeup | OBJETIVO=JHON]
-[JHON | ACCION=speak_front_closeup | VOZ=Ryan]
-I worked rotating shifts for nearly two years, so I'm familiar with that routine. During peak periods, I'd prioritize the issue in front of me rather than worry about the entire queue. I also used short breaks to reset. There were days when I'd handled back-to-back calls for hours, but I still made sure my notes were accurate.
+[ESCENA 022 | FONDO=classroom | CAMARA=normal]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.45]
+Approach. Enfoque o manera de abordar algo. Approach. Enfoque o manera de abordar algo. Approach. Enfoque o manera de abordar algo.
+[TEXTO | CONTENIDO=APPROACH | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Enfoque o manera de abordar algo | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
 
-[ESCENA 023 | FONDO=interview_room | CAMARA=closeup | OBJETIVO=ANA]
-[ANA | ACCION=speak_front_closeup | VOZ=Vivian]
-Before we finish, I'd like to know why this particular position appealed to you. You've worked in both customer service and technical support. What would you like to be doing a year from now if you joined our team?
+[ESCENA 023 | FONDO=office | CAMARA=normal]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.45]
+Attitude. Actitud. Attitude. Actitud. Attitude. Actitud.
+[TEXTO | CONTENIDO=ATTITUDE | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Actitud | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
 
-[ESCENA 024 | FONDO=interview_room | CAMARA=closeup | OBJETIVO=JHON]
-[JHON | ACCION=speak_front_closeup | VOZ=Ryan]
-I applied because your team seems to invest in training rather than expecting agents to figure everything out alone. In my last position, I enjoyed helping new hires and solving issues that required patience. If I joined, I'd want to become a reliable senior agent first. Eventually, I'd be interested in quality assurance or coaching, provided I'd earned that opportunity.
+[ESCENA 024 | FONDO=classroom | CAMARA=normal]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.45]
+Awareness. Conciencia o conocimiento. Awareness. Conciencia o conocimiento. Awareness. Conciencia o conocimiento.
+[TEXTO | CONTENIDO=AWARENESS | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Conciencia o conocimiento | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
 
-[ESCENA 025 | FONDO=meeting_room | CAMARA=normal]
-[ANA | ACCION=speak_front | VOZ=Vivian]
-Thank you. That's a realistic goal. Do you have any questions for me? Candidates sometimes feel they should avoid difficult questions, but I think it's important that you understand the role before accepting an offer.
+[ESCENA 025 | FONDO=office | CAMARA=normal]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.45]
+Behaviour. Comportamiento. Behaviour. Comportamiento. Behaviour. Comportamiento.
+[TEXTO | CONTENIDO=BEHAVIOUR | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Comportamiento | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
 
-[ESCENA 026 | FONDO=meeting_room | CAMARA=closeup | OBJETIVO=JHON]
-[JHON | ACCION=speak_front_closeup | VOZ=Ryan]
-Yes, two questions, if that's all right. How was success measured during the first ninety days? And when new agents struggled, what kind of support did the team usually provide? At my previous company, the strongest agents weren't always the fastest learners, but they were the ones who received useful coaching.
+[ESCENA 026 | FONDO=classroom | CAMARA=normal]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.45]
+Benefit. Beneficio. Benefit. Beneficio. Benefit. Beneficio.
+[TEXTO | CONTENIDO=BENEFIT | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Beneficio | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
 
-[ESCENA 027 | FONDO=meeting_room | CAMARA=closeup | OBJETIVO=ANA]
-[ANA | ACCION=speak_front_closeup | VOZ=Vivian]
-Those are good questions. During training, we focus on attendance, knowledge checks, and communication. Once agents start taking calls, quality matters more than speed. New hires receive weekly coaching, and we review recorded calls together. We've found that people improve faster when feedback is specific and respectful. We should have an update on your application by Friday.
+[ESCENA 027 | FONDO=office | CAMARA=normal]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.45]
+Challenge. Reto o desafío. Challenge. Reto o desafío. Challenge. Reto o desafío.
+[TEXTO | CONTENIDO=CHALLENGE | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Reto o desafío | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
 
-[ESCENA 028 | FONDO=office_lobby | CAMARA=closeup | OBJETIVO=JHON]
-[JHON | ACCION=speak_front_closeup | VOZ=Ryan]
-Thank you, Ana. I appreciate how clearly you've explained the expectations. This conversation has helped me understand the role much better. Whatever happens, I'm glad we had the chance to speak. I look forward to hearing from you, and I hope you have a great rest of your day.
+[ESCENA 028 | FONDO=classroom | CAMARA=normal]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.45]
+Concern. Preocupación. Concern. Preocupación. Concern. Preocupación.
+[TEXTO | CONTENIDO=CONCERN | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Preocupación | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
 
-[ESCENA 029 | FONDO=office_lobby | CAMARA=closeup | OBJETIVO=ANA]
-[ANA | ACCION=speak_front_closeup | VOZ=Vivian]
-Thank you, John. It was a pleasure meeting you. Take care, and enjoy the rest of your day.
+[ESCENA 029 | FONDO=office | CAMARA=normal]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.45]
+Consequence. Consecuencia. Consequence. Consecuencia. Consequence. Consecuencia.
+[TEXTO | CONTENIDO=CONSEQUENCE | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Consecuencia | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA 030 | FONDO=classroom | CAMARA=normal]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.45]
+Drawback. Desventaja o inconveniente. Drawback. Desventaja o inconveniente. Drawback. Desventaja o inconveniente.
+[TEXTO | CONTENIDO=DRAWBACK | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Desventaja o inconveniente | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA 031 | FONDO=office | CAMARA=normal]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.45]
+Effort. Esfuerzo. Effort. Esfuerzo. Effort. Esfuerzo.
+[TEXTO | CONTENIDO=EFFORT | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Esfuerzo | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA 032 | FONDO=classroom | CAMARA=normal]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.45]
+Evidence. Pruebas o evidencia. Evidence. Pruebas o evidencia. Evidence. Pruebas o evidencia.
+[TEXTO | CONTENIDO=EVIDENCE | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Pruebas o evidencia | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA 033 | FONDO=office | CAMARA=normal]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.45]
+Feedback. Comentarios o retroalimentación. Feedback. Comentarios o retroalimentación. Feedback. Comentarios o retroalimentación.
+[TEXTO | CONTENIDO=FEEDBACK | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Comentarios o retroalimentación | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA 034 | FONDO=classroom | CAMARA=normal]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.45]
+Issue. Asunto o problema. Issue. Asunto o problema. Issue. Asunto o problema.
+[TEXTO | CONTENIDO=ISSUE | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Asunto o problema | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA 035 | FONDO=office | CAMARA=normal]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.45]
+Lack. Falta o carencia. Lack. Falta o carencia. Lack. Falta o carencia.
+[TEXTO | CONTENIDO=LACK | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Falta o carencia | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA 036 | FONDO=classroom | CAMARA=normal]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.45]
+Outcome. Resultado. Outcome. Resultado. Outcome. Resultado.
+[TEXTO | CONTENIDO=OUTCOME | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Resultado | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA 037 | FONDO=office | CAMARA=normal]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.45]
+Purpose. Propósito o finalidad. Purpose. Propósito o finalidad. Purpose. Propósito o finalidad.
+[TEXTO | CONTENIDO=PURPOSE | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Propósito o finalidad | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA 038 | FONDO=classroom | CAMARA=normal]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.45]
+Requirement. Requisito. Requirement. Requisito. Requirement. Requisito.
+[TEXTO | CONTENIDO=REQUIREMENT | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Requisito | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA 039 | FONDO=office | CAMARA=normal]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.45]
+Responsibility. Responsabilidad. Responsibility. Responsabilidad. Responsibility. Responsabilidad.
+[TEXTO | CONTENIDO=RESPONSIBILITY | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Responsabilidad | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA 040 | FONDO=classroom | CAMARA=normal]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.45]
+Shortage. Escasez. Shortage. Escasez. Shortage. Escasez.
+[TEXTO | CONTENIDO=SHORTAGE | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Escasez | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA 041 | FONDO=office | CAMARA=normal]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.45]
+Threat. Amenaza. Threat. Amenaza. Threat. Amenaza.
+[TEXTO | CONTENIDO=THREAT | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Amenaza | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA 042 | FONDO=classroom | CAMARA=normal]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.45]
+Accurate. Preciso o correcto. Accurate. Preciso o correcto. Accurate. Preciso o correcto.
+[TEXTO | CONTENIDO=ACCURATE | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Preciso o correcto | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA 043 | FONDO=office | CAMARA=normal]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.45]
+Affordable. Asequible o de precio accesible. Affordable. Asequible o de precio accesible. Affordable. Asequible o de precio accesible.
+[TEXTO | CONTENIDO=AFFORDABLE | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Asequible o de precio accesible | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA 044 | FONDO=classroom | CAMARA=normal]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.45]
+Aware. Consciente o enterado. Aware. Consciente o enterado. Aware. Consciente o enterado.
+[TEXTO | CONTENIDO=AWARE | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Consciente o enterado | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA 045 | FONDO=office | CAMARA=normal]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.45]
+Confident. Seguro de sí mismo. Confident. Seguro de sí mismo. Confident. Seguro de sí mismo.
+[TEXTO | CONTENIDO=CONFIDENT | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Seguro de sí mismo | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA 046 | FONDO=classroom | CAMARA=normal]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.45]
+Convenient. Práctico o conveniente. Convenient. Práctico o conveniente. Convenient. Práctico o conveniente.
+[TEXTO | CONTENIDO=CONVENIENT | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Práctico o conveniente | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA 047 | FONDO=office | CAMARA=normal]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.45]
+Current. Actual. Current. Actual. Current. Actual.
+[TEXTO | CONTENIDO=CURRENT | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Actual | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA 048 | FONDO=classroom | CAMARA=normal]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.45]
+Effective. Eficaz. Effective. Eficaz. Effective. Eficaz.
+[TEXTO | CONTENIDO=EFFECTIVE | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Eficaz | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA 049 | FONDO=office | CAMARA=normal]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.45]
+Efficient. Eficiente. Efficient. Eficiente. Efficient. Eficiente.
+[TEXTO | CONTENIDO=EFFICIENT | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Eficiente | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA 050 | FONDO=classroom | CAMARA=normal]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.45]
+Likely. Probable. Likely. Probable. Likely. Probable.
+[TEXTO | CONTENIDO=LIKELY | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Probable | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA 051 | FONDO=office | CAMARA=normal]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.45]
+Misleading. Engañoso. Misleading. Engañoso. Misleading. Engañoso.
+[TEXTO | CONTENIDO=MISLEADING | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Engañoso | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA 052 | FONDO=classroom | CAMARA=normal]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.45]
+Outstanding. Sobresaliente o excepcional. Outstanding. Sobresaliente o excepcional. Outstanding. Sobresaliente o excepcional.
+[TEXTO | CONTENIDO=OUTSTANDING | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Sobresaliente o excepcional | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA 053 | FONDO=office | CAMARA=normal]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.45]
+Reasonable. Razonable. Reasonable. Razonable. Reasonable. Razonable.
+[TEXTO | CONTENIDO=REASONABLE | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Razonable | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA 054 | FONDO=classroom | CAMARA=normal]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.45]
+Reliable. Confiable. Reliable. Confiable. Reliable. Confiable.
+[TEXTO | CONTENIDO=RELIABLE | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Confiable | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA 055 | FONDO=office | CAMARA=normal]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.45]
+Relevant. Pertinente o relevante. Relevant. Pertinente o relevante. Relevant. Pertinente o relevante.
+[TEXTO | CONTENIDO=RELEVANT | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Pertinente o relevante | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA 056 | FONDO=classroom | CAMARA=normal]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.45]
+Reluctant. Reacio o poco dispuesto. Reluctant. Reacio o poco dispuesto. Reluctant. Reacio o poco dispuesto.
+[TEXTO | CONTENIDO=RELUCTANT | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Reacio o poco dispuesto | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA 057 | FONDO=office | CAMARA=normal]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.45]
+Suitable. Adecuado o apropiado. Suitable. Adecuado o apropiado. Suitable. Adecuado o apropiado.
+[TEXTO | CONTENIDO=SUITABLE | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Adecuado o apropiado | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA 058 | FONDO=classroom | CAMARA=normal]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.45]
+Temporary. Temporal. Temporary. Temporal. Temporary. Temporal.
+[TEXTO | CONTENIDO=TEMPORARY | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Temporal | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA 059 | FONDO=office | CAMARA=normal]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.45]
+Thorough. Minucioso o exhaustivo. Thorough. Minucioso o exhaustivo. Thorough. Minucioso o exhaustivo.
+[TEXTO | CONTENIDO=THOROUGH | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Minucioso o exhaustivo | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA 060 | FONDO=classroom | CAMARA=normal]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.45]
+Unexpected. Inesperado. Unexpected. Inesperado. Unexpected. Inesperado.
+[TEXTO | CONTENIDO=UNEXPECTED | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Inesperado | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA 061 | FONDO=office | CAMARA=normal]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.45]
+Worthwhile. Que vale la pena. Worthwhile. Que vale la pena. Worthwhile. Que vale la pena.
+[TEXTO | CONTENIDO=WORTHWHILE | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=Que vale la pena | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA 062 | FONDO=classroom | CAMARA=normal]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.5]
+Great work! Now listen to a short story in English. Pay attention to how all sixty words are used in context.
+[TEXTO | CONTENIDO=STORY TIME | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+[TEXTO | CONTENIDO=A SECOND CHANCE | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=60 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA 063 | FONDO=office | CAMARA=normal]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.4]
+Ana and Jhon worked at a small community learning center. Its purpose was to help people achieve better opportunities. But a sudden shortage of funding became a serious threat. The current building was old, and the rent was no longer affordable. Ana knew they could not afford to ignore the issue.
+[TEXTO | CONTENIDO=A SECOND CHANCE | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=64 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA 064 | FONDO=office | CAMARA=normal]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.4]
+Their first challenge was to assess the situation. They needed accurate evidence before making a claim about the center's future. Jhon said, 'I want to warn everyone: a misleading report could have a serious consequence.' Ana agreed. They needed facts, not rumors.
+[TEXTO | CONTENIDO=A SECOND CHANCE | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=64 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA 065 | FONDO=classroom | CAMARA=normal]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.4]
+At first, Ana was reluctant to ask for help. She did not want people to assume that the team was failing. But Jhon reminded her that an honest attitude could establish trust. They had to acknowledge the problem rather than deny it.
+[TEXTO | CONTENIDO=A SECOND CHANCE | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=64 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA 066 | FONDO=office | CAMARA=normal]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.4]
+They decided to approach local businesses with a reasonable plan. Their approach was simple: offer free evening classes, share reliable progress reports, and explain the benefit to the community. The proposal would involve volunteers and require careful planning.
+[TEXTO | CONTENIDO=A SECOND CHANCE | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=64 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA 067 | FONDO=classroom | CAMARA=normal]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.4]
+The owners had one concern: the drawback of supporting a temporary program. They wanted a suitable location and an effective schedule. Ana explained that an efficient team could handle the work, even with a lack of equipment.
+[TEXTO | CONTENIDO=A SECOND CHANCE | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=64 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA 068 | FONDO=office | CAMARA=normal]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.4]
+The team had to cope with unexpected problems. One morning, the computers stopped working, and a broken door became a safety risk. They had to prevent accidents, avoid delays, and overcome their frustration. Nobody wanted to give up.
+[TEXTO | CONTENIDO=A SECOND CHANCE | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=64 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA 069 | FONDO=office | CAMARA=normal]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.4]
+Jhon was confident that they could succeed, but Ana was aware of the risk. She asked everyone to take responsibility for their tasks. Their behaviour during stressful days mattered just as much as their technical skills.
+[TEXTO | CONTENIDO=A SECOND CHANCE | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=64 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA 070 | FONDO=classroom | CAMARA=normal]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.4]
+The team collected feedback from students to improve the lessons. A thorough review showed that some instructions were confusing. They made each lesson more convenient and relevant, and the new system became easier to use.
+[TEXTO | CONTENIDO=A SECOND CHANCE | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=64 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA 071 | FONDO=classroom | CAMARA=normal]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.4]
+Some volunteers continued to struggle with the new tools. Ana tried to encourage them and remind them that progress takes effort. She believed that every student should receive the chance they deserve. The work was difficult, but worthwhile.
+[TEXTO | CONTENIDO=A SECOND CHANCE | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=64 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA 072 | FONDO=school | CAMARA=normal]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.4]
+A week before opening day, Ana began to realize how much they had learned. The biggest requirement was not money. It was awareness of the community's needs. Their goal was not to impress anyone with an outstanding building, but to offer practical help.
+[TEXTO | CONTENIDO=A SECOND CHANCE | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=64 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA 073 | FONDO=office | CAMARA=normal]
+[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.4]
+At the public meeting, one speaker tried to claim that the project would fail. He had no evidence. Ana did not deny the risks. She explained the likely outcome if they worked together, and she answered every question calmly.
+[TEXTO | CONTENIDO=A SECOND CHANCE | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=64 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+
+[ESCENA 074 | FONDO=classroom | CAMARA=normal]
+[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.4]
+The community voted to support the center. Local businesses offered supplies, and the team found an affordable office. The result was more than a new classroom. It was proof that a positive attitude, a clear purpose, and shared responsibility could turn a difficult challenge into a real opportunity.
+[TEXTO | CONTENIDO=A SECOND CHANCE | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=64 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
