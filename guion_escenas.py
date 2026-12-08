@@ -8,15 +8,21 @@ import copy
 import json
 import math
 import re
+from idiomas_audio import normalizar_idioma
 
 
 HEADER = re.compile(r"^\[(.*)\]\s*(.*)$")
 SCENE = re.compile(r"(?mi)^\[ESCENA(?:\s|\||\])")
 NARRATORS = {"narrador", "narrator", "narracion", "voz_en_off"}
-from stick_engine.text_overlay import validate_text_overlay
-SCENE_FIELDS = {"FONDO", "SFX", "DURACION", "PLANO", "CAMARA", "OBJETIVO", "VARIANTE", "TIPO", "PROMPT", "OBJETOS"}
+SCENE_FIELDS = {"FONDO", "SFX", "DURACION", "PLANO", "CAMARA", "OBJETIVO", "VARIANTE", "TIPO", "PROMPT", "OBJETOS", "MUSICA", "VOLUMEN_MUSICA"}
 ACTOR_FIELDS = {"ACCION", "MIRA", "POSICION", "EMOCION", "ESCALA", "X", "Y",
-                "MOVIMIENTO", "VELOCIDAD", "VOZ", "INSTRUCCION", "PAUSA"}
+                "MOVIMIENTO", "VELOCIDAD", "VOZ", "INSTRUCCION", "PAUSA", "IDIOMA"}
+
+
+def validate_text_overlay(fields):
+    # El worker de voz no necesita Pillow salvo que haya etiquetas de texto.
+    from stick_engine.text_overlay import validate_text_overlay as validate
+    return validate(fields)
 
 
 def number(value, label, minimum=0.0):
@@ -125,6 +131,8 @@ def parse_scenes(text):
                 unknown = set(fields) - ACTOR_FIELDS
                 if unknown:
                     raise ValueError(f"Campos de personaje desconocidos: {sorted(unknown)}")
+                if "IDIOMA" in fields:
+                    fields["IDIOMA"] = normalizar_idioma(fields["IDIOMA"])
                 entry = {"speaker": name, "fields": fields, "text": ""}
                 scene["entries"].append(entry)
             if match[2].strip():
@@ -169,7 +177,7 @@ def explicit_script(text, cast, assets):
                 raise ValueError(f"{speaker!r} no está en [CAST]. Declara su nombre y character.")
             speaker = candidates[0]
         fields = {}
-        for key, source in (("VOZ", "voice"), ("INSTRUCCION", "instruction"), ("PAUSA", "pause")):
+        for key, source in (("VOZ", "voice"), ("INSTRUCCION", "instruction"), ("PAUSA", "pause"), ("IDIOMA", "language")):
             if block.get(source):
                 fields[key] = block[source]
         entries = []
@@ -246,6 +254,10 @@ def validate_scenes(scenes, cast, assets, sounds=None, validate_resources=True, 
     for scene in scenes:
         fields = scene["fields"]
         scene_characters(scene, cast, assets)
+        for overlay in scene.get("texts", []):
+            validate_text_overlay(overlay)
+        if "VOLUMEN_MUSICA" in fields:
+            number(fields["VOLUMEN_MUSICA"], "VOLUMEN_MUSICA")
         if fields.get("TIPO", "stick").lower() not in {"stick", "illustration"}:
             raise ValueError("TIPO debe ser stick o illustration")
         objects = json.loads(fields.get("OBJETOS", "[]"))
@@ -276,6 +288,8 @@ def validate_scenes(scenes, cast, assets, sounds=None, validate_resources=True, 
         if variant and not is_portrait:
             raise ValueError(f"Escena {scene['id']}: VARIANTE requiere PLANO=face:personaje o CAMARA=closeup")
         for entry in scene["entries"]:
+            if "IDIOMA" in entry["fields"]:
+                normalizar_idioma(entry["fields"]["IDIOMA"])
             if "PAUSA" in entry["fields"]:
                 pause = number(entry["fields"]["PAUSA"], "PAUSA")
                 if pause > 10:
@@ -350,6 +364,34 @@ def preparar_guion_visual(guion, cast, assets, efectos_disponibles, max_efectos=
 
 
 
+def scene_timings(scenes, duration, timeline=None):
+    """Comparte los tiempos Qwen entre sprites e imágenes, sin usar karaoke."""
+    duration = number(duration, "Duración de audio", 0.001)
+    timings = (timeline or {}).get("scenes", [])
+    if not timings:
+        weights = [number(s["fields"].get("DURACION", max(1, sum(len(e["text"].split()) for e in s["entries"])) / 2.2),
+                          "DURACION", 0.001) for s in scenes]
+        total = sum(weights)
+        cursor, timings = 0.0, []
+        for scene, weight in zip(scenes, weights):
+            end = cursor + duration * weight / total
+            timings.append({"id": scene["id"], "start": cursor, "end": end})
+            cursor = end
+    times = {str(s["id"]): s for s in timings}
+    if len(times) != len(timings) or set(times) != {s["id"] for s in scenes}:
+        raise ValueError("La línea de tiempo del audio no coincide con las escenas")
+    cursor = 0.0
+    for scene in scenes:
+        timing = times[scene["id"]]
+        start, end = number(timing["start"], "Inicio de escena"), number(timing["end"], "Fin de escena")
+        if end <= start or abs(start - cursor) > 0.05:
+            raise ValueError("La línea de tiempo del audio tiene huecos, solapamientos o duraciones inválidas")
+        cursor = end
+    if abs(cursor - duration) > 0.05:
+        raise ValueError("La duración de la línea de tiempo no coincide con el audio")
+    return times
+
+
 def storyboard_from_script(guion, cast, assets, duration, width, height, fps, timeline=None,
                            sounds=None, max_sfx=8, modo_video="stick", minimum_stick=70):
     from stick_engine.animation import resolve_facings
@@ -357,17 +399,7 @@ def storyboard_from_script(guion, cast, assets, duration, width, height, fps, ti
     from stick_engine.camera import normalize_camera
     scenes = parse_scenes(guion)
     validate_scenes(scenes, cast, assets, sounds, max_sfx=max_sfx)
-    times = {str(s["id"]): s for s in (timeline or {}).get("scenes", [])}
-    if not times:
-        # Uso directo sin worker: respeta pesos/duraciones; main usa tiempos exactos.
-        weights = [float(s["fields"].get("DURACION", max(1, sum(len(e["text"].split()) for e in s["entries"])) / 2.2)) for s in scenes]
-        cursor = 0.0
-        for s, weight in zip(scenes, weights):
-            end = cursor + float(duration) * weight / sum(weights)
-            times[s["id"]] = {"start": cursor, "end": end}
-            cursor = end
-    if set(times) != {s["id"] for s in scenes}:
-        raise ValueError("La línea de tiempo del audio no coincide con las escenas")
+    times = scene_timings(scenes, duration, timeline)
     result = []
     for index, scene in enumerate(scenes, 1):
         fields, timing = scene["fields"], times[scene["id"]]
@@ -411,6 +443,9 @@ def storyboard_from_script(guion, cast, assets, duration, width, height, fps, ti
                        "shot": normalize_shot({"target": target, "character": name.strip()}),
                        "camera": camera,
                        "variant": visual_variant(fields.get("VARIANTE", "")) or None,
+                       "music": fields.get("MUSICA"),
+                       "music_volume": (number(fields["VOLUMEN_MUSICA"], "VOLUMEN_MUSICA")
+                                        if "VOLUMEN_MUSICA" in fields else None),
                        "narration": "\n".join(e["text"] for e in scene["entries"] if e["text"]),
                        "illustration_prompt": fields.get("PROMPT", ""),
                        "sound_effects": [{**s, "time": min(s["time"], max(0, count / fps - 0.05))} for s in parse_sfx(fields.get("SFX", ""))]})
@@ -428,4 +463,4 @@ def storyboard_from_script(guion, cast, assets, duration, width, height, fps, ti
             scene["scene_type"] = "stick"
     return {"storyboard": result, "cast": [{"id": n, "name": n, "type": a} for n, a in cast.items()],
             "sync_mode": "tts_timeline" if timeline else "duration", "audio_duration": float(duration),
-            "llm_provider": "openai", "batch_size": 0}
+            "llm_provider": "local", "batch_size": 0}

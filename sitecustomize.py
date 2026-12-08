@@ -22,7 +22,8 @@ class _VideoLoader(importlib.abc.Loader):
     def exec_module(self, module):
         self.loader.exec_module(module)
         original = getattr(module, "generar_video", None)
-        if not callable(original) or getattr(original, "_masterizacion_integrada", False):
+        if (not callable(original) or getattr(original, "_masterizacion_integrada", False)
+                or getattr(module, "MASTERIZACION_INTEGRADA", False)):
             return
 
         @functools.wraps(original)

@@ -6,6 +6,9 @@ import subprocess
 import inspect
 import os
 from pathlib import Path
+from contextvars import ContextVar
+from clip_logger import ClipRunLogger
+from idiomas_audio import IDIOMA_DEFAULT, TTS_LANGUAGE_VERSION, normalizar_idioma
 
 from generar_audio import generar_audio
 from generar_subtitulos import generar_subtitulos
@@ -32,6 +35,7 @@ SOUND_EFFECT_EXTENSIONS = {
 }
 
 MODO_VIDEO_DEFAULT = "image"
+_ACTIVE_CLIP_LOGGER = ContextVar("active_clip_logger", default=None)
 
 
 def slugify(texto: str) -> str:
@@ -137,6 +141,9 @@ def parsear_guion_configurado(
     texto: str
 ) -> dict:
 
+    texto = texto.lstrip("\ufeff")
+    # Compatibilidad con [GUION] seguido de diálogo en la misma línea.
+    texto = re.sub(r"(?mi)^([ \t]*\[GUION\])[ \t]+(?=\S)", r"\1\n", texto, count=1)
     # [GUION] contiene escenas, personajes y dialogos con sus propias
     # etiquetas [ESCENA ...] y [PERSONAJE | ACCION=...]. Por tanto,
     # NO debe procesarse con el parser de secciones globales.
@@ -157,9 +164,9 @@ def parsear_guion_configurado(
         )
 
     patron = re.compile(
-        r"(?ms)^\[([^\]]+)\]\s*\n"
+        r"(?ms)^[ \t]*\[([^\]\n]+)\][ \t]*\n"
         r"(.*?)"
-        r"(?=^\[[^\]]+\]\s*$|\Z)"
+        r"(?=^[ \t]*\[[^\]\n]+\][ \t]*$|\Z)"
     )
 
     secciones = {"GUION": cuerpo_guion}
@@ -409,6 +416,8 @@ def parsear_guion_configurado(
         "personajes": personajes,
         "cast": _valor_simple(secciones, "CAST", ""),
         "modo_video": modo_video,
+        "voz_qwen": _valor_simple(secciones, "VOZ_QWEN", "Ryan") or "Ryan",
+        "idioma": normalizar_idioma(_valor_simple(secciones, "IDIOMA", IDIOMA_DEFAULT)),
         "porcentaje_minimo_stick": porcentaje_minimo_stick,
         "permitir_fondos_automaticos": permitir_fondos_automaticos,
         "usar_efectos_sonido": usar_efectos_sonido,
@@ -474,6 +483,8 @@ def guardar_config(
         ),
 
         "cast": config.get("cast", ""),
+        "voz_qwen": config.get("voz_qwen", "Ryan"),
+        "idioma": normalizar_idioma(config.get("idioma")),
 
         "modo_video": config.get(
             "modo_video",
@@ -530,68 +541,33 @@ def guardar_config(
 
 def _llamar_generar_audio(
     ruta_guion: Path,
-    ruta_audio: Path
+    ruta_audio: Path,
+    voz_qwen: str = "Ryan",
+    idioma: str = IDIOMA_DEFAULT,
 ):
-
     try:
-
-        firma = inspect.signature(
-            generar_audio
-        )
-
-        params = firma.parameters
-
-        if (
-            "ruta_guion" in params
-            and
-            "ruta_audio" in params
-        ):
-
-            return generar_audio(
-                ruta_guion=ruta_guion,
-                ruta_audio=ruta_audio
-            )
-
-    except Exception:
-        pass
-
-    return generar_audio(
-        ruta_guion,
-        ruta_audio
-    )
+        params = inspect.signature(generar_audio).parameters
+    except (TypeError, ValueError):
+        params = {}
+    opciones = {"voz": voz_qwen} if "voz" in params else {}
+    if "idioma" in params:
+        opciones["idioma"] = normalizar_idioma(idioma)
+    if "ruta_guion" in params and "ruta_audio" in params:
+        return generar_audio(ruta_guion=ruta_guion, ruta_audio=ruta_audio, **opciones)
+    return generar_audio(ruta_guion, ruta_audio, **opciones)
 
 
 def _llamar_generar_subtitulos(
     ruta_audio: Path,
     ruta_subtitulos: Path
 ):
-
     try:
-
-        firma = inspect.signature(
-            generar_subtitulos
-        )
-
-        params = firma.parameters
-
-        if (
-            "ruta_audio" in params
-            and
-            "ruta_subtitulos" in params
-        ):
-
-            return generar_subtitulos(
-                ruta_audio=ruta_audio,
-                ruta_subtitulos=ruta_subtitulos
-            )
-
-    except Exception:
-        pass
-
-    return generar_subtitulos(
-        ruta_audio,
-        ruta_subtitulos
-    )
+        params = inspect.signature(generar_subtitulos).parameters
+    except (TypeError, ValueError):
+        params = {}
+    if "ruta_audio" in params and "ruta_subtitulos" in params:
+        return generar_subtitulos(ruta_audio=ruta_audio, ruta_subtitulos=ruta_subtitulos)
+    return generar_subtitulos(ruta_audio, ruta_subtitulos)
 
 
 def _generar_guion_prompt(*args, **kwargs):
@@ -633,7 +609,7 @@ def resolver_archivo_guion(
     )
 
 
-def crear_clip(
+def _crear_clip_sin_log(
     modo: str,
     titulo: str,
     contenido: str,
@@ -784,6 +760,14 @@ def crear_clip(
         exist_ok=True
     )
 
+    bitacora = _ACTIVE_CLIP_LOGGER.get()
+    if bitacora is None or bitacora.clip_dir.resolve() != ruta_clip.resolve():
+        if bitacora is not None:
+            bitacora.finish("relocated")
+        bitacora = ClipRunLogger(ruta_clip, title=config["titulo"], mode=modo,
+                                input_value=contenido, duration_target=duracion_prompt)
+        _ACTIVE_CLIP_LOGGER.set(bitacora)
+
     ruta_guion = (
         ruta_clip
         / "guion.txt"
@@ -819,22 +803,28 @@ def crear_clip(
         / "video.mp4"
     )
 
+    guion_original = guion
+    cambios = []
     # Validar CAST antes de invertir tiempo en sintetizar voces.
     if config["modo_video"] in {"stick", "mixed"}:
         from guion_escenas import parse_cast
         from stick_engine.assets import AssetLibrary
 
         reparto = config.get("cast") or config.get("personajes") or {}
-        cast_validado = parse_cast(reparto, AssetLibrary())
+        assets = AssetLibrary()
+        cast_validado = parse_cast(reparto, assets)
         if not cast_validado:
             raise ValueError(
                 "[CAST] vacío: declara personajes en el guion, "
                 "por ejemplo ANA = humanoids/ana"
             )
         print(f"[MAIN] CAST validado: {cast_validado}")
+        # El worker resuelve voces clonadas desde las rutas canónicas del cast.
+        config["cast"] = cast_validado
+        config["personajes"] = cast_validado
         from guion_escenas import preparar_guion_visual
-        guion, _ = preparar_guion_visual(
-            guion, cast_validado, AssetLibrary(),
+        guion, cambios = preparar_guion_visual(
+            guion, cast_validado, assets,
             list(listar_efectos_sonido()) if config.get("usar_efectos_sonido", True) else [],
             max_efectos=config.get("max_efectos_sonido", 8),
             modo_video=config["modo_video"],
@@ -859,10 +849,27 @@ def crear_clip(
         ruta_guion.read_text(encoding="utf-8-sig").strip()
         if ruta_guion.is_file() else None
     )
+    config_anterior = {}
+    timeline_anterior = {}
+    if ruta_config.is_file():
+        try:
+            config_anterior = json.loads(ruta_config.read_text(encoding="utf-8-sig"))
+        except (OSError, ValueError):
+            pass
+    if ruta_audio_timeline.is_file():
+        try:
+            timeline_anterior = json.loads(ruta_audio_timeline.read_text(encoding="utf-8-sig"))
+        except (OSError, ValueError):
+            pass
     reutilizar_audio = (
         os.environ.get("MCM_REUTILIZAR_AUDIO", "").strip().lower()
         in {"1", "si", "sí", "true", "yes"}
         and guion_anterior == guion.strip()
+        and isinstance(config_anterior, dict)
+        and all(config_anterior.get(k) == config.get(k) for k in ("cast", "personajes", "voz_qwen", "idioma"))
+        and isinstance(timeline_anterior, dict)
+        and timeline_anterior.get("tts_language_version") == TTS_LANGUAGE_VERSION
+        and timeline_anterior.get("default_language") == config.get("idioma", IDIOMA_DEFAULT)
         and ruta_audio.is_file()
         and ruta_audio_timeline.is_file()
     )
@@ -871,6 +878,10 @@ def crear_clip(
         guion.strip(),
         encoding="utf-8"
     )
+    ruta_clip.joinpath("guion_original.txt").write_text(guion_original, encoding="utf-8")
+    ruta_clip.joinpath("guion_adaptado.txt").write_text("[GUION]\n" + guion, encoding="utf-8")
+    ruta_clip.joinpath("cambios_recursos.json").write_text(
+        json.dumps(cambios, ensure_ascii=False, indent=2), encoding="utf-8")
 
     guardar_config(
         config,
@@ -891,9 +902,12 @@ def crear_clip(
         print("[MAIN] Reutilizando audio.wav y audio.timeline.json existentes.")
     else:
         print("[MAIN] Generando audio...")
+        ruta_audio_timeline.unlink(missing_ok=True)
         _llamar_generar_audio(
             ruta_guion=ruta_guion,
-            ruta_audio=ruta_audio
+            ruta_audio=ruta_audio,
+            voz_qwen=config.get("voz_qwen", "Ryan"),
+            idioma=config.get("idioma", IDIOMA_DEFAULT),
         )
 
     duracion_real = (
@@ -950,20 +964,14 @@ def crear_clip(
             segmentos_subtitulos = None
 
     audio_timeline = None
-    if config["modo_video"] in {"stick", "mixed"}:
-        if ruta_audio_timeline.is_file():
-            audio_timeline = json.loads(
-                ruta_audio_timeline.read_text(encoding="utf-8-sig")
-            )
-            if not isinstance(audio_timeline, dict):
-                raise ValueError("[MAIN] audio.timeline.json debe ser un objeto JSON")
-            print(
-                f"[MAIN] Timeline Qwen: "
-                f"{len(audio_timeline.get('scenes', []))} escenas, "
-                f"{len(audio_timeline.get('blocks', []))} intervenciones."
-            )
-        else:
-            print("[MAIN] AVISO: falta audio.timeline.json; el motor estimará los tiempos.")
+    if ruta_audio_timeline.is_file():
+        audio_timeline = json.loads(ruta_audio_timeline.read_text(encoding="utf-8-sig"))
+        if not isinstance(audio_timeline, dict):
+            raise ValueError("[MAIN] audio.timeline.json debe ser un objeto JSON")
+        print(f"[MAIN] Timeline Qwen: {len(audio_timeline.get('scenes', []))} escenas, "
+              f"{len(audio_timeline.get('blocks', []))} intervenciones.")
+    else:
+        print("[MAIN] AVISO: falta audio.timeline.json; el motor estimará los tiempos.")
 
     efectos_sonido = listar_efectos_sonido()
 
@@ -1090,6 +1098,10 @@ def crear_clip(
             "imágenes..."
         )
 
+        # Si se cambió el modo con el mismo título, el mezclador no debe
+        # recuperar SFX ni música de un storyboard de sprites anterior.
+        ruta_clip.joinpath("stick_storyboard.json").unlink(missing_ok=True)
+
         carpeta_imagenes.mkdir(
             parents=True,
             exist_ok=True
@@ -1110,7 +1122,8 @@ def crear_clip(
 
             ruta_config=(
                 ruta_config
-            )
+            ),
+            audio_timeline=audio_timeline,
         )
 
     print(
@@ -1164,6 +1177,39 @@ def crear_clip(
     return ruta_video
 
 
+def crear_clip(modo: str, titulo: str, contenido: str, duracion_prompt=None):
+    """Conserva log.json al terminar y también cuando falla la producción."""
+    token = _ACTIVE_CLIP_LOGGER.set(None)
+    bitacora = None
+    try:
+        titulo_log = titulo.strip() or Path(str(contenido)).stem or "clip"
+        bitacora = ClipRunLogger(CLIPS_DIR / slugify(titulo_log), title=titulo_log,
+                                mode=modo, input_value=contenido,
+                                duration_target=duracion_prompt)
+        _ACTIVE_CLIP_LOGGER.set(bitacora)
+        resultado = _crear_clip_sin_log(modo, titulo, contenido, duracion_prompt)
+    except BaseException as exc:
+        bitacora = _ACTIVE_CLIP_LOGGER.get()
+        if bitacora is not None:
+            try:
+                bitacora.finish("failed", error=exc)
+                print(f"[LOG] Fallo registrado: {bitacora.path.resolve()}")
+            except Exception as log_exc:
+                print(f"[LOG] No pude guardar log.json: {log_exc}")
+        raise
+    else:
+        bitacora = _ACTIVE_CLIP_LOGGER.get()
+        if bitacora is not None:
+            try:
+                bitacora.finish("completed")
+                print(f"[LOG] Registro guardado: {bitacora.path.resolve()}")
+            except Exception as log_exc:
+                print(f"[LOG] No pude guardar log.json: {log_exc}")
+        return resultado
+    finally:
+        _ACTIVE_CLIP_LOGGER.reset(token)
+
+
 def mostrar_uso():
 
     print("")
@@ -1198,18 +1244,7 @@ def mostrar_uso():
 
     print("")
 
-    print(
-        "Generar guion "
-        "desde prompt:"
-    )
-
-    print(
-        '  py -3.12 main.py '
-        '--prompt '
-        '"Titulo" '
-        '"Prompt..." '
-        '60'
-    )
+    print("El modo --prompt está desactivado; escribe el guion en un archivo.")
 
     print("")
 
@@ -1230,6 +1265,10 @@ def main():
     )
 
     try:
+
+        if comando in {"--help", "-h"}:
+            mostrar_uso()
+            return
 
         if comando == "--guion":
 

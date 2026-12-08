@@ -1,0 +1,8 @@
+# Solo para ejecutar las pruebas; los modelos Qwen no se descargan.
+numpy
+Pillow
+requests
+soundfile
+pytest
+moderngl
+glcontext

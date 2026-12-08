@@ -5,6 +5,7 @@ import json
 import wave
 from guion_audio import parsear_bloques_audio
 from guion_escenas import number
+from idiomas_audio import TTS_LANGUAGE_VERSION, idioma_del_clip
 
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -27,11 +28,13 @@ def generar_audio(
     ruta_guion: str | Path,
     ruta_audio: str | Path,
     voz: str = VOZ_QWEN_DEFAULT,
+    idioma: str | None = None,
 ) -> Path:
     """Genera siempre con Qwen3-TTS usando el entorno .venv-qwen."""
     ruta_guion = Path(ruta_guion).resolve()
     ruta_audio = Path(ruta_audio).resolve()
     voz = str(voz or VOZ_QWEN_DEFAULT).strip()
+    idioma = idioma_del_clip(ruta_guion, idioma)
     python_qwen = _python_qwen()
     worker = BASE_DIR / "generar_audio_qwen.py"
 
@@ -55,6 +58,7 @@ def generar_audio(
             output.setframerate(rate)
             output.writeframes(bytes(cursor * 2))
         timeline = {"schema_version": 1, "speech_activity_version": 1, "sample_rate": rate, "duration": cursor / rate, "scenes": scenes, "blocks": []}
+        timeline.update(tts_language_version=TTS_LANGUAGE_VERSION, default_language=idioma)
         ruta_audio.with_suffix(".timeline.json").write_text(json.dumps(timeline, indent=2), encoding="utf-8")
         print(f"[AUDIO] Escenas sin diálogo: {cursor / rate:.2f}s; no se carga el motor de voz.")
         return ruta_audio
@@ -70,6 +74,7 @@ def generar_audio(
     ruta_audio.parent.mkdir(parents=True, exist_ok=True)
     print("[AUDIO] Motor: Qwen3-TTS")
     print(f"[AUDIO] Voz: {voz}")
+    print(f"[AUDIO] Idioma predeterminado: {idioma}; IDIOMA por intervención tiene prioridad.")
     print(f"[AUDIO] Guion: {ruta_guion}")
     print(f"[AUDIO] Salida: {ruta_audio}")
 
@@ -80,6 +85,7 @@ def generar_audio(
             str(ruta_guion),
             str(ruta_audio),
             voz,
+            idioma,
         ],
         check=True,
     )

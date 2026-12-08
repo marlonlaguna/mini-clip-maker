@@ -4,10 +4,11 @@ from __future__ import annotations
 
 import re
 from guion_escenas import SCENE, parse_scenes, serialize_scenes
+from idiomas_audio import normalizar_idioma
 
 
 _AUDIO_HEADER = re.compile(r"^\[(?P<header>[^\]\n]*\|[^\]\n]*)\]\s*(?P<inline>.*)$")
-_FIELD = re.compile(r"^\s*(VOZ|INSTRUCCION|PAUSA)\s*=\s*(.*?)\s*$", re.IGNORECASE)
+_FIELD = re.compile(r"^\s*(VOZ|INSTRUCCION|PAUSA|IDIOMA)\s*=\s*(.*?)\s*$", re.IGNORECASE)
 
 
 def _header_parts(line: str):
@@ -31,6 +32,7 @@ def _header_parts(line: str):
         "voice": fields.get("VOZ", ""),
         "instruction": fields.get("INSTRUCCION", ""),
         "pause": fields.get("PAUSA", ""),
+        "language": normalizar_idioma(fields["IDIOMA"]) if "IDIOMA" in fields else "",
         "inline": match.group("inline").strip(),
     }
 
@@ -47,6 +49,7 @@ def parsear_bloques_audio(texto: str) -> list[dict[str, str]]:
                     "speaker": entry["speaker"], "text": entry["text"],
                     "voice": fields.get("VOZ", ""), "instruction": fields.get("INSTRUCCION", ""),
                     "pause": fields.get("PAUSA", ""), "scene": scene["id"],
+                    "language": fields.get("IDIOMA", ""),
                     "scene_duration": scene["fields"].get("DURACION", ""),
                 })
         return result
@@ -125,6 +128,8 @@ def formatear_guion_audio(texto: str, voz_default: str = "Ryan") -> str:
         partes.append(f"VOZ={voz}")
         instruccion = bloque.get("instruction", "").strip()
         pausa = bloque.get("pause", "").strip()
+        if bloque.get("language"):
+            partes.append(f"IDIOMA={normalizar_idioma(bloque['language'])}")
         if instruccion:
             partes.append(f"INSTRUCCION={instruccion}")
         if pausa:

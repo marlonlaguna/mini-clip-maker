@@ -18,7 +18,7 @@ from pathlib import Path
 
 import requests
 
-from guion_escenas import SCENE, parse_scenes
+from guion_escenas import SCENE, parse_scenes, scene_timings
 
 SD_API_BASE = os.environ.get("MCM_SD_API_URL", "http://127.0.0.1:7860").rstrip("/")
 SD_API_URL = f"{SD_API_BASE}/sdapi/v1/txt2img"
@@ -99,15 +99,18 @@ def generar_storyboard(guion: str, cantidad: int, config: dict) -> list[dict]:
     if cantidad <= 0:
         raise ValueError("[IMAGENES] La cantidad de imágenes debe ser positiva")
     storyboard = []
-    for i in range(cantidad):
-        escena = escenas[min(len(escenas) - 1, i * len(escenas) // cantidad)]
+    # Una imagen por escena explícita: el cálculo duración/7 podía omitir
+    # escenas completas o repetir prompts de escenas anteriores.
+    for i, escena in enumerate(escenas):
         storyboard.append({
             "scene": i + 1,
+            "script_scene": escena["id"],
+            "image": f"{i + 1:03d}.png",
             "shot": escena["fields"].get("PLANO", "cinematic shot"),
             "description": f"Escena {escena['id']}",
             "prompt": escena["fields"]["PROMPT"].strip(),
         })
-    print(f"[IMAGENES] Storyboard local: {len(escenas)} escenas, {cantidad} imágenes")
+    print(f"[IMAGENES] Storyboard local: {len(escenas)} escenas, {len(storyboard)} imágenes")
     return storyboard
 
 
@@ -171,6 +174,7 @@ def generar_imagen(
 
 def generar_imagenes(
     ruta_guion, duracion_segundos, carpeta_imagenes, ruta_config=None,
+    audio_timeline=None,
 ):
     carpeta_imagenes = Path(carpeta_imagenes)
     carpeta_imagenes.mkdir(parents=True, exist_ok=True)
@@ -179,6 +183,11 @@ def generar_imagenes(
     cantidad = calcular_cantidad_imagenes(duracion_segundos)
     width, height = calcular_resolucion_sd(config["resolucion"])
     storyboard = generar_storyboard(guion, cantidad, config)
+    tiempos = scene_timings(parse_scenes(guion), duracion_segundos, audio_timeline)
+    for escena in storyboard:
+        timing = tiempos[escena["script_scene"]]
+        escena.update(start=float(timing["start"]), end=float(timing["end"]))
+    cantidad = len(storyboard)
     registros = []
     for escena in storyboard:
         seed_base = config.get("seed")
@@ -196,7 +205,7 @@ def generar_imagenes(
     for escena in storyboard:
         numero = escena["scene"]
         generar_imagen(
-            escena, carpeta_imagenes / f"{numero:03d}.png",
+            escena, carpeta_imagenes / escena["image"],
             numero, cantidad, config, width, height,
         )
     print(f"[IMAGENES] {cantidad} imágenes generadas en {(time.time()-inicio)/60:.2f} min")

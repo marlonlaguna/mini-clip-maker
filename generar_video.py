@@ -22,6 +22,7 @@ SOUND_EFFECT_EXTENSIONS = {
 }
 
 FPS = 30
+MASTERIZACION_INTEGRADA = True
 
 
 def _ejecutar(comando):
@@ -102,6 +103,33 @@ def _escape_ass_path(path: Path) -> str:
     texto = texto.replace(":", r"\:")
     texto = texto.replace("'", r"\'")
     return texto
+
+
+def _montaje_imagenes(carpeta_imagenes, duracion):
+    """El manifiesto excluye imágenes viejas y conserva los tiempos Qwen."""
+    carpeta = Path(carpeta_imagenes)
+    manifest = carpeta.parent / "storyboard.json"
+    if manifest.is_file():
+        escenas = json.loads(manifest.read_text(encoding="utf-8-sig"))
+        if isinstance(escenas, list) and escenas and all("image" in s for s in escenas):
+            imagenes, frames, cursor = [], [], 0.0
+            for escena in escenas:
+                nombre = escena["image"]
+                imagen = carpeta / nombre
+                if Path(nombre).name != nombre or not imagen.is_file():
+                    raise FileNotFoundError(f"[VIDEO] Imagen del storyboard no encontrada: {nombre}")
+                start, end = float(escena["start"]), float(escena["end"])
+                if (not math.isfinite(start) or not math.isfinite(end)
+                        or end <= start or abs(start - cursor) > 0.05):
+                    raise ValueError("[VIDEO] Tiempos de imágenes inválidos")
+                imagenes.append(imagen)
+                frames.append(max(1, round(end * FPS) - round(start * FPS)))
+                cursor = end
+            if abs(cursor - duracion) > 0.05:
+                raise ValueError("[VIDEO] El storyboard de imágenes no coincide con el audio")
+            return imagenes, frames
+    # Compatibilidad con montajes anteriores sin tiempos por escena.
+    return _imagenes(carpeta), None
 
 
 def _filtro_imagen(
@@ -197,7 +225,8 @@ def _crear_clips_desde_imagenes(
     duracion_audio,
     ancho,
     alto,
-    carpeta_temp
+    carpeta_temp,
+    frames_por_imagen=None,
 ):
     total_frames = math.ceil(
         duracion_audio * FPS
@@ -225,7 +254,7 @@ def _crear_clips_desde_imagenes(
     clips = []
 
     for indice, imagen in enumerate(imagenes):
-        frames = base + (
+        frames = frames_por_imagen[indice] if frames_por_imagen is not None else base + (
             1 if indice < resto else 0
         )
 
@@ -1028,9 +1057,7 @@ def generar_video(
             )
 
         elif modo_video == "image":
-            imagenes = _imagenes(
-                carpeta_imagenes
-            )
+            imagenes, frames_por_imagen = _montaje_imagenes(carpeta_imagenes, duracion)
 
             clips_visuales = (
                 _crear_clips_desde_imagenes(
@@ -1038,7 +1065,8 @@ def generar_video(
                     duracion_audio=duracion,
                     ancho=ancho,
                     alto=alto,
-                    carpeta_temp=temp
+                    carpeta_temp=temp,
+                    frames_por_imagen=frames_por_imagen,
                 )
             )
 

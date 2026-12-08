@@ -16,10 +16,11 @@ from guion_audio import parsear_bloques_audio
 from guion_escenas import parse_scenes
 from audio_timeline import assemble_audio
 from character_voices import cast_voices
+from idiomas_audio import IDIOMA_DEFAULT, idioma_del_clip, normalizar_idioma
 
 MODEL_ID = "Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice"
 BASE_MODEL_ID = "Qwen/Qwen3-TTS-12Hz-0.6B-Base"
-LANGUAGE = "Spanish"
+LANGUAGE = IDIOMA_DEFAULT
 MAX_CHARS_PER_CHUNK = 140
 MAX_NEW_TOKENS = 768
 MAX_RETRIES = 3
@@ -118,19 +119,21 @@ def asignar_voces_personajes(blocks, script_path: Path):
 
 
 def main() -> int:
-    if len(sys.argv) != 4:
-        print("Uso: generar_audio_qwen.py <guion.txt> <salida.wav> <voz>", file=sys.stderr)
+    if len(sys.argv) not in (4, 5):
+        print("Uso: generar_audio_qwen.py <guion.txt> <salida.wav> <voz> [idioma]", file=sys.stderr)
         return 2
     script_path, output_path = Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve()
     speaker = sys.argv[3].strip()
+    language_default = idioma_del_clip(script_path, sys.argv[4] if len(sys.argv) == 5 else None)
     blocks = parsear_bloques_audio(script_path.read_text(encoding="utf-8-sig"))
     blocks = asignar_voces_personajes(blocks, script_path)
     model = None
     active_model = None
     prompt_cache = {}
 
-    def synthesize(text, voice, instruction):
+    def synthesize(text, voice, instruction, *, language=LANGUAGE):
         nonlocal model, active_model
+        language = normalizar_idioma(language)
         import torch
         from qwen_tts import Qwen3TTSModel, VoiceClonePromptItem
         if not torch.cuda.is_available():
@@ -148,7 +151,7 @@ def main() -> int:
                 required_model, device_map="cuda:0", dtype=torch.float32,
                 attn_implementation="sdpa")
             active_model = required_model
-        print(f"[QWEN] Voz {voice}: {text[:70]}", flush=True)
+        print(f"[QWEN] Voz {voice} | idioma={language}: {text[:70]}", flush=True)
         if cloned:
             prompt_path = Path(voice[len("clone:"):]).resolve()
             if prompt_path not in prompt_cache:
@@ -163,7 +166,7 @@ def main() -> int:
                 print(f"[QWEN] Generando fragmento (intento {intento}/{MAX_RETRIES})...", flush=True)
                 kwargs = dict(
                     text=text,
-                    language=LANGUAGE,
+                    language=language,
                     max_new_tokens=MAX_NEW_TOKENS,
                     repetition_penalty=REPETITION_PENALTY,
                 )
@@ -202,7 +205,8 @@ def main() -> int:
             f"tras {MAX_RETRIES} intentos: {text[:90]!r}. Último error: {last_error}")
 
     audio, timeline = assemble_audio(
-        blocks, synthesize, split_text, speaker, pause_seconds=PAUSE_SECONDS)
+        blocks, synthesize, split_text, speaker, pause_seconds=PAUSE_SECONDS,
+        default_language=language_default)
     output_path.parent.mkdir(parents=True, exist_ok=True)
     sf.write(output_path, audio, timeline["sample_rate"])
     output_path.with_suffix(".timeline.json").write_text(

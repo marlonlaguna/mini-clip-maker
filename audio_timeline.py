@@ -2,6 +2,7 @@
 from __future__ import annotations
 import numpy as np
 from guion_escenas import number
+from idiomas_audio import IDIOMA_DEFAULT, TTS_LANGUAGE_VERSION, normalizar_idioma
 
 
 def voice_intervals(audio, sample_rate):
@@ -26,13 +27,19 @@ def voice_intervals(audio, sample_rate):
     return intervals
 
 
-def assemble_audio(blocks, synthesize, split_text, default_voice, sample_rate=24000, pause_seconds=0.18):
+def assemble_audio(blocks, synthesize, split_text, default_voice, sample_rate=24000, pause_seconds=0.18,
+                   *, default_language=None):
+    """default_language activa el argumento language del sintetizador.
+
+    Sin él se conserva el callback de tres argumentos de consumidores previos.
+    """
     pieces, speech_timeline, scene_timeline = [], [], []
     samples = 0
     current_scene = None
     scene_start = 0
     minimum = 0.0
     structured = any("scene" in b for b in blocks)
+    language_default = normalizar_idioma(default_language or IDIOMA_DEFAULT)
 
     def silence(seconds):
         nonlocal samples
@@ -58,8 +65,11 @@ def assemble_audio(blocks, synthesize, split_text, default_voice, sample_rate=24
         speech_start = samples
         activity = []
         chunks = split_text(text)
+        language = normalizar_idioma(block.get("language"), language_default)
         for j, chunk in enumerate(chunks):
-            audio, rate = synthesize(chunk, block.get("voice") or default_voice, block.get("instruction", ""))
+            opciones = {"language": language} if default_language is not None else {}
+            audio, rate = synthesize(chunk, block.get("voice") or default_voice,
+                                     block.get("instruction", ""), **opciones)
             if int(rate) != sample_rate:
                 raise RuntimeError(f"La voz devolvió {rate} Hz; se esperaban {sample_rate} Hz")
             audio = np.asarray(audio, dtype=np.float32).reshape(-1)
@@ -74,6 +84,7 @@ def assemble_audio(blocks, synthesize, split_text, default_voice, sample_rate=24
         if text:
             speech_timeline.append({"speaker": block["speaker"], "scene": sid, "start": speech_start / sample_rate,
                                     "end": samples / sample_rate, "text": text,
+                                    "language": language,
                                     "speech_intervals": activity})
         # PAUSA explícita también se conserva al final de una escena.
         if block.get("pause"):
@@ -87,4 +98,6 @@ def assemble_audio(blocks, synthesize, split_text, default_voice, sample_rate=24
     if samples <= 0:
         raise ValueError("El guion necesita diálogo o escenas con DURACION positiva")
     return np.concatenate(pieces), {"schema_version": 1, "speech_activity_version": 1, "sample_rate": sample_rate,
+        "tts_language_version": TTS_LANGUAGE_VERSION if default_language is not None else 0,
+        "default_language": language_default,
         "duration": samples / sample_rate, "scenes": scene_timeline if structured else [], "blocks": speech_timeline}

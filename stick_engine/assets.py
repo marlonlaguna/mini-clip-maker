@@ -237,14 +237,7 @@ class AssetLibrary:
         if requested not in actions:
             requested = ALIASES.get(requested, requested)
         if requested not in actions:
-            if "idle" in actions:
-                print(f"[WARN] Acción {action_name!r} no disponible para {character_type}; usando 'idle'.")
-                requested = "idle"
-            else:
-                raise ValueError(
-                    f"Acción {action_name!r} no disponible para {character_type} y no existe 'idle'. "
-                    f"Disponibles: {sorted(actions)}"
-                )
+            raise ValueError(f"Acción {action_name!r} no disponible para {character_type}. Disponibles: {sorted(actions)}")
         return actions[requested]
 
     def default_action(self, character_type):

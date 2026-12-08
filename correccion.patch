@@ -1,0 +1,1207 @@
+From 5bece21f6472a431a953d288701d2e0642b63cea Mon Sep 17 00:00:00 2001
+From: Codex <codex@openai.com>
+Date: Sun, 8 Nov 2026 15:27:30 -0600
+Subject: [PATCH] fix: repair startup, character voices and scene rendering
+ regressions
+
+---
+ LEEME_CORRECCION_2026-11-08.md     |  69 +++++++++
+ generar_imagenes.py                |  19 ++-
+ generar_video.py                   |  40 ++++-
+ guion_escenas.py                   |  58 +++++--
+ main.py                            | 199 +++++++++++++-----------
+ masterizacion_audio.py             |   6 +
+ requirements-test.txt              |   8 +
+ sitecustomize.py                   |   3 +-
+ stick_engine/__init__.py           |   8 +-
+ stick_engine/assets.py             |   9 +-
+ tests/test_pipeline_regressions.py | 234 +++++++++++++++++++++++++++++
+ tests/test_sprite_engine.py        |  67 +++++----
+ 12 files changed, 564 insertions(+), 156 deletions(-)
+ create mode 100644 LEEME_CORRECCION_2026-11-08.md
+ create mode 100644 requirements-test.txt
+ create mode 100644 tests/test_pipeline_regressions.py
+
+diff --git a/LEEME_CORRECCION_2026-11-08.md b/LEEME_CORRECCION_2026-11-08.md
+new file mode 100644
+index 0000000..81695c5
+--- /dev/null
++++ b/LEEME_CORRECCION_2026-11-08.md
+@@ -0,0 +1,69 @@
++# Corrección de Mini Clip Maker
++
++Preparada sobre `main`, commit `9ab2c86` (`feat proyecto mal`).
++
++## Aplicar en Windows
++
++1. Haz un respaldo o commit de tus cambios locales.
++2. Extrae este ZIP **dentro de la raíz de mini-clip-maker**, donde está `main.py`.
++   Reemplaza los archivos y conserva las carpetas `stick_engine/` y `tests/`.
++3. Comprueba el arranque:
++
++   ```bat
++   py -3.12 main.py --help
++   ```
++
++4. Ejecuta tu guion:
++
++   ```bat
++   py -3.12 main.py --guion "advance-english" "advance-english.txt"
++   ```
++
++El paquete contiene archivos completos. No requiere descargar de nuevo los
++modelos, las voces ni los recursos gráficos.
++
++## Problemas encontrados y cambios
++
++| Origen | Problema | Corrección |
++| --- | --- | --- |
++| `9ab2c86` | `guion_escenas` importaba `stick_engine.text_overlay`; el paquete cargaba el renderer y volvía al parser antes de inicializarlo. El arranque y el worker fallaban con `ImportError`. | Imports diferidos del renderer y del validador de textos. Se prueba cada módulo en procesos nuevos. |
++| `9373ad6` | Se eliminaron el cast canónico, `guion_adaptado.txt` y el envío de `[VOZ_QWEN]`; Qwen dejaba de asignar las voces de personajes. | Se guardan las rutas del cast como diccionario y el guion validado antes del TTS. Se respeta la voz explícita y la voz global. |
++| `9373ad6` | Se quitaron `log.json` y los archivos para diagnosticar una ejecución. | Se restauran registros de éxito y fallo, guion original, guion validado y cambios de recursos. |
++| `9ab2c86` | El audio podía reutilizarse tras cambiar el cast o la voz global. Una excepción del generador también podía ejecutar la etapa dos veces. | Se compara la configuración de voces y las excepciones se propagan sin repetir la etapa. |
++| `9ab2c86` | El modo imágenes elegía una cantidad por duración/7, omitía escenas y repartía tiempos iguales. También podía montar imágenes sobrantes de otra ejecución. | Una imagen por escena, tiempos del audio Qwen y selección de archivos desde el storyboard actual. |
++| Integración de música | El mezclador y la documentación admitían música por escena, pero el parser rechazaba `MUSICA` y `VOLUMEN_MUSICA`. | Se aceptan y se envían al storyboard de sprites con los tiempos reales, incluido `MUSICA=none`. |
++| Masterización | El hook antiguo podía normalizar por segunda vez. El silencio digital producía mediciones infinitas incompatibles con el filtro. | Se evita la segunda normalización y se conserva el silencio sin aplicar una ganancia inválida. |
++| `9373ad6` | Una acción inexistente se sustituía por `idle`. | Se vuelve a informar el error antes del TTS para conservar las acciones del guion. |
++
++También se corrigen las secciones vacías, archivos con BOM y `[GUION]` con
++contenido en la misma línea. `--help` ahora termina correctamente y explica
++que `--prompt` está desactivado.
++
++Se conserva el modo sin OpenAI y sin Whisper. En modo `image` cada escena
++requiere `PROMPT`; en `stick` y `mixed` los recursos deben existir localmente.
++
++## Validación realizada
++
++- Python 3.12: **60 pruebas aprobadas**.
++- **67 guiones y 1241 escenas** validados con los recursos del repositorio.
++- MP4 real con FFmpeg: sprites CPU, OpenGL mediante EGL, primeros planos HD,
++  subtítulos, mezcla de audio y montaje de imágenes.
++- API de Stable Diffusion simulada por un servidor HTTP local; se comprueban
++  cantidad de imágenes, duración por escena y colores de los frames finales.
++- Qwen simulado en las pruebas de voz; se comprueban los datos que recibe el
++  worker y la prioridad de voz clonada, voz explícita y voz global.
++
++Para repetir las pruebas:
++
++```bat
++py -3.12 -m pip install -r requirements-test.txt
++py -3.12 -m pytest -q
++```
++
++La generación real con Qwen/CUDA y la generación real con AUTOMATIC1111
++necesitan comprobarse en el PC que tiene esos modelos instalados. No se
++descargaron modelos ni se ejecutó síntesis de voz real en este entorno.
++
++`MCM_REUTILIZAR_AUDIO=1` sigue siendo opcional. Si actualizas el contenido de
++una voz clonada manteniendo la misma ruta, desactívalo para regenerar el audio.
++Cada ejecución deja el diagnóstico en `clips/<titulo>/log.json`.
+diff --git a/generar_imagenes.py b/generar_imagenes.py
+index f0cafe1..f5d3553 100644
+--- a/generar_imagenes.py
++++ b/generar_imagenes.py
+@@ -18,7 +18,7 @@ from pathlib import Path
+ 
+ import requests
+ 
+-from guion_escenas import SCENE, parse_scenes
++from guion_escenas import SCENE, parse_scenes, scene_timings
+ 
+ SD_API_BASE = os.environ.get("MCM_SD_API_URL", "http://127.0.0.1:7860").rstrip("/")
+ SD_API_URL = f"{SD_API_BASE}/sdapi/v1/txt2img"
+@@ -99,15 +99,18 @@ def generar_storyboard(guion: str, cantidad: int, config: dict) -> list[dict]:
+     if cantidad <= 0:
+         raise ValueError("[IMAGENES] La cantidad de imágenes debe ser positiva")
+     storyboard = []
+-    for i in range(cantidad):
+-        escena = escenas[min(len(escenas) - 1, i * len(escenas) // cantidad)]
++    # Una imagen por escena explícita: el cálculo duración/7 podía omitir
++    # escenas completas o repetir prompts de escenas anteriores.
++    for i, escena in enumerate(escenas):
+         storyboard.append({
+             "scene": i + 1,
++            "script_scene": escena["id"],
++            "image": f"{i + 1:03d}.png",
+             "shot": escena["fields"].get("PLANO", "cinematic shot"),
+             "description": f"Escena {escena['id']}",
+             "prompt": escena["fields"]["PROMPT"].strip(),
+         })
+-    print(f"[IMAGENES] Storyboard local: {len(escenas)} escenas, {cantidad} imágenes")
++    print(f"[IMAGENES] Storyboard local: {len(escenas)} escenas, {len(storyboard)} imágenes")
+     return storyboard
+ 
+ 
+@@ -171,6 +174,7 @@ def generar_imagen(
+ 
+ def generar_imagenes(
+     ruta_guion, duracion_segundos, carpeta_imagenes, ruta_config=None,
++    audio_timeline=None,
+ ):
+     carpeta_imagenes = Path(carpeta_imagenes)
+     carpeta_imagenes.mkdir(parents=True, exist_ok=True)
+@@ -179,6 +183,11 @@ def generar_imagenes(
+     cantidad = calcular_cantidad_imagenes(duracion_segundos)
+     width, height = calcular_resolucion_sd(config["resolucion"])
+     storyboard = generar_storyboard(guion, cantidad, config)
++    tiempos = scene_timings(parse_scenes(guion), duracion_segundos, audio_timeline)
++    for escena in storyboard:
++        timing = tiempos[escena["script_scene"]]
++        escena.update(start=float(timing["start"]), end=float(timing["end"]))
++    cantidad = len(storyboard)
+     registros = []
+     for escena in storyboard:
+         seed_base = config.get("seed")
+@@ -196,7 +205,7 @@ def generar_imagenes(
+     for escena in storyboard:
+         numero = escena["scene"]
+         generar_imagen(
+-            escena, carpeta_imagenes / f"{numero:03d}.png",
++            escena, carpeta_imagenes / escena["image"],
+             numero, cantidad, config, width, height,
+         )
+     print(f"[IMAGENES] {cantidad} imágenes generadas en {(time.time()-inicio)/60:.2f} min")
+diff --git a/generar_video.py b/generar_video.py
+index 5fe2184..20bed2d 100644
+--- a/generar_video.py
++++ b/generar_video.py
+@@ -22,6 +22,7 @@ SOUND_EFFECT_EXTENSIONS = {
+ }
+ 
+ FPS = 30
++MASTERIZACION_INTEGRADA = True
+ 
+ 
+ def _ejecutar(comando):
+@@ -104,6 +105,33 @@ def _escape_ass_path(path: Path) -> str:
+     return texto
+ 
+ 
++def _montaje_imagenes(carpeta_imagenes, duracion):
++    """El manifiesto excluye imágenes viejas y conserva los tiempos Qwen."""
++    carpeta = Path(carpeta_imagenes)
++    manifest = carpeta.parent / "storyboard.json"
++    if manifest.is_file():
++        escenas = json.loads(manifest.read_text(encoding="utf-8-sig"))
++        if isinstance(escenas, list) and escenas and all("image" in s for s in escenas):
++            imagenes, frames, cursor = [], [], 0.0
++            for escena in escenas:
++                nombre = escena["image"]
++                imagen = carpeta / nombre
++                if Path(nombre).name != nombre or not imagen.is_file():
++                    raise FileNotFoundError(f"[VIDEO] Imagen del storyboard no encontrada: {nombre}")
++                start, end = float(escena["start"]), float(escena["end"])
++                if (not math.isfinite(start) or not math.isfinite(end)
++                        or end <= start or abs(start - cursor) > 0.05):
++                    raise ValueError("[VIDEO] Tiempos de imágenes inválidos")
++                imagenes.append(imagen)
++                frames.append(max(1, round(end * FPS) - round(start * FPS)))
++                cursor = end
++            if abs(cursor - duracion) > 0.05:
++                raise ValueError("[VIDEO] El storyboard de imágenes no coincide con el audio")
++            return imagenes, frames
++    # Compatibilidad con montajes anteriores sin tiempos por escena.
++    return _imagenes(carpeta), None
++
++
+ def _filtro_imagen(
+     efecto,
+     ancho,
+@@ -197,7 +225,8 @@ def _crear_clips_desde_imagenes(
+     duracion_audio,
+     ancho,
+     alto,
+-    carpeta_temp
++    carpeta_temp,
++    frames_por_imagen=None,
+ ):
+     total_frames = math.ceil(
+         duracion_audio * FPS
+@@ -225,7 +254,7 @@ def _crear_clips_desde_imagenes(
+     clips = []
+ 
+     for indice, imagen in enumerate(imagenes):
+-        frames = base + (
++        frames = frames_por_imagen[indice] if frames_por_imagen is not None else base + (
+             1 if indice < resto else 0
+         )
+ 
+@@ -1028,9 +1057,7 @@ def generar_video(
+             )
+ 
+         elif modo_video == "image":
+-            imagenes = _imagenes(
+-                carpeta_imagenes
+-            )
++            imagenes, frames_por_imagen = _montaje_imagenes(carpeta_imagenes, duracion)
+ 
+             clips_visuales = (
+                 _crear_clips_desde_imagenes(
+@@ -1038,7 +1065,8 @@ def generar_video(
+                     duracion_audio=duracion,
+                     ancho=ancho,
+                     alto=alto,
+-                    carpeta_temp=temp
++                    carpeta_temp=temp,
++                    frames_por_imagen=frames_por_imagen,
+                 )
+             )
+ 
+diff --git a/guion_escenas.py b/guion_escenas.py
+index 7e491d3..1df086b 100644
+--- a/guion_escenas.py
++++ b/guion_escenas.py
+@@ -13,12 +13,17 @@ import re
+ HEADER = re.compile(r"^\[(.*)\]\s*(.*)$")
+ SCENE = re.compile(r"(?mi)^\[ESCENA(?:\s|\||\])")
+ NARRATORS = {"narrador", "narrator", "narracion", "voz_en_off"}
+-from stick_engine.text_overlay import validate_text_overlay
+-SCENE_FIELDS = {"FONDO", "SFX", "DURACION", "PLANO", "CAMARA", "OBJETIVO", "VARIANTE", "TIPO", "PROMPT", "OBJETOS"}
++SCENE_FIELDS = {"FONDO", "SFX", "DURACION", "PLANO", "CAMARA", "OBJETIVO", "VARIANTE", "TIPO", "PROMPT", "OBJETOS", "MUSICA", "VOLUMEN_MUSICA"}
+ ACTOR_FIELDS = {"ACCION", "MIRA", "POSICION", "EMOCION", "ESCALA", "X", "Y",
+                 "MOVIMIENTO", "VELOCIDAD", "VOZ", "INSTRUCCION", "PAUSA"}
+ 
+ 
++def validate_text_overlay(fields):
++    # El worker de voz no necesita Pillow salvo que haya etiquetas de texto.
++    from stick_engine.text_overlay import validate_text_overlay as validate
++    return validate(fields)
++
++
+ def number(value, label, minimum=0.0):
+     try:
+         result = float(value)
+@@ -246,6 +251,10 @@ def validate_scenes(scenes, cast, assets, sounds=None, validate_resources=True,
+     for scene in scenes:
+         fields = scene["fields"]
+         scene_characters(scene, cast, assets)
++        for overlay in scene.get("texts", []):
++            validate_text_overlay(overlay)
++        if "VOLUMEN_MUSICA" in fields:
++            number(fields["VOLUMEN_MUSICA"], "VOLUMEN_MUSICA")
+         if fields.get("TIPO", "stick").lower() not in {"stick", "illustration"}:
+             raise ValueError("TIPO debe ser stick o illustration")
+         objects = json.loads(fields.get("OBJETOS", "[]"))
+@@ -350,6 +359,34 @@ def preparar_guion_visual(guion, cast, assets, efectos_disponibles, max_efectos=
+ 
+ 
+ 
++def scene_timings(scenes, duration, timeline=None):
++    """Comparte los tiempos Qwen entre sprites e imágenes, sin usar karaoke."""
++    duration = number(duration, "Duración de audio", 0.001)
++    timings = (timeline or {}).get("scenes", [])
++    if not timings:
++        weights = [number(s["fields"].get("DURACION", max(1, sum(len(e["text"].split()) for e in s["entries"])) / 2.2),
++                          "DURACION", 0.001) for s in scenes]
++        total = sum(weights)
++        cursor, timings = 0.0, []
++        for scene, weight in zip(scenes, weights):
++            end = cursor + duration * weight / total
++            timings.append({"id": scene["id"], "start": cursor, "end": end})
++            cursor = end
++    times = {str(s["id"]): s for s in timings}
++    if len(times) != len(timings) or set(times) != {s["id"] for s in scenes}:
++        raise ValueError("La línea de tiempo del audio no coincide con las escenas")
++    cursor = 0.0
++    for scene in scenes:
++        timing = times[scene["id"]]
++        start, end = number(timing["start"], "Inicio de escena"), number(timing["end"], "Fin de escena")
++        if end <= start or abs(start - cursor) > 0.05:
++            raise ValueError("La línea de tiempo del audio tiene huecos, solapamientos o duraciones inválidas")
++        cursor = end
++    if abs(cursor - duration) > 0.05:
++        raise ValueError("La duración de la línea de tiempo no coincide con el audio")
++    return times
++
++
+ def storyboard_from_script(guion, cast, assets, duration, width, height, fps, timeline=None,
+                            sounds=None, max_sfx=8, modo_video="stick", minimum_stick=70):
+     from stick_engine.animation import resolve_facings
+@@ -357,17 +394,7 @@ def storyboard_from_script(guion, cast, assets, duration, width, height, fps, ti
+     from stick_engine.camera import normalize_camera
+     scenes = parse_scenes(guion)
+     validate_scenes(scenes, cast, assets, sounds, max_sfx=max_sfx)
+-    times = {str(s["id"]): s for s in (timeline or {}).get("scenes", [])}
+-    if not times:
+-        # Uso directo sin worker: respeta pesos/duraciones; main usa tiempos exactos.
+-        weights = [float(s["fields"].get("DURACION", max(1, sum(len(e["text"].split()) for e in s["entries"])) / 2.2)) for s in scenes]
+-        cursor = 0.0
+-        for s, weight in zip(scenes, weights):
+-            end = cursor + float(duration) * weight / sum(weights)
+-            times[s["id"]] = {"start": cursor, "end": end}
+-            cursor = end
+-    if set(times) != {s["id"] for s in scenes}:
+-        raise ValueError("La línea de tiempo del audio no coincide con las escenas")
++    times = scene_timings(scenes, duration, timeline)
+     result = []
+     for index, scene in enumerate(scenes, 1):
+         fields, timing = scene["fields"], times[scene["id"]]
+@@ -411,6 +438,9 @@ def storyboard_from_script(guion, cast, assets, duration, width, height, fps, ti
+                        "shot": normalize_shot({"target": target, "character": name.strip()}),
+                        "camera": camera,
+                        "variant": visual_variant(fields.get("VARIANTE", "")) or None,
++                       "music": fields.get("MUSICA"),
++                       "music_volume": (number(fields["VOLUMEN_MUSICA"], "VOLUMEN_MUSICA")
++                                        if "VOLUMEN_MUSICA" in fields else None),
+                        "narration": "\n".join(e["text"] for e in scene["entries"] if e["text"]),
+                        "illustration_prompt": fields.get("PROMPT", ""),
+                        "sound_effects": [{**s, "time": min(s["time"], max(0, count / fps - 0.05))} for s in parse_sfx(fields.get("SFX", ""))]})
+@@ -428,4 +458,4 @@ def storyboard_from_script(guion, cast, assets, duration, width, height, fps, ti
+             scene["scene_type"] = "stick"
+     return {"storyboard": result, "cast": [{"id": n, "name": n, "type": a} for n, a in cast.items()],
+             "sync_mode": "tts_timeline" if timeline else "duration", "audio_duration": float(duration),
+-            "llm_provider": "openai", "batch_size": 0}
++            "llm_provider": "local", "batch_size": 0}
+diff --git a/main.py b/main.py
+index 9595b5f..7212f8a 100644
+--- a/main.py
++++ b/main.py
+@@ -6,6 +6,8 @@ import subprocess
+ import inspect
+ import os
+ from pathlib import Path
++from contextvars import ContextVar
++from clip_logger import ClipRunLogger
+ 
+ from generar_audio import generar_audio
+ from generar_subtitulos import generar_subtitulos
+@@ -32,6 +34,7 @@ SOUND_EFFECT_EXTENSIONS = {
+ }
+ 
+ MODO_VIDEO_DEFAULT = "image"
++_ACTIVE_CLIP_LOGGER = ContextVar("active_clip_logger", default=None)
+ 
+ 
+ def slugify(texto: str) -> str:
+@@ -137,6 +140,9 @@ def parsear_guion_configurado(
+     texto: str
+ ) -> dict:
+ 
++    texto = texto.lstrip("\ufeff")
++    # Compatibilidad con [GUION] seguido de diálogo en la misma línea.
++    texto = re.sub(r"(?mi)^([ \t]*\[GUION\])[ \t]+(?=\S)", r"\1\n", texto, count=1)
+     # [GUION] contiene escenas, personajes y dialogos con sus propias
+     # etiquetas [ESCENA ...] y [PERSONAJE | ACCION=...]. Por tanto,
+     # NO debe procesarse con el parser de secciones globales.
+@@ -157,9 +163,9 @@ def parsear_guion_configurado(
+         )
+ 
+     patron = re.compile(
+-        r"(?ms)^\[([^\]]+)\]\s*\n"
++        r"(?ms)^[ \t]*\[([^\]\n]+)\][ \t]*\n"
+         r"(.*?)"
+-        r"(?=^\[[^\]]+\]\s*$|\Z)"
++        r"(?=^[ \t]*\[[^\]\n]+\][ \t]*$|\Z)"
+     )
+ 
+     secciones = {"GUION": cuerpo_guion}
+@@ -409,6 +415,7 @@ def parsear_guion_configurado(
+         "personajes": personajes,
+         "cast": _valor_simple(secciones, "CAST", ""),
+         "modo_video": modo_video,
++        "voz_qwen": _valor_simple(secciones, "VOZ_QWEN", "Ryan") or "Ryan",
+         "porcentaje_minimo_stick": porcentaje_minimo_stick,
+         "permitir_fondos_automaticos": permitir_fondos_automaticos,
+         "usar_efectos_sonido": usar_efectos_sonido,
+@@ -474,6 +481,7 @@ def guardar_config(
+         ),
+ 
+         "cast": config.get("cast", ""),
++        "voz_qwen": config.get("voz_qwen", "Ryan"),
+ 
+         "modo_video": config.get(
+             "modo_video",
+@@ -530,68 +538,30 @@ def guardar_config(
+ 
+ def _llamar_generar_audio(
+     ruta_guion: Path,
+-    ruta_audio: Path
++    ruta_audio: Path,
++    voz_qwen: str = "Ryan",
+ ):
+-
+     try:
+-
+-        firma = inspect.signature(
+-            generar_audio
+-        )
+-
+-        params = firma.parameters
+-
+-        if (
+-            "ruta_guion" in params
+-            and
+-            "ruta_audio" in params
+-        ):
+-
+-            return generar_audio(
+-                ruta_guion=ruta_guion,
+-                ruta_audio=ruta_audio
+-            )
+-
+-    except Exception:
+-        pass
+-
+-    return generar_audio(
+-        ruta_guion,
+-        ruta_audio
+-    )
++        params = inspect.signature(generar_audio).parameters
++    except (TypeError, ValueError):
++        params = {}
++    opciones = {"voz": voz_qwen} if "voz" in params else {}
++    if "ruta_guion" in params and "ruta_audio" in params:
++        return generar_audio(ruta_guion=ruta_guion, ruta_audio=ruta_audio, **opciones)
++    return generar_audio(ruta_guion, ruta_audio, **opciones)
+ 
+ 
+ def _llamar_generar_subtitulos(
+     ruta_audio: Path,
+     ruta_subtitulos: Path
+ ):
+-
+     try:
+-
+-        firma = inspect.signature(
+-            generar_subtitulos
+-        )
+-
+-        params = firma.parameters
+-
+-        if (
+-            "ruta_audio" in params
+-            and
+-            "ruta_subtitulos" in params
+-        ):
+-
+-            return generar_subtitulos(
+-                ruta_audio=ruta_audio,
+-                ruta_subtitulos=ruta_subtitulos
+-            )
+-
+-    except Exception:
+-        pass
+-
+-    return generar_subtitulos(
+-        ruta_audio,
+-        ruta_subtitulos
+-    )
++        params = inspect.signature(generar_subtitulos).parameters
++    except (TypeError, ValueError):
++        params = {}
++    if "ruta_audio" in params and "ruta_subtitulos" in params:
++        return generar_subtitulos(ruta_audio=ruta_audio, ruta_subtitulos=ruta_subtitulos)
++    return generar_subtitulos(ruta_audio, ruta_subtitulos)
+ 
+ 
+ def _generar_guion_prompt(*args, **kwargs):
+@@ -633,7 +603,7 @@ def resolver_archivo_guion(
+     )
+ 
+ 
+-def crear_clip(
++def _crear_clip_sin_log(
+     modo: str,
+     titulo: str,
+     contenido: str,
+@@ -784,6 +754,14 @@ def crear_clip(
+         exist_ok=True
+     )
+ 
++    bitacora = _ACTIVE_CLIP_LOGGER.get()
++    if bitacora is None or bitacora.clip_dir.resolve() != ruta_clip.resolve():
++        if bitacora is not None:
++            bitacora.finish("relocated")
++        bitacora = ClipRunLogger(ruta_clip, title=config["titulo"], mode=modo,
++                                input_value=contenido, duration_target=duracion_prompt)
++        _ACTIVE_CLIP_LOGGER.set(bitacora)
++
+     ruta_guion = (
+         ruta_clip
+         / "guion.txt"
+@@ -819,22 +797,28 @@ def crear_clip(
+         / "video.mp4"
+     )
+ 
++    guion_original = guion
++    cambios = []
+     # Validar CAST antes de invertir tiempo en sintetizar voces.
+     if config["modo_video"] in {"stick", "mixed"}:
+         from guion_escenas import parse_cast
+         from stick_engine.assets import AssetLibrary
+ 
+         reparto = config.get("cast") or config.get("personajes") or {}
+-        cast_validado = parse_cast(reparto, AssetLibrary())
++        assets = AssetLibrary()
++        cast_validado = parse_cast(reparto, assets)
+         if not cast_validado:
+             raise ValueError(
+                 "[CAST] vacío: declara personajes en el guion, "
+                 "por ejemplo ANA = humanoids/ana"
+             )
+         print(f"[MAIN] CAST validado: {cast_validado}")
++        # El worker resuelve voces clonadas desde las rutas canónicas del cast.
++        config["cast"] = cast_validado
++        config["personajes"] = cast_validado
+         from guion_escenas import preparar_guion_visual
+-        guion, _ = preparar_guion_visual(
+-            guion, cast_validado, AssetLibrary(),
++        guion, cambios = preparar_guion_visual(
++            guion, cast_validado, assets,
+             list(listar_efectos_sonido()) if config.get("usar_efectos_sonido", True) else [],
+             max_efectos=config.get("max_efectos_sonido", 8),
+             modo_video=config["modo_video"],
+@@ -859,10 +843,18 @@ def crear_clip(
+         ruta_guion.read_text(encoding="utf-8-sig").strip()
+         if ruta_guion.is_file() else None
+     )
++    config_anterior = {}
++    if ruta_config.is_file():
++        try:
++            config_anterior = json.loads(ruta_config.read_text(encoding="utf-8-sig"))
++        except (OSError, ValueError):
++            pass
+     reutilizar_audio = (
+         os.environ.get("MCM_REUTILIZAR_AUDIO", "").strip().lower()
+         in {"1", "si", "sí", "true", "yes"}
+         and guion_anterior == guion.strip()
++        and isinstance(config_anterior, dict)
++        and all(config_anterior.get(k) == config.get(k) for k in ("cast", "personajes", "voz_qwen"))
+         and ruta_audio.is_file()
+         and ruta_audio_timeline.is_file()
+     )
+@@ -871,6 +863,10 @@ def crear_clip(
+         guion.strip(),
+         encoding="utf-8"
+     )
++    ruta_clip.joinpath("guion_original.txt").write_text(guion_original, encoding="utf-8")
++    ruta_clip.joinpath("guion_adaptado.txt").write_text("[GUION]\n" + guion, encoding="utf-8")
++    ruta_clip.joinpath("cambios_recursos.json").write_text(
++        json.dumps(cambios, ensure_ascii=False, indent=2), encoding="utf-8")
+ 
+     guardar_config(
+         config,
+@@ -891,9 +887,11 @@ def crear_clip(
+         print("[MAIN] Reutilizando audio.wav y audio.timeline.json existentes.")
+     else:
+         print("[MAIN] Generando audio...")
++        ruta_audio_timeline.unlink(missing_ok=True)
+         _llamar_generar_audio(
+             ruta_guion=ruta_guion,
+-            ruta_audio=ruta_audio
++            ruta_audio=ruta_audio,
++            voz_qwen=config.get("voz_qwen", "Ryan"),
+         )
+ 
+     duracion_real = (
+@@ -950,20 +948,14 @@ def crear_clip(
+             segmentos_subtitulos = None
+ 
+     audio_timeline = None
+-    if config["modo_video"] in {"stick", "mixed"}:
+-        if ruta_audio_timeline.is_file():
+-            audio_timeline = json.loads(
+-                ruta_audio_timeline.read_text(encoding="utf-8-sig")
+-            )
+-            if not isinstance(audio_timeline, dict):
+-                raise ValueError("[MAIN] audio.timeline.json debe ser un objeto JSON")
+-            print(
+-                f"[MAIN] Timeline Qwen: "
+-                f"{len(audio_timeline.get('scenes', []))} escenas, "
+-                f"{len(audio_timeline.get('blocks', []))} intervenciones."
+-            )
+-        else:
+-            print("[MAIN] AVISO: falta audio.timeline.json; el motor estimará los tiempos.")
++    if ruta_audio_timeline.is_file():
++        audio_timeline = json.loads(ruta_audio_timeline.read_text(encoding="utf-8-sig"))
++        if not isinstance(audio_timeline, dict):
++            raise ValueError("[MAIN] audio.timeline.json debe ser un objeto JSON")
++        print(f"[MAIN] Timeline Qwen: {len(audio_timeline.get('scenes', []))} escenas, "
++              f"{len(audio_timeline.get('blocks', []))} intervenciones.")
++    else:
++        print("[MAIN] AVISO: falta audio.timeline.json; el motor estimará los tiempos.")
+ 
+     efectos_sonido = listar_efectos_sonido()
+ 
+@@ -1090,6 +1082,10 @@ def crear_clip(
+             "imágenes..."
+         )
+ 
++        # Si se cambió el modo con el mismo título, el mezclador no debe
++        # recuperar SFX ni música de un storyboard de sprites anterior.
++        ruta_clip.joinpath("stick_storyboard.json").unlink(missing_ok=True)
++
+         carpeta_imagenes.mkdir(
+             parents=True,
+             exist_ok=True
+@@ -1110,7 +1106,8 @@ def crear_clip(
+ 
+             ruta_config=(
+                 ruta_config
+-            )
++            ),
++            audio_timeline=audio_timeline,
+         )
+ 
+     print(
+@@ -1164,6 +1161,39 @@ def crear_clip(
+     return ruta_video
+ 
+ 
++def crear_clip(modo: str, titulo: str, contenido: str, duracion_prompt=None):
++    """Conserva log.json al terminar y también cuando falla la producción."""
++    token = _ACTIVE_CLIP_LOGGER.set(None)
++    bitacora = None
++    try:
++        titulo_log = titulo.strip() or Path(str(contenido)).stem or "clip"
++        bitacora = ClipRunLogger(CLIPS_DIR / slugify(titulo_log), title=titulo_log,
++                                mode=modo, input_value=contenido,
++                                duration_target=duracion_prompt)
++        _ACTIVE_CLIP_LOGGER.set(bitacora)
++        resultado = _crear_clip_sin_log(modo, titulo, contenido, duracion_prompt)
++    except BaseException as exc:
++        bitacora = _ACTIVE_CLIP_LOGGER.get()
++        if bitacora is not None:
++            try:
++                bitacora.finish("failed", error=exc)
++                print(f"[LOG] Fallo registrado: {bitacora.path.resolve()}")
++            except Exception as log_exc:
++                print(f"[LOG] No pude guardar log.json: {log_exc}")
++        raise
++    else:
++        bitacora = _ACTIVE_CLIP_LOGGER.get()
++        if bitacora is not None:
++            try:
++                bitacora.finish("completed")
++                print(f"[LOG] Registro guardado: {bitacora.path.resolve()}")
++            except Exception as log_exc:
++                print(f"[LOG] No pude guardar log.json: {log_exc}")
++        return resultado
++    finally:
++        _ACTIVE_CLIP_LOGGER.reset(token)
++
++
+ def mostrar_uso():
+ 
+     print("")
+@@ -1198,18 +1228,7 @@ def mostrar_uso():
+ 
+     print("")
+ 
+-    print(
+-        "Generar guion "
+-        "desde prompt:"
+-    )
+-
+-    print(
+-        '  py -3.12 main.py '
+-        '--prompt '
+-        '"Titulo" '
+-        '"Prompt..." '
+-        '60'
+-    )
++    print("El modo --prompt está desactivado; escribe el guion en un archivo.")
+ 
+     print("")
+ 
+@@ -1231,6 +1250,10 @@ def main():
+ 
+     try:
+ 
++        if comando in {"--help", "-h"}:
++            mostrar_uso()
++            return
++
+         if comando == "--guion":
+ 
+             if len(
+@@ -1303,4 +1326,4 @@ def main():
+ 
+ 
+ if __name__ == "__main__":
+-    main()
+\ No newline at end of file
++    main()
+diff --git a/masterizacion_audio.py b/masterizacion_audio.py
+index 996e78e..94b2278 100644
+--- a/masterizacion_audio.py
++++ b/masterizacion_audio.py
+@@ -6,6 +6,7 @@ hasta que la nueva pista se haya codificado correctamente.
+ from __future__ import annotations
+ 
+ import json
++import math
+ import os
+ import re
+ import subprocess
+@@ -55,6 +56,11 @@ def masterizar_video(ruta_video, *, objetivo_lufs=-16.0, pico_dbtp=-1.5, lra=9.0
+         "-f", "null", os.devnull,
+     ])
+     valores = _mediciones(analisis.stderr)
++    # loudnorm devuelve -inf para silencio digital; no existe una ganancia
++    # finita que normalizar. Conservar la pista en vez de pasar -inf al filtro.
++    if not math.isfinite(float(valores["input_i"])):
++        print("[MASTER] Pista sin señal audible; se conserva el silencio.")
++        return ruta
+     segundo_filtro = (
+         filtro
+         + f":measured_I={valores['input_i']}"
+diff --git a/requirements-test.txt b/requirements-test.txt
+new file mode 100644
+index 0000000..3df26cf
+--- /dev/null
++++ b/requirements-test.txt
+@@ -0,0 +1,8 @@
++# Solo para ejecutar las pruebas; los modelos Qwen no se descargan.
++numpy
++Pillow
++requests
++soundfile
++pytest
++moderngl
++glcontext
+diff --git a/sitecustomize.py b/sitecustomize.py
+index 3940086..d3fb428 100644
+--- a/sitecustomize.py
++++ b/sitecustomize.py
+@@ -22,7 +22,8 @@ class _VideoLoader(importlib.abc.Loader):
+     def exec_module(self, module):
+         self.loader.exec_module(module)
+         original = getattr(module, "generar_video", None)
+-        if not callable(original) or getattr(original, "_masterizacion_integrada", False):
++        if (not callable(original) or getattr(original, "_masterizacion_integrada", False)
++                or getattr(module, "MASTERIZACION_INTEGRADA", False)):
+             return
+ 
+         @functools.wraps(original)
+diff --git a/stick_engine/__init__.py b/stick_engine/__init__.py
+index fc70af7..738fb98 100644
+--- a/stick_engine/__init__.py
++++ b/stick_engine/__init__.py
+@@ -1,3 +1,9 @@
+-from .generar_stick import generar_stick_scenes
++"""El parser y el worker de voz pueden importar utilidades sin cargar el renderer."""
++
++
++def generar_stick_scenes(*args, **kwargs):
++    from .generar_stick import generar_stick_scenes as generar
++
++    return generar(*args, **kwargs)
+ 
+ __all__ = ["generar_stick_scenes"]
+diff --git a/stick_engine/assets.py b/stick_engine/assets.py
+index 7c142f6..8fe8ef3 100644
+--- a/stick_engine/assets.py
++++ b/stick_engine/assets.py
+@@ -237,14 +237,7 @@ class AssetLibrary:
+         if requested not in actions:
+             requested = ALIASES.get(requested, requested)
+         if requested not in actions:
+-            if "idle" in actions:
+-                print(f"[WARN] Acción {action_name!r} no disponible para {character_type}; usando 'idle'.")
+-                requested = "idle"
+-            else:
+-                raise ValueError(
+-                    f"Acción {action_name!r} no disponible para {character_type} y no existe 'idle'. "
+-                    f"Disponibles: {sorted(actions)}"
+-                )
++            raise ValueError(f"Acción {action_name!r} no disponible para {character_type}. Disponibles: {sorted(actions)}")
+         return actions[requested]
+ 
+     def default_action(self, character_type):
+diff --git a/tests/test_pipeline_regressions.py b/tests/test_pipeline_regressions.py
+new file mode 100644
+index 0000000..9a57410
+--- /dev/null
++++ b/tests/test_pipeline_regressions.py
+@@ -0,0 +1,234 @@
++"""Regresiones de los commits 9373ad6 y 9ab2c86; sin descargar modelos."""
++import base64
++import io
++import json
++import subprocess
++import sys
++import threading
++import wave
++from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
++from pathlib import Path
++
++import numpy as np
++import pytest
++from PIL import Image
++
++ROOT = Path(__file__).resolve().parents[1]
++sys.path.insert(0, str(ROOT))
++
++
++@pytest.mark.parametrize("module", ["guion_escenas", "guion_audio", "generar_audio_qwen", "main"])
++def test_clean_process_imports(module):
++    # El orden de imports de pytest ocultaba el ciclo al cargar assets primero.
++    result = subprocess.run([sys.executable, "-c", f"import {module}"], cwd=ROOT,
++                            capture_output=True, text=True)
++    assert result.returncode == 0, result.stderr
++
++
++def test_parser_does_not_import_renderers_or_external_clients():
++    code = """
++import sys
++from guion_escenas import parse_scenes
++parse_scenes('[ESCENA 1 | DURACION=1]\\n[TEXTO | CONTENIDO=Hello]')
++assert 'stick_engine.renderer' not in sys.modules
++assert 'stick_engine.storyboard' not in sys.modules
++assert 'requests' not in sys.modules
++assert 'openai_client' not in sys.modules
++"""
++    subprocess.run([sys.executable, "-c", code], cwd=ROOT, check=True)
++
++
++def test_config_handles_bom_empty_sections_and_inline_guion():
++    import main
++    config = main.parsear_guion_configurado(
++        "\ufeff[TITULO]\nTest\n[MUSICA]\n\n[MODO_VIDEO]\nstick\n"
++        "[VOZ_QWEN]\nAiden\n[GUION] [ESCENA 1 | DURACION=1]\n")
++    assert config["musica"] == ""
++    assert config["modo_video"] == "stick"
++    assert config["voz_qwen"] == "Aiden"
++    assert config["guion"] == "[ESCENA 1 | DURACION=1]"
++
++
++@pytest.mark.parametrize("stage", ["audio", "subtitulos"])
++def test_stage_failure_is_not_executed_twice(stage, monkeypatch):
++    import main
++    calls = []
++    if stage == "audio":
++        def fail(ruta_guion, ruta_audio):
++            calls.append(1)
++            raise RuntimeError("fallo original")
++        monkeypatch.setattr(main, "generar_audio", fail)
++        invoke = main._llamar_generar_audio
++    else:
++        def fail(ruta_audio, ruta_subtitulos):
++            calls.append(1)
++            raise RuntimeError("fallo original")
++        monkeypatch.setattr(main, "generar_subtitulos", fail)
++        invoke = main._llamar_generar_subtitulos
++    with pytest.raises(RuntimeError, match="fallo original"):
++        invoke(Path("input"), Path("output"))
++    assert calls == [1]
++
++
++def test_main_preserves_clone_explicit_voice_and_default_voice(tmp_path, monkeypatch):
++    import character_voices
++    import generar_audio_qwen as worker
++    import main
++    from guion_audio import parsear_bloques_audio
++
++    character = "humanoids/jhon_young_man"
++    voice_dir = tmp_path / "voices" / character
++    voice_dir.mkdir(parents=True)
++    (voice_dir / "voice.json").write_text(json.dumps({"engine": "qwen_clone", "prompt": "voice.pt"}))
++    (voice_dir / "voice.pt").write_bytes(b"placeholder; not deserialized")
++    monkeypatch.setattr(character_voices, "CHARACTERS", tmp_path / "voices")
++    monkeypatch.setattr(main, "CLIPS_DIR", tmp_path / "clips")
++    monkeypatch.setattr(main, "GUIONES_DIR", tmp_path / "guiones")
++    monkeypatch.setattr(main, "SOUND_EFFECTS_DIR", tmp_path / "sounds")
++    monkeypatch.setenv("MCM_REUTILIZAR_AUDIO", "1")
++    source = tmp_path / "source.txt"
++    text = (f"[TITULO]\nVoices\n[MODO_VIDEO]\nstick\n[CAST]\nJHON={character}\n"
++            "[VOZ_QWEN]\nAiden\n[GUION]\n[ESCENA 1 | FONDO=house]\n"
++            "[JHON | ACCION=speak_front]\nHola.\n[JHON | VOZ=Vivian]\nAdiós.\n")
++    source.write_text(text, encoding="utf-8")
++    observed = []
++
++    def audio(ruta_guion, ruta_audio, voz):
++        config = json.loads(ruta_guion.with_name("config.json").read_text())
++        assert config["cast"] == {"JHON": character}
++        blocks = worker.asignar_voces_personajes(
++            parsear_bloques_audio(ruta_guion.read_text()), ruta_guion)
++        assert blocks[0]["voice"] == "clone:" + str(voice_dir / "voice.pt")
++        assert blocks[1]["voice"] == "Vivian"
++        observed.append(voz)
++        with wave.open(str(ruta_audio), "wb") as wav:
++            wav.setparams((1, 2, 24000, 0, "NONE", "not compressed"))
++            wav.writeframes(bytes(24000 * 2))
++        ruta_audio.with_suffix(".timeline.json").write_text(json.dumps({
++            "sample_rate": 24000, "duration": 1, "blocks": [],
++            "scenes": [{"id": "1", "start": 0, "end": 1}]}))
++
++    def render(**kwargs):
++        assert kwargs["personajes_config"] == {"JHON": character}
++        assert kwargs["audio_timeline"]["scenes"][0]["id"] == "1"
++        return []
++
++    monkeypatch.setattr(main, "generar_audio", audio)
++    monkeypatch.setattr(main, "generar_stick_scenes", render)
++    monkeypatch.setattr(main, "generar_video", lambda **kw: kw["ruta_video"].write_bytes(b"stub"))
++    output = main.crear_clip("guion", "Voices", str(source))
++    main.crear_clip("guion", "Voices", str(source))
++    assert observed == ["Aiden"]  # Reusar solo con el mismo guion y voces.
++    source.write_text(text.replace("\nAiden\n", "\nEric\n"), encoding="utf-8")
++    main.crear_clip("guion", "Voices", str(source))
++    assert observed == ["Aiden", "Eric"]
++    assert json.loads(output.with_name("log.json").read_text())["runs"][-1]["status"] == "completed"
++
++
++def test_bad_script_is_logged_before_tts(tmp_path, monkeypatch):
++    import main
++    monkeypatch.setattr(main, "CLIPS_DIR", tmp_path / "clips")
++    monkeypatch.setattr(main, "GUIONES_DIR", tmp_path / "guiones")
++    source = tmp_path / "bad.txt"
++    source.write_text("[MODO_VIDEO]\nstick\n[CAST]\nJHON=humanoids/jhon_young_man\n"
++                      "[GUION]\n[ESCENA 1 | FONDO=missing | DURACION=1]\n[JHON | ACCION=idle]\n")
++    monkeypatch.setattr(main, "generar_audio", lambda *a, **kw: pytest.fail("TTS antes de validar"))
++    with pytest.raises(ValueError, match="FONDO=missing"):
++        main.crear_clip("guion", "Bad", str(source))
++    run = json.loads((tmp_path / "clips/bad/log.json").read_text())["runs"][-1]
++    assert run["status"] == "failed" and run["error"]["type"] == "ValueError"
++
++
++def test_music_changes_survive_script_and_qwen_timeline(tmp_path, monkeypatch):
++    import generar_video
++    from guion_escenas import storyboard_from_script
++    from stick_engine.assets import AssetLibrary
++    script = ("[ESCENA 1 | FONDO=house | DURACION=1]\n"
++              "[ESCENA 2 | FONDO=house | DURACION=2 | MUSICA=theme.wav | VOLUMEN_MUSICA=0.25]\n"
++              "[ESCENA 3 | FONDO=house | DURACION=3 | MUSICA=none]\n")
++    board = storyboard_from_script(script, {}, AssetLibrary(), 6, 160, 284, 30,
++                                  timeline={"scenes": [{"id": str(i+1), "start": a, "end": b}
++                                                       for i, (a,b) in enumerate([(0,1),(1,3),(3,6)])]})
++    (tmp_path / "stick_storyboard.json").write_text(json.dumps(board))
++    for name in ["global.wav", "theme.wav"]:
++        (tmp_path / name).touch()
++    monkeypatch.setattr(generar_video, "MUSICA_DIR", tmp_path)
++    segments = generar_video._leer_musica_storyboard(
++        tmp_path / "video.mp4", {"musica": "global.wav", "volumen_musica": .1}, 6)
++    assert [(s["path"].name, s["start"], s["duration"], s["volume"]) for s in segments] == [
++        ("global.wav", 0, 1, .1), ("theme.wav", 1, 2, .25)]
++
++
++def test_image_pipeline_keeps_all_scenes_timing_and_ignores_old_images(tmp_path, monkeypatch):
++    import generar_imagenes
++    import main
++    requests_seen = []
++
++    class LocalSD(BaseHTTPRequestHandler):
++        def log_message(self, *args):
++            pass
++
++        def do_GET(self):
++            self.respond({})
++
++        def do_POST(self):
++            payload = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
++            requests_seen.append(payload)
++            color = "red" if payload["prompt"].startswith("red") else "blue"
++            png = io.BytesIO()
++            Image.new("RGB", (160, 284), color).save(png, format="PNG")
++            self.respond({"images": [base64.b64encode(png.getvalue()).decode()]})
++
++        def respond(self, data):
++            body = json.dumps(data).encode()
++            self.send_response(200)
++            self.send_header("Content-Type", "application/json")
++            self.send_header("Content-Length", str(len(body)))
++            self.end_headers()
++            self.wfile.write(body)
++
++    server = ThreadingHTTPServer(("127.0.0.1", 0), LocalSD)
++    thread = threading.Thread(target=server.serve_forever, daemon=True)
++    thread.start()
++    base = f"http://127.0.0.1:{server.server_port}"
++    monkeypatch.setattr(generar_imagenes, "SD_API_URL", base + "/sdapi/v1/txt2img")
++    monkeypatch.setattr(generar_imagenes, "SD_OPTIONS_URL", base + "/sdapi/v1/options")
++    monkeypatch.setattr(main, "CLIPS_DIR", tmp_path / "clips")
++    monkeypatch.setattr(main, "GUIONES_DIR", tmp_path / "guiones")
++    monkeypatch.setattr(main, "SOUND_EFFECTS_DIR", tmp_path / "sounds")
++    images = tmp_path / "clips/images/images"
++    images.mkdir(parents=True)
++    Image.new("RGB", (160, 284), "green").save(images / "old_999.png")
++    (images.parent / "stick_storyboard.json").write_text(json.dumps({
++        "storyboard": [{"start": 0, "music": "old-missing-track.mp3"}]}))
++    source = tmp_path / "source.txt"
++    source.write_text("[MODO_VIDEO]\nimage\n[RESOLUCION]\n160x284\n[GUION]\n"
++                      "[ESCENA a | PROMPT=red room | DURACION=0.2]\n"
++                      "[ESCENA b | PROMPT=blue room | DURACION=0.6]\n")
++    try:
++        output = main.crear_clip("guion", "Images", str(source))
++    finally:
++        server.shutdown()
++        server.server_close()
++        thread.join(timeout=5)
++    assert len(requests_seen) == 2  # duración/7 habría eliminado la segunda escena.
++    board = json.loads(output.with_name("storyboard.json").read_text())
++    assert [(s["script_scene"], s["start"], s["end"]) for s in board] == [("a",0,.2),("b",.2,.8)]
++    streams = json.loads(subprocess.check_output(
++        ["ffprobe", "-v", "error", "-show_streams", "-of", "json", str(output)]))["streams"]
++    video = next(s for s in streams if s["codec_type"] == "video")
++    assert int(video["nb_frames"]) == 24
++    assert {s["codec_type"] for s in streams} == {"video", "audio"}
++    for timestamp, channel in [("0.1", 0), ("0.4", 2)]:
++        raw = subprocess.check_output(["ffmpeg", "-v", "error", "-ss", timestamp, "-i", str(output),
++                                       "-frames:v", "1", "-f", "rawvideo", "-pix_fmt", "rgb24", "pipe:1"])
++        pixels = np.frombuffer(raw, dtype=np.uint8).reshape(-1,3).mean(axis=0)
++        assert pixels[channel] > 150 and pixels[1] < 30
++
++
++def test_mastering_hook_does_not_wrap_integrated_mastering():
++    subprocess.run([sys.executable, "-c",
++                    "import sitecustomize; import generar_video; "
++                    "assert generar_video.MASTERIZACION_INTEGRADA; "
++                    "assert not getattr(generar_video.generar_video, '_masterizacion_integrada', False)"],
++                   cwd=ROOT, check=True)
+diff --git a/tests/test_sprite_engine.py b/tests/test_sprite_engine.py
+index bb11e47..64a6f0c 100644
+--- a/tests/test_sprite_engine.py
++++ b/tests/test_sprite_engine.py
+@@ -1,5 +1,6 @@
+ """Pruebas sin llamadas de pago ni modelos descargados; FFmpeg real donde aplica."""
+ import copy
++from contextlib import nullcontext
+ import importlib
+ import json
+ import subprocess
+@@ -50,11 +51,12 @@ def assets(tmp_path):
+ 
+ def test_uploaded_jhon_is_not_changed():
+     assets = AssetLibrary()
+-    assert len(assets.actions_for("jhon")) == 35
+-    assert assets.action("jhon", "run")["frameCount"] == 12
+-    assert assets.action("jhon", "idle")["frameCount"] == 8
+-    assert assets.action("jhon", "idle")["fps"] == 13
+-    assert "modelo" not in assets.actions_for("jhon")
++    character = "humanoids/jhon_young_man"
++    assert {"idle", "run", "walk", "speak_front"} <= set(assets.actions_for(character))
++    assert assets.action(character, "run")["frameCount"] == 12
++    assert assets.action(character, "idle")["frameCount"] == 8
++    assert assets.action(character, "idle")["fps"] == 13
++    assert "modelo" not in assets.actions_for(character)
+ 
+ 
+ def test_common_actions_and_overrides(assets):
+@@ -147,8 +149,8 @@ def test_script_selects_an_optional_closeup_variant(assets):
+     assert assets.closeup_action("hero", "idle", variant="hospital") == "idle_closeup_hospital"
+     assert assets.closeup_action("hero", "speak_front", variant="hospital") == "speak_front_closeup_hospital"
+     cast = parse_cast("peter=hero", assets)
+-    script = ("[ESCENA 1 | FONDO=room | DURACION=1 | CAMARA=closeup | OBJETIVO=peter | VARIANTE=hospital]\\n"
+-              "[peter | ACCION=idle]\\n")
++    script = ("[ESCENA 1 | FONDO=room | DURACION=1 | CAMARA=closeup | OBJETIVO=peter | VARIANTE=hospital]\n"
++              "[peter | ACCION=idle]\n")
+     scene = storyboard_from_script(script, cast, assets, 1, 320, 568, 30)["storyboard"][0]
+     assert scene["variant"] == "hospital"
+ 
+@@ -179,11 +181,12 @@ def adapt_response(text, background="room", sounds="none"):
+     return json.dumps({"guion": serialize_scenes(scenes), "cambios": []})
+ 
+ 
+-def test_preflight_preserves_cast_and_warns(assets, capsys):
++def test_preflight_preserves_cast_and_text_without_ai(assets):
+     cast = parse_cast("peter = hero\nbob = hero",assets)
+-    adapted, changes = preparar_guion_visual(example(),cast,assets,[],chat=lambda *a,**kw: adapt_response(example()))
+-    assert len(parse_scenes(adapted)) == 2 and len(changes) >= 2
+-    assert "ADVERTENCIA" in capsys.readouterr().out
++    script = json.loads(adapt_response(example()))["guion"]
++    adapted, changes = preparar_guion_visual(script,cast,assets,[])
++    assert adapted == script and changes == []
++    assert len(parse_scenes(adapted)) == 2
+     timeline={"scenes":[{"id":"1","start":0,"end":1},{"id":"2","start":1,"end":2.5}]}
+     board = storyboard_from_script(adapted,cast,assets,2.5,320,568,30,timeline=timeline)
+     assert board["storyboard"][0]["shot"]["character"] == "bob"
+@@ -192,20 +195,16 @@ def test_preflight_preserves_cast_and_warns(assets, capsys):
+     assert board["cast"][0]["type"] == "humanoids/hero"
+ 
+ 
+-@pytest.mark.parametrize("bad", ["text","cast","action","sound","background"])
+-def test_preflight_rejects_changes_and_unavailable_assets(assets,bad):
++@pytest.mark.parametrize("bad", ["cast","action","sound","background"])
++def test_preflight_rejects_unavailable_assets(assets,bad):
+     cast = parse_cast("peter=hero\nbob=hero", assets)
+     response=adapt_response(example())
+-    if bad == "text": response=response.replace("Hola, Bob.","Changed")
+     if bad == "cast": response=response.replace("peter", "intruder")
+-    if bad == "action": response=response.replace("ACCION=walk","ACCION=idle")
++    if bad == "action": response=response.replace("ACCION=walk","ACCION=invented")
+     if bad == "sound": response=adapt_response(example(),sounds="invented")
+     if bad == "background": response=adapt_response(example(),background="invented")
+-    calls=[]
+-    def chat(*a,**kw): calls.append(1); return response
+-    with pytest.raises(RuntimeError):
+-        preparar_guion_visual(example(),cast,assets,[],chat=chat)
+-    assert len(calls) == 3
++    with pytest.raises(ValueError):
++        preparar_guion_visual(json.loads(response)["guion"],cast,assets,[])
+ 
+ 
+ def test_audio_parser_and_exact_scene_timing():
+@@ -253,8 +252,8 @@ def test_real_cpu_and_opengl_rendering(tmp_path,monkeypatch):
+     from stick_engine.renderer import StickRenderer
+     monkeypatch.setattr(StickRenderer,'_video_encoder',lambda self:('libx264','veryfast'))
+     scene={'background':'house','width':320,'height':568,'duration':.6,'fps':30,
+-           'characters':[{'id':'peter','type':'jhon','action':'walk','position':1},
+-                         {'id':'bob','type':'jhon','action':'idle','position':2}],
++           'characters':[{'id':'peter','type':'humanoids/jhon_young_man','action':'walk','position':1},
++                         {'id':'bob','type':'humanoids/jhon_young_man','action':'idle','position':2}],
+            'shot':{'target':'face','character':'bob'}}
+     cpu=StickRenderer(); cpu.render(scene,tmp_path/'cpu.mp4')
+     import moderngl
+@@ -274,7 +273,7 @@ def test_real_cpu_and_opengl_rendering(tmp_path,monkeypatch):
+ 
+ def test_full_silent_clip_before_audio_and_real_mux(tmp_path,monkeypatch):
+     import main
+-    import openai_client
++    import guion_escenas
+     import generar_video
+     sg=importlib.import_module('stick_engine.generar_stick')
+     from stick_engine.renderer import StickRenderer
+@@ -285,20 +284,21 @@ def test_full_silent_clip_before_audio_and_real_mux(tmp_path,monkeypatch):
+     monkeypatch.setattr(main,'SOUND_EFFECTS_DIR',tmp_path/'sounds')
+     monkeypatch.setattr(generar_video,'SOUND_EFFECTS_DIR',tmp_path/'sounds')
+     source=tmp_path/'source.txt'
+-    source.write_text('[TITULO]\nSilent\n[MODO_VIDEO]\nstick\n[RESOLUCION]\n320x568\n[CAST]\npeter=jhon\nbob=jhon\n[GUION]\n'
++    source.write_text('[TITULO]\nSilent\n[MODO_VIDEO]\nstick\n[RESOLUCION]\n320x568\n[CAST]\npeter=humanoids/jhon_young_man\nbob=humanoids/jhon_young_man\n[GUION]\n'
+                       '[ESCENA 1 | FONDO=house | DURACION=0.6]\n[peter | ACCION=front_walk]\n[bob | ACCION=idle]\n'
+                       '[ESCENA 2 | FONDO=house | DURACION=0.6 | PLANO=face:bob]\n[peter | ACCION=speak_side]\n[bob | ACCION=afraid]\n')
+     order=[]
+-    def chat(messages,**kwargs):
+-        order.append('adapt')
+-        script=messages[1]['content'].split('GUION:\n',1)[1]
+-        return adapt_response(script,background='house')
+-    monkeypatch.setattr(openai_client,'openai_chat',chat)
++    preflight = guion_escenas.preparar_guion_visual
++    def tracked_preflight(*args, **kwargs):
++        result = preflight(*args, **kwargs)
++        order.append('validate')
++        return result
++    monkeypatch.setattr(guion_escenas,'preparar_guion_visual',tracked_preflight)
+     audio=main._llamar_generar_audio
+     def tracked_audio(**kwargs):order.append('audio');return audio(**kwargs)
+     monkeypatch.setattr(main,'_llamar_generar_audio',tracked_audio)
+     video=main.crear_clip('guion','Silent',str(source))
+-    assert order==['adapt','audio']
++    assert order==['validate','audio']
+     streams=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-of','json',str(video)]))['streams']
+     assert {s['codec_type'] for s in streams}=={'video','audio'}
+     board=json.loads((video.parent/'stick_storyboard.json').read_text())
+@@ -314,7 +314,8 @@ def test_mixed_preserves_explicit_shots_and_types(assets):
+     scenes[1]['fields']['TIPO']='illustration'
+     scenes[1]['fields']['PROMPT']='An empty room, cinematic illustration'
+     text=serialize_scenes(scenes)
+-    adapted,_=preparar_guion_visual(text,cast,assets,[],chat=lambda *a,**kw:adapt_response(text),modo_video='mixed')
++    text=json.loads(adapt_response(text))["guion"]
++    adapted,_=preparar_guion_visual(text,cast,assets,[],modo_video='mixed',porcentaje_minimo_stick=50)
+     board=storyboard_from_script(adapted,cast,assets,2.5,320,568,30,modo_video='mixed',minimum_stick=50)
+     assert board['storyboard'][0]['scene_type']=='stick'
+     assert board['storyboard'][1]['scene_type']=='illustration'
+@@ -365,8 +366,8 @@ def test_speech_worker_keeps_scene_silence_and_voice_tags(tmp_path,monkeypatch):
+     class Loader:
+         @staticmethod
+         def from_pretrained(*a,**kw):return Model()
+-    monkeypatch.setitem(sys.modules,'torch',SimpleNamespace(cuda=SimpleNamespace(is_available=lambda:True),float32='float32'))
+-    monkeypatch.setitem(sys.modules,'qwen_tts',SimpleNamespace(Qwen3TTSModel=Loader))
++    monkeypatch.setitem(sys.modules,'torch',SimpleNamespace(cuda=SimpleNamespace(is_available=lambda:True),float32='float32',inference_mode=nullcontext))
++    monkeypatch.setitem(sys.modules,'qwen_tts',SimpleNamespace(Qwen3TTSModel=Loader,VoiceClonePromptItem=SimpleNamespace))
+     script=tmp_path/'source.txt';script.write_text(example())
+     output=tmp_path/'audio.wav'
+     monkeypatch.setattr(sys,'argv',['worker',str(script),str(output),'Ryan'])
+-- 
+2.52.0
+

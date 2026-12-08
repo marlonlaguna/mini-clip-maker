@@ -1,0 +1,126 @@
+[TITULO]
+Bienvenida al curso de Amazon CloudWatch
+
+[MODO_VIDEO]
+stick
+
+[PORCENTAJE_MINIMO_STICK]
+100
+
+[PERMITIR_FONDOS_AUTOMATICOS]
+no
+
+[RESOLUCION]
+1920x1080
+
+[IDIOMA]
+Spanish
+
+[SUBTITULOS_KARAOKE]
+no
+
+[MUSICA]
+none
+
+[VOLUMEN_MUSICA]
+0
+
+[USAR_EFECTOS_SONIDO]
+no
+
+[CAST]
+ANA = humanoids/ana_young_woman
+
+[GUION]
+
+[ESCENA cw1 | FONDO=blanco | CAMARA=normal | PLANO=full_body]
+[NARRADOR | VOZ=Ryan | IDIOMA=Spanish | PAUSA=0.18]
+Te doy la bienvenida al curso de Amazon CloudWatch. Aquí aprenderás a monitorear tus aplicaciones en AWS, detectar cuándo algo falla y decidir qué revisar primero. Trabajaremos con tres fuentes de información: métricas, logs y trazas. A lo largo del curso las vas a usar para investigar problemas y configurar avisos.
+[TEXTO | CONTENIDO=Bienvenido a Amazon CloudWatch | X=0.5 | Y=0.19 | TAMANO=66 | COLOR=#172B45 | FONDO=#FFFFFF00 | BORDE=#FFFFFF00 | PADDING_X=26 | PADDING_Y=16]
+[TEXTO | CONTENIDO=Métricas | X=0.2 | Y=0.49 | TAMANO=43 | COLOR=#FFFFFF | FONDO=#163650 | BORDE=#FFFFFF00 | PADDING_X=26 | PADDING_Y=16]
+[TEXTO | CONTENIDO=Logs | X=0.5 | Y=0.49 | TAMANO=43 | COLOR=#FFFFFF | FONDO=#163650 | BORDE=#FFFFFF00 | PADDING_X=26 | PADDING_Y=16]
+[TEXTO | CONTENIDO=Trazas | X=0.8 | Y=0.49 | TAMANO=43 | COLOR=#FFFFFF | FONDO=#163650 | BORDE=#FFFFFF00 | PADDING_X=26 | PADDING_Y=16]
+
+[ESCENA cw2 | FONDO=blanco | CAMARA=normal | PLANO=full_body]
+[NARRADOR | VOZ=Ryan | IDIOMA=Spanish | PAUSA=0.18]
+En la primera parte del curso aprenderás a consultar métricas, reunirlas en un panel y configurar una alarma con tus propios límites. También usarás CloudWatch Logs Insights para buscar y analizar registros.
+[TEXTO | CONTENIDO=Paneles, alarmas y consultas | X=0.5 | Y=0.19 | TAMANO=66 | COLOR=#172B45 | FONDO=#FFFFFF00 | BORDE=#FFFFFF00 | PADDING_X=26 | PADDING_Y=16]
+[TEXTO | CONTENIDO=Panel | X=0.2 | Y=0.49 | TAMANO=43 | COLOR=#FFFFFF | FONDO=#163650 | BORDE=#FFFFFF00 | PADDING_X=26 | PADDING_Y=16]
+[TEXTO | CONTENIDO=Alarma | X=0.5 | Y=0.49 | TAMANO=43 | COLOR=#FFFFFF | FONDO=#163650 | BORDE=#FFFFFF00 | PADDING_X=26 | PADDING_Y=16]
+[TEXTO | CONTENIDO=Logs Insights | X=0.8 | Y=0.49 | TAMANO=43 | COLOR=#FFFFFF | FONDO=#163650 | BORDE=#FFFFFF00 | PADDING_X=26 | PADDING_Y=16]
+[TEXTO | CONTENIDO=Tiempo de respuesta · Tasa de errores | X=0.5 | Y=0.72 | TAMANO=41 | COLOR=#172B45 | FONDO=#FFFFFF00 | BORDE=#FFFFFF00 | PADDING_X=26 | PADDING_Y=16]
+
+[ESCENA cw3 | FONDO=blanco | CAMARA=normal | PLANO=full_body]
+[NARRADOR | VOZ=Ryan | IDIOMA=Spanish | PAUSA=0.18]
+En la segunda parte veremos cómo monitorear aplicaciones, bases de datos, funciones Lambda y contenedores. Aprenderás a usar visitas simuladas para comprobar si una aplicación responde y a observar qué experimentan los usuarios reales.
+[TEXTO | CONTENIDO=Aplicaciones e infraestructura | X=0.5 | Y=0.19 | TAMANO=66 | COLOR=#172B45 | FONDO=#FFFFFF00 | BORDE=#FFFFFF00 | PADDING_X=26 | PADDING_Y=16]
+[TEXTO | CONTENIDO=Visitas simuladas | X=0.28 | Y=0.49 | TAMANO=43 | COLOR=#FFFFFF | FONDO=#163650 | BORDE=#FFFFFF00 | PADDING_X=26 | PADDING_Y=16]
+[TEXTO | CONTENIDO=Usuarios reales | X=0.72 | Y=0.49 | TAMANO=43 | COLOR=#FFFFFF | FONDO=#163650 | BORDE=#FFFFFF00 | PADDING_X=26 | PADDING_Y=16]
+[TEXTO | CONTENIDO=Aplicaciones · Bases de datos · Lambda · Contenedores | X=0.5 | Y=0.72 | TAMANO=41 | COLOR=#172B45 | FONDO=#FFFFFF00 | BORDE=#FFFFFF00 | PADDING_X=26 | PADDING_Y=16]
+
+[ESCENA cw4 | FONDO=blanco | CAMARA=normal | PLANO=full_body]
+[NARRADOR | VOZ=Ryan | IDIOMA=Spanish | PAUSA=0.18]
+Después veremos cómo recoger datos con el agente de CloudWatch y con OpenTelemetry. También aprenderás cómo organizar el monitoreo cuando tienes recursos repartidos entre varias cuentas de AWS.
+[TEXTO | CONTENIDO=Cómo se recogen los datos | X=0.5 | Y=0.19 | TAMANO=66 | COLOR=#172B45 | FONDO=#FFFFFF00 | BORDE=#FFFFFF00 | PADDING_X=26 | PADDING_Y=16]
+[TEXTO | CONTENIDO=Agente de CloudWatch + OpenTelemetry | X=0.5 | Y=0.49 | TAMANO=54 | COLOR=#FFFFFF | FONDO=#163650 | BORDE=#FFFFFF00 | PADDING_X=26 | PADDING_Y=16]
+[TEXTO | CONTENIDO=Recursos en varias cuentas → Monitoreo | X=0.5 | Y=0.72 | TAMANO=41 | COLOR=#172B45 | FONDO=#FFFFFF00 | BORDE=#FFFFFF00 | PADDING_X=26 | PADDING_Y=16]
+
+[ESCENA cw5 | FONDO=blanco | CAMARA=normal | PLANO=full_body]
+[NARRADOR | VOZ=Ryan | IDIOMA=Spanish | PAUSA=0.18]
+También exploraremos el monitoreo de red, los costos del servicio y cómo CloudWatch Omni puede ayudarte a consultar datos en lenguaje natural y evaluar respuestas de agentes de IA.
+[TEXTO | CONTENIDO=Red, costos y CloudWatch Omni | X=0.5 | Y=0.19 | TAMANO=66 | COLOR=#172B45 | FONDO=#FFFFFF00 | BORDE=#FFFFFF00 | PADDING_X=26 | PADDING_Y=16]
+[TEXTO | CONTENIDO=Red | X=0.2 | Y=0.49 | TAMANO=43 | COLOR=#FFFFFF | FONDO=#163650 | BORDE=#FFFFFF00 | PADDING_X=26 | PADDING_Y=16]
+[TEXTO | CONTENIDO=Costos | X=0.5 | Y=0.49 | TAMANO=43 | COLOR=#FFFFFF | FONDO=#163650 | BORDE=#FFFFFF00 | PADDING_X=26 | PADDING_Y=16]
+[TEXTO | CONTENIDO=CloudWatch Omni | X=0.8 | Y=0.49 | TAMANO=43 | COLOR=#FFFFFF | FONDO=#163650 | BORDE=#FFFFFF00 | PADDING_X=26 | PADDING_Y=16]
+[TEXTO | CONTENIDO=Consultas en lenguaje natural · Evaluación de agentes | X=0.5 | Y=0.72 | TAMANO=41 | COLOR=#172B45 | FONDO=#FFFFFF00 | BORDE=#FFFFFF00 | PADDING_X=26 | PADDING_Y=16]
+
+[ESCENA cw6 | FONDO=blanco | CAMARA=normal | PLANO=full_body]
+[NARRADOR | VOZ=Ryan | IDIOMA=Spanish | PAUSA=0.18]
+Para ver cómo se conectan estos temas, tomemos una API de pedidos en AWS. Un cliente te dice que la página tarda demasiado en cargar. Poco después, alguien más te avisa que su pedido falló.
+[TEXTO | CONTENIDO=La API de pedidos empieza a fallar | X=0.5 | Y=0.19 | TAMANO=66 | COLOR=#172B45 | FONDO=#FFFFFF00 | BORDE=#FFFFFF00 | PADDING_X=26 | PADDING_Y=16]
+[TEXTO | CONTENIDO=Cliente → API de pedidos → Base de datos | X=0.5 | Y=0.49 | TAMANO=54 | COLOR=#FFFFFF | FONDO=#163650 | BORDE=#FFFFFF00 | PADDING_X=26 | PADDING_Y=16]
+[TEXTO | CONTENIDO=Solicitudes lentas · Pedidos fallidos | X=0.5 | Y=0.72 | TAMANO=41 | COLOR=#172B45 | FONDO=#FFFFFF00 | BORDE=#FFFFFF00 | PADDING_X=26 | PADDING_Y=16]
+
+[ESCENA cw7 | FONDO=blanco | CAMARA=normal | PLANO=full_body]
+[NARRADOR | VOZ=Ryan | IDIOMA=Spanish | PAUSA=0.18]
+¿Por dónde empiezas? Puede ser un problema de la aplicación, de la base de datos o de la conexión entre ambas. Además, necesitas saber si les pasa a todos los usuarios o solo a algunos. Veamos qué aporta cada señal a esa investigación.
+[TEXTO | CONTENIDO=¿Por dónde empezarías? | X=0.5 | Y=0.19 | TAMANO=66 | COLOR=#172B45 | FONDO=#FFFFFF00 | BORDE=#FFFFFF00 | PADDING_X=26 | PADDING_Y=16]
+[TEXTO | CONTENIDO=Aplicación | X=0.2 | Y=0.49 | TAMANO=43 | COLOR=#FFFFFF | FONDO=#163650 | BORDE=#FFFFFF00 | PADDING_X=26 | PADDING_Y=16]
+[TEXTO | CONTENIDO=Conexión | X=0.5 | Y=0.49 | TAMANO=43 | COLOR=#FFFFFF | FONDO=#163650 | BORDE=#FFFFFF00 | PADDING_X=26 | PADDING_Y=16]
+[TEXTO | CONTENIDO=Base de datos | X=0.8 | Y=0.49 | TAMANO=43 | COLOR=#FFFFFF | FONDO=#163650 | BORDE=#FFFFFF00 | PADDING_X=26 | PADDING_Y=16]
+[TEXTO | CONTENIDO=¿A todos los usuarios o solo a algunos? | X=0.5 | Y=0.72 | TAMANO=41 | COLOR=#172B45 | FONDO=#FFFFFF00 | BORDE=#FFFFFF00 | PADDING_X=26 | PADDING_Y=16]
+
+[ESCENA cw8 | FONDO=blanco | CAMARA=normal | PLANO=full_body]
+[NARRADOR | VOZ=Ryan | IDIOMA=Spanish | PAUSA=0.18]
+Primero, las métricas. Son números que podemos seguir a lo largo del tiempo. Por ejemplo, si nuestra API suele responder en doscientos milisegundos y de repente tarda dos segundos, una gráfica nos ayuda a ver cuándo empezó el problema y cuánto duró.
+[TEXTO | CONTENIDO=Métricas | X=0.5 | Y=0.19 | TAMANO=66 | COLOR=#172B45 | FONDO=#FFFFFF00 | BORDE=#FFFFFF00 | PADDING_X=26 | PADDING_Y=16]
+[TEXTO | CONTENIDO=200 ms → 2 s | X=0.5 | Y=0.49 | TAMANO=54 | COLOR=#FFFFFF | FONDO=#163650 | BORDE=#FFFFFF00 | PADDING_X=26 | PADDING_Y=16]
+[TEXTO | CONTENIDO=Tiempo de respuesta · Antes y durante el incidente | X=0.5 | Y=0.72 | TAMANO=41 | COLOR=#172B45 | FONDO=#FFFFFF00 | BORDE=#FFFFFF00 | PADDING_X=26 | PADDING_Y=16]
+
+[ESCENA cw9 | FONDO=blanco | CAMARA=normal | PLANO=full_body]
+[NARRADOR | VOZ=Ryan | IDIOMA=Spanish | PAUSA=0.18]
+Después están los logs, también llamados registros. Nos cuentan qué ocurrió. En nuestro ejemplo, podríamos encontrar un mensaje que diga que la conexión a la base de datos superó el tiempo de espera.
+[TEXTO | CONTENIDO=Logs | X=0.5 | Y=0.19 | TAMANO=66 | COLOR=#172B45 | FONDO=#FFFFFF00 | BORDE=#FFFFFF00 | PADDING_X=26 | PADDING_Y=16]
+[TEXTO | CONTENIDO=Tiempo de espera agotado | X=0.5 | Y=0.49 | TAMANO=54 | COLOR=#FFFFFF | FONDO=#163650 | BORDE=#FFFFFF00 | PADDING_X=26 | PADDING_Y=16]
+[TEXTO | CONTENIDO=Registro de ejemplo · Conexión a la base de datos | X=0.5 | Y=0.72 | TAMANO=41 | COLOR=#172B45 | FONDO=#FFFFFF00 | BORDE=#FFFFFF00 | PADDING_X=26 | PADDING_Y=16]
+
+[ESCENA cw10 | FONDO=blanco | CAMARA=normal | PLANO=full_body]
+[NARRADOR | VOZ=Ryan | IDIOMA=Spanish | PAUSA=0.18]
+Y por último están las trazas. Una traza sigue una solicitud desde que entra a la aplicación y muestra cuánto tarda en cada paso. Podríamos ver, por ejemplo, que de los dos segundos que tardó la API, casi todo ese tiempo se fue esperando una consulta a la base de datos.
+[TEXTO | CONTENIDO=Trazas | X=0.5 | Y=0.19 | TAMANO=66 | COLOR=#172B45 | FONDO=#FFFFFF00 | BORDE=#FFFFFF00 | PADDING_X=26 | PADDING_Y=16]
+[TEXTO | CONTENIDO=Solicitud → API → Consulta a la base de datos | X=0.5 | Y=0.49 | TAMANO=54 | COLOR=#FFFFFF | FONDO=#163650 | BORDE=#FFFFFF00 | PADDING_X=26 | PADDING_Y=16]
+[TEXTO | CONTENIDO=Duración total de ejemplo  ·  2 s | X=0.5 | Y=0.72 | TAMANO=41 | COLOR=#172B45 | FONDO=#FFFFFF00 | BORDE=#FFFFFF00 | PADDING_X=26 | PADDING_Y=16]
+
+[ESCENA cw11 | FONDO=blanco | CAMARA=normal | PLANO=full_body]
+[NARRADOR | VOZ=Ryan | IDIOMA=Spanish | PAUSA=0.18]
+Al final del curso, quiero que puedas mirar una gráfica, reconocer cuándo empezó un problema y decidir qué revisar después. Y que puedas preparar un aviso para enterarte la próxima vez, antes de que te escriba un cliente.
+[TEXTO | CONTENIDO=De la gráfica a la investigación | X=0.5 | Y=0.19 | TAMANO=66 | COLOR=#172B45 | FONDO=#FFFFFF00 | BORDE=#FFFFFF00 | PADDING_X=26 | PADDING_Y=16]
+[TEXTO | CONTENIDO=Métrica → Traza → Consulta lenta | X=0.5 | Y=0.49 | TAMANO=54 | COLOR=#FFFFFF | FONDO=#163650 | BORDE=#FFFFFF00 | PADDING_X=26 | PADDING_Y=16]
+[TEXTO | CONTENIDO=Una alarma te ayuda a enterarte antes | X=0.5 | Y=0.72 | TAMANO=41 | COLOR=#172B45 | FONDO=#FFFFFF00 | BORDE=#FFFFFF00 | PADDING_X=26 | PADDING_Y=16]
+
+[ESCENA cw12 | FONDO=blanco | CAMARA=normal | PLANO=full_body]
+[NARRADOR | VOZ=Ryan | IDIOMA=Spanish | PAUSA=0.18]
+Vamos a empezar por lo primero. Abriremos CloudWatch y veremos qué nos puede contar una métrica sobre nuestra aplicación.
+[TEXTO | CONTENIDO=Empecemos con una métrica | X=0.5 | Y=0.19 | TAMANO=66 | COLOR=#172B45 | FONDO=#FFFFFF00 | BORDE=#FFFFFF00 | PADDING_X=26 | PADDING_Y=16]
+[TEXTO | CONTENIDO=Amazon CloudWatch | X=0.5 | Y=0.49 | TAMANO=54 | COLOR=#FFFFFF | FONDO=#163650 | BORDE=#FFFFFF00 | PADDING_X=26 | PADDING_Y=16]
+[TEXTO | CONTENIDO=Primera práctica · Tiempo de respuesta | X=0.5 | Y=0.72 | TAMANO=41 | COLOR=#172B45 | FONDO=#FFFFFF00 | BORDE=#FFFFFF00 | PADDING_X=26 | PADDING_Y=16]

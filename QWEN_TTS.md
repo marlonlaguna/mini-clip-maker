@@ -28,3 +28,39 @@ $env:QWEN_PYTHON = "C:\ruta\a\mini-clip-maker\.venv-qwen\Scripts\python.exe"
 `generar_audio.py` inicia el worker `generar_audio_qwen.py` en ese entorno.
 El worker divide guiones largos en fragmentos y escribe el WAV en la ruta que
 Mini Clip Maker usa para subtítulos y montaje.
+
+## Idioma por intervención
+
+El idioma predeterminado es `Auto`. Para fijarlo globalmente, antes de `[GUION]`:
+
+```text
+[IDIOMA]
+Spanish
+```
+
+Cada intervención puede cambiarlo, conservando el mismo personaje y voz:
+
+```text
+[ANA | ACCION=speak_front | VOZ=Vivian | IDIOMA=English]
+Achieve.
+[ANA | VOZ=Vivian | IDIOMA=Spanish]
+Lograr o alcanzar.
+```
+
+La prioridad es `IDIOMA` de la intervención, después `[IDIOMA]` global y,
+finalmente, `Auto`. Se aceptan los idiomas de Qwen y alias como `en`, `es`,
+`inglés` y `español`. No se intenta identificar palabras sueltas automáticamente.
+
+El idioma se aplica a voces predefinidas y clonadas. Los fragmentos se generan
+por separado y el timeline y los subtítulos se calculan a partir del audio nuevo.
+Un idioma no soportado se rechaza antes de cargar el modelo.
+
+El worker conserva su llamada anterior con tres argumentos y admite un cuarto
+argumento opcional de idioma. El audio anterior al soporte multilingüe se
+regenera incluso si `MCM_REUTILIZAR_AUDIO=1` está activado.
+
+Prueba breve incluida:
+
+```bat
+py -3.12 main.py --guion "prueba-idiomas" "prueba-idiomas.txt"
+```

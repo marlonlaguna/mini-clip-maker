@@ -6,6 +6,7 @@ hasta que la nueva pista se haya codificado correctamente.
 from __future__ import annotations
 
 import json
+import math
 import os
 import re
 import subprocess
@@ -55,6 +56,11 @@ def masterizar_video(ruta_video, *, objetivo_lufs=-16.0, pico_dbtp=-1.5, lra=9.0
         "-f", "null", os.devnull,
     ])
     valores = _mediciones(analisis.stderr)
+    # loudnorm devuelve -inf para silencio digital; no existe una ganancia
+    # finita que normalizar. Conservar la pista en vez de pasar -inf al filtro.
+    if not math.isfinite(float(valores["input_i"])):
+        print("[MASTER] Pista sin señal audible; se conserva el silencio.")
+        return ruta
     segundo_filtro = (
         filtro
         + f":measured_I={valores['input_i']}"

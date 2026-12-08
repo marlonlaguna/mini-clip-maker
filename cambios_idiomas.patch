@@ -1,0 +1,2035 @@
+From 383d9230d10bfe17bf88d587ea293d3da5305a71 Mon Sep 17 00:00:00 2001
+From: Codex <codex@openai.com>
+Date: Sun, 8 Nov 2026 17:19:18 -0600
+Subject: [PATCH] feat: support explicit speech languages and bilingual English
+ lessons
+
+---
+ LEEME_IDIOMAS_2026-11-08.md        |  91 +++
+ QWEN_TTS.md                        |  36 ++
+ audio_timeline.py                  |  17 +-
+ generar_audio.py                   |   6 +
+ generar_audio_qwen.py              |  18 +-
+ guion_audio.py                     |   7 +-
+ guion_escenas.py                   |   9 +-
+ guiones/advance-english.txt        | 871 ++++++++++++++++++++++++-----
+ guiones/prueba-idiomas.txt         |  46 ++
+ idiomas_audio.py                   |  49 ++
+ main.py                            |  18 +-
+ tests/test_audio_languages.py      | 197 +++++++
+ tests/test_pipeline_regressions.py |   1 +
+ tests/test_sprite_engine.py        |   2 +-
+ 14 files changed, 1220 insertions(+), 148 deletions(-)
+ create mode 100644 LEEME_IDIOMAS_2026-11-08.md
+ create mode 100644 guiones/prueba-idiomas.txt
+ create mode 100644 idiomas_audio.py
+ create mode 100644 tests/test_audio_languages.py
+
+diff --git a/LEEME_IDIOMAS_2026-11-08.md b/LEEME_IDIOMAS_2026-11-08.md
+new file mode 100644
+index 0000000..a80ea4b
+--- /dev/null
++++ b/LEEME_IDIOMAS_2026-11-08.md
+@@ -0,0 +1,91 @@
++# Inglés y español por intervención
++
++## Instalar
++
++Extrae este paquete en la raíz de `mini-clip-maker`, donde está `main.py`,
++y reemplaza los archivos conservando las subcarpetas. Incluye las correcciones
++anteriores y todos los archivos completos necesarios para el cambio de idioma.
++El archivo nuevo `idiomas_audio.py` también debe quedar en esa raíz.
++
++No requiere cambiar de modelo ni recrear las voces clonadas.
++
++## Probar primero un video corto
++
++```bat
++py -3.12 main.py --guion "prueba-idiomas" "prueba-idiomas.txt"
++```
++
++El guion contiene vocabulario inglés, traducciones y las palabras `once` y
++`pie` en ambos idiomas, con las mismas voces para comparar la pronunciación.
++Los mensajes `[QWEN]` indican el idioma de cada fragmento.
++
++Después puedes generar el curso completo:
++
++```bat
++py -3.12 main.py --guion "advance-english" "advance-english.txt"
++```
++
++## Formato
++
++Un idioma opcional para todo el archivo, antes de `[GUION]`:
++
++```text
++[IDIOMA]
++Auto
++```
++
++Y un idioma explícito para cada intervención que lo necesite:
++
++```text
++[ESCENA vocabulario | FONDO=classroom]
++[ANA | ACCION=speak_front | VOZ=Vivian | IDIOMA=English | PAUSA=0.18]
++Achieve.
++[ANA | VOZ=Vivian | IDIOMA=Spanish | PAUSA=0.45]
++Lograr o alcanzar.
++```
++
++`IDIOMA` de la intervención tiene prioridad sobre el idioma global. Si ambos
++se omiten, se utiliza `Auto`. También se aceptan `en`, `es`, `inglés` y
++`español`. Las frases que mezclan idiomas pueden dividirse en varias
++intervenciones del mismo personaje dentro de la misma escena.
++
++Las etiquetas no se leen ni aparecen en los subtítulos. La voz explícita,
++la voz clonada, las acciones, las pausas y las escenas siguen funcionando.
++
++## Guion advance-english actualizado
++
++Se conservan sus 74 escenas, los 60 términos, las tres repeticiones, la historia,
++las voces, los fondos y todos los textos visibles. Cada palabra inglesa y su
++traducción española tienen ahora su propio bloque con idioma explícito.
++La introducción y la historia llevan `IDIOMA=English`.
++
++El programa genera audio nuevo y recalcula la duración de cada intervención,
++los subtítulos y la sincronización de escenas. El audio generado antes de este
++cambio se descarta de la reutilización, incluso si `MCM_REUTILIZAR_AUDIO=1`.
++Si se cambia el idioma global también se regenera.
++
++En `audio.timeline.json` queda el idioma utilizado por bloque. El diagnóstico
++de la ejecución sigue guardándose en `clips/<titulo>/log.json`.
++
++## Comprobaciones
++
++Resultado en este entorno: **75 pruebas aprobadas** y **68 guiones / 1244
++escenas** validados con los recursos locales. Se verificó que el texto hablado,
++los encabezados de escena y los textos visibles del curso no cambiasen.
++
++Las pruebas cubren el recorrido completo de las etiquetas, los idiomas que
++reciben las llamadas CustomVoice y VoiceClone, la prioridad sobre el idioma
++global, la invalidación del audio anterior, las pausas y los tiempos de
++subtítulos. Se conserva la llamada antigua al worker y el formato de guiones
++anteriores. La lista de pruebas puede ejecutarse con:
++
++```bat
++py -3.12 -m pip install -r requirements-test.txt
++py -3.12 -m pytest -q
++```
++
++La síntesis real con Qwen/CUDA no se ha ejecutado en este entorno. Las pruebas
++de voz usan un modelo simulado para verificar los parámetros y la sincronización;
++la pronunciación y el acento deben escucharse en el PC que tiene Qwen instalado.
++Indicar el idioma corrige la configuración; la calidad fonética sigue dependiendo
++del modelo y de la voz elegida.
+diff --git a/QWEN_TTS.md b/QWEN_TTS.md
+index 610da28..fc99f46 100644
+--- a/QWEN_TTS.md
++++ b/QWEN_TTS.md
+@@ -28,3 +28,39 @@ $env:QWEN_PYTHON = "C:\ruta\a\mini-clip-maker\.venv-qwen\Scripts\python.exe"
+ `generar_audio.py` inicia el worker `generar_audio_qwen.py` en ese entorno.
+ El worker divide guiones largos en fragmentos y escribe el WAV en la ruta que
+ Mini Clip Maker usa para subtítulos y montaje.
++
++## Idioma por intervención
++
++El idioma predeterminado es `Auto`. Para fijarlo globalmente, antes de `[GUION]`:
++
++```text
++[IDIOMA]
++Spanish
++```
++
++Cada intervención puede cambiarlo, conservando el mismo personaje y voz:
++
++```text
++[ANA | ACCION=speak_front | VOZ=Vivian | IDIOMA=English]
++Achieve.
++[ANA | VOZ=Vivian | IDIOMA=Spanish]
++Lograr o alcanzar.
++```
++
++La prioridad es `IDIOMA` de la intervención, después `[IDIOMA]` global y,
++finalmente, `Auto`. Se aceptan los idiomas de Qwen y alias como `en`, `es`,
++`inglés` y `español`. No se intenta identificar palabras sueltas automáticamente.
++
++El idioma se aplica a voces predefinidas y clonadas. Los fragmentos se generan
++por separado y el timeline y los subtítulos se calculan a partir del audio nuevo.
++Un idioma no soportado se rechaza antes de cargar el modelo.
++
++El worker conserva su llamada anterior con tres argumentos y admite un cuarto
++argumento opcional de idioma. El audio anterior al soporte multilingüe se
++regenera incluso si `MCM_REUTILIZAR_AUDIO=1` está activado.
++
++Prueba breve incluida:
++
++```bat
++py -3.12 main.py --guion "prueba-idiomas" "prueba-idiomas.txt"
++```
+diff --git a/audio_timeline.py b/audio_timeline.py
+index ffa341e..a678894 100644
+--- a/audio_timeline.py
++++ b/audio_timeline.py
+@@ -2,6 +2,7 @@
+ from __future__ import annotations
+ import numpy as np
+ from guion_escenas import number
++from idiomas_audio import IDIOMA_DEFAULT, TTS_LANGUAGE_VERSION, normalizar_idioma
+ 
+ 
+ def voice_intervals(audio, sample_rate):
+@@ -26,13 +27,19 @@ def voice_intervals(audio, sample_rate):
+     return intervals
+ 
+ 
+-def assemble_audio(blocks, synthesize, split_text, default_voice, sample_rate=24000, pause_seconds=0.18):
++def assemble_audio(blocks, synthesize, split_text, default_voice, sample_rate=24000, pause_seconds=0.18,
++                   *, default_language=None):
++    """default_language activa el argumento language del sintetizador.
++
++    Sin él se conserva el callback de tres argumentos de consumidores previos.
++    """
+     pieces, speech_timeline, scene_timeline = [], [], []
+     samples = 0
+     current_scene = None
+     scene_start = 0
+     minimum = 0.0
+     structured = any("scene" in b for b in blocks)
++    language_default = normalizar_idioma(default_language or IDIOMA_DEFAULT)
+ 
+     def silence(seconds):
+         nonlocal samples
+@@ -58,8 +65,11 @@ def assemble_audio(blocks, synthesize, split_text, default_voice, sample_rate=24
+         speech_start = samples
+         activity = []
+         chunks = split_text(text)
++        language = normalizar_idioma(block.get("language"), language_default)
+         for j, chunk in enumerate(chunks):
+-            audio, rate = synthesize(chunk, block.get("voice") or default_voice, block.get("instruction", ""))
++            opciones = {"language": language} if default_language is not None else {}
++            audio, rate = synthesize(chunk, block.get("voice") or default_voice,
++                                     block.get("instruction", ""), **opciones)
+             if int(rate) != sample_rate:
+                 raise RuntimeError(f"La voz devolvió {rate} Hz; se esperaban {sample_rate} Hz")
+             audio = np.asarray(audio, dtype=np.float32).reshape(-1)
+@@ -74,6 +84,7 @@ def assemble_audio(blocks, synthesize, split_text, default_voice, sample_rate=24
+         if text:
+             speech_timeline.append({"speaker": block["speaker"], "scene": sid, "start": speech_start / sample_rate,
+                                     "end": samples / sample_rate, "text": text,
++                                    "language": language,
+                                     "speech_intervals": activity})
+         # PAUSA explícita también se conserva al final de una escena.
+         if block.get("pause"):
+@@ -87,4 +98,6 @@ def assemble_audio(blocks, synthesize, split_text, default_voice, sample_rate=24
+     if samples <= 0:
+         raise ValueError("El guion necesita diálogo o escenas con DURACION positiva")
+     return np.concatenate(pieces), {"schema_version": 1, "speech_activity_version": 1, "sample_rate": sample_rate,
++        "tts_language_version": TTS_LANGUAGE_VERSION if default_language is not None else 0,
++        "default_language": language_default,
+         "duration": samples / sample_rate, "scenes": scene_timeline if structured else [], "blocks": speech_timeline}
+diff --git a/generar_audio.py b/generar_audio.py
+index 612c257..ef0ca0a 100644
+--- a/generar_audio.py
++++ b/generar_audio.py
+@@ -5,6 +5,7 @@ import json
+ import wave
+ from guion_audio import parsear_bloques_audio
+ from guion_escenas import number
++from idiomas_audio import TTS_LANGUAGE_VERSION, idioma_del_clip
+ 
+ 
+ BASE_DIR = Path(__file__).resolve().parent
+@@ -27,11 +28,13 @@ def generar_audio(
+     ruta_guion: str | Path,
+     ruta_audio: str | Path,
+     voz: str = VOZ_QWEN_DEFAULT,
++    idioma: str | None = None,
+ ) -> Path:
+     """Genera siempre con Qwen3-TTS usando el entorno .venv-qwen."""
+     ruta_guion = Path(ruta_guion).resolve()
+     ruta_audio = Path(ruta_audio).resolve()
+     voz = str(voz or VOZ_QWEN_DEFAULT).strip()
++    idioma = idioma_del_clip(ruta_guion, idioma)
+     python_qwen = _python_qwen()
+     worker = BASE_DIR / "generar_audio_qwen.py"
+ 
+@@ -55,6 +58,7 @@ def generar_audio(
+             output.setframerate(rate)
+             output.writeframes(bytes(cursor * 2))
+         timeline = {"schema_version": 1, "speech_activity_version": 1, "sample_rate": rate, "duration": cursor / rate, "scenes": scenes, "blocks": []}
++        timeline.update(tts_language_version=TTS_LANGUAGE_VERSION, default_language=idioma)
+         ruta_audio.with_suffix(".timeline.json").write_text(json.dumps(timeline, indent=2), encoding="utf-8")
+         print(f"[AUDIO] Escenas sin diálogo: {cursor / rate:.2f}s; no se carga el motor de voz.")
+         return ruta_audio
+@@ -70,6 +74,7 @@ def generar_audio(
+     ruta_audio.parent.mkdir(parents=True, exist_ok=True)
+     print("[AUDIO] Motor: Qwen3-TTS")
+     print(f"[AUDIO] Voz: {voz}")
++    print(f"[AUDIO] Idioma predeterminado: {idioma}; IDIOMA por intervención tiene prioridad.")
+     print(f"[AUDIO] Guion: {ruta_guion}")
+     print(f"[AUDIO] Salida: {ruta_audio}")
+ 
+@@ -80,6 +85,7 @@ def generar_audio(
+             str(ruta_guion),
+             str(ruta_audio),
+             voz,
++            idioma,
+         ],
+         check=True,
+     )
+diff --git a/generar_audio_qwen.py b/generar_audio_qwen.py
+index 3ae0b74..8bca922 100644
+--- a/generar_audio_qwen.py
++++ b/generar_audio_qwen.py
+@@ -16,10 +16,11 @@ from guion_audio import parsear_bloques_audio
+ from guion_escenas import parse_scenes
+ from audio_timeline import assemble_audio
+ from character_voices import cast_voices
++from idiomas_audio import IDIOMA_DEFAULT, idioma_del_clip, normalizar_idioma
+ 
+ MODEL_ID = "Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice"
+ BASE_MODEL_ID = "Qwen/Qwen3-TTS-12Hz-0.6B-Base"
+-LANGUAGE = "Spanish"
++LANGUAGE = IDIOMA_DEFAULT
+ MAX_CHARS_PER_CHUNK = 140
+ MAX_NEW_TOKENS = 768
+ MAX_RETRIES = 3
+@@ -118,19 +119,21 @@ def asignar_voces_personajes(blocks, script_path: Path):
+ 
+ 
+ def main() -> int:
+-    if len(sys.argv) != 4:
+-        print("Uso: generar_audio_qwen.py <guion.txt> <salida.wav> <voz>", file=sys.stderr)
++    if len(sys.argv) not in (4, 5):
++        print("Uso: generar_audio_qwen.py <guion.txt> <salida.wav> <voz> [idioma]", file=sys.stderr)
+         return 2
+     script_path, output_path = Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve()
+     speaker = sys.argv[3].strip()
++    language_default = idioma_del_clip(script_path, sys.argv[4] if len(sys.argv) == 5 else None)
+     blocks = parsear_bloques_audio(script_path.read_text(encoding="utf-8-sig"))
+     blocks = asignar_voces_personajes(blocks, script_path)
+     model = None
+     active_model = None
+     prompt_cache = {}
+ 
+-    def synthesize(text, voice, instruction):
++    def synthesize(text, voice, instruction, *, language=LANGUAGE):
+         nonlocal model, active_model
++        language = normalizar_idioma(language)
+         import torch
+         from qwen_tts import Qwen3TTSModel, VoiceClonePromptItem
+         if not torch.cuda.is_available():
+@@ -148,7 +151,7 @@ def main() -> int:
+                 required_model, device_map="cuda:0", dtype=torch.float32,
+                 attn_implementation="sdpa")
+             active_model = required_model
+-        print(f"[QWEN] Voz {voice}: {text[:70]}", flush=True)
++        print(f"[QWEN] Voz {voice} | idioma={language}: {text[:70]}", flush=True)
+         if cloned:
+             prompt_path = Path(voice[len("clone:"):]).resolve()
+             if prompt_path not in prompt_cache:
+@@ -163,7 +166,7 @@ def main() -> int:
+                 print(f"[QWEN] Generando fragmento (intento {intento}/{MAX_RETRIES})...", flush=True)
+                 kwargs = dict(
+                     text=text,
+-                    language=LANGUAGE,
++                    language=language,
+                     max_new_tokens=MAX_NEW_TOKENS,
+                     repetition_penalty=REPETITION_PENALTY,
+                 )
+@@ -202,7 +205,8 @@ def main() -> int:
+             f"tras {MAX_RETRIES} intentos: {text[:90]!r}. Último error: {last_error}")
+ 
+     audio, timeline = assemble_audio(
+-        blocks, synthesize, split_text, speaker, pause_seconds=PAUSE_SECONDS)
++        blocks, synthesize, split_text, speaker, pause_seconds=PAUSE_SECONDS,
++        default_language=language_default)
+     output_path.parent.mkdir(parents=True, exist_ok=True)
+     sf.write(output_path, audio, timeline["sample_rate"])
+     output_path.with_suffix(".timeline.json").write_text(
+diff --git a/guion_audio.py b/guion_audio.py
+index a0c8f55..d461077 100644
+--- a/guion_audio.py
++++ b/guion_audio.py
+@@ -4,10 +4,11 @@ from __future__ import annotations
+ 
+ import re
+ from guion_escenas import SCENE, parse_scenes, serialize_scenes
++from idiomas_audio import normalizar_idioma
+ 
+ 
+ _AUDIO_HEADER = re.compile(r"^\[(?P<header>[^\]\n]*\|[^\]\n]*)\]\s*(?P<inline>.*)$")
+-_FIELD = re.compile(r"^\s*(VOZ|INSTRUCCION|PAUSA)\s*=\s*(.*?)\s*$", re.IGNORECASE)
++_FIELD = re.compile(r"^\s*(VOZ|INSTRUCCION|PAUSA|IDIOMA)\s*=\s*(.*?)\s*$", re.IGNORECASE)
+ 
+ 
+ def _header_parts(line: str):
+@@ -31,6 +32,7 @@ def _header_parts(line: str):
+         "voice": fields.get("VOZ", ""),
+         "instruction": fields.get("INSTRUCCION", ""),
+         "pause": fields.get("PAUSA", ""),
++        "language": normalizar_idioma(fields["IDIOMA"]) if "IDIOMA" in fields else "",
+         "inline": match.group("inline").strip(),
+     }
+ 
+@@ -47,6 +49,7 @@ def parsear_bloques_audio(texto: str) -> list[dict[str, str]]:
+                     "speaker": entry["speaker"], "text": entry["text"],
+                     "voice": fields.get("VOZ", ""), "instruction": fields.get("INSTRUCCION", ""),
+                     "pause": fields.get("PAUSA", ""), "scene": scene["id"],
++                    "language": fields.get("IDIOMA", ""),
+                     "scene_duration": scene["fields"].get("DURACION", ""),
+                 })
+         return result
+@@ -125,6 +128,8 @@ def formatear_guion_audio(texto: str, voz_default: str = "Ryan") -> str:
+         partes.append(f"VOZ={voz}")
+         instruccion = bloque.get("instruction", "").strip()
+         pausa = bloque.get("pause", "").strip()
++        if bloque.get("language"):
++            partes.append(f"IDIOMA={normalizar_idioma(bloque['language'])}")
+         if instruccion:
+             partes.append(f"INSTRUCCION={instruccion}")
+         if pausa:
+diff --git a/guion_escenas.py b/guion_escenas.py
+index 1df086b..4e52e25 100644
+--- a/guion_escenas.py
++++ b/guion_escenas.py
+@@ -8,6 +8,7 @@ import copy
+ import json
+ import math
+ import re
++from idiomas_audio import normalizar_idioma
+ 
+ 
+ HEADER = re.compile(r"^\[(.*)\]\s*(.*)$")
+@@ -15,7 +16,7 @@ SCENE = re.compile(r"(?mi)^\[ESCENA(?:\s|\||\])")
+ NARRATORS = {"narrador", "narrator", "narracion", "voz_en_off"}
+ SCENE_FIELDS = {"FONDO", "SFX", "DURACION", "PLANO", "CAMARA", "OBJETIVO", "VARIANTE", "TIPO", "PROMPT", "OBJETOS", "MUSICA", "VOLUMEN_MUSICA"}
+ ACTOR_FIELDS = {"ACCION", "MIRA", "POSICION", "EMOCION", "ESCALA", "X", "Y",
+-                "MOVIMIENTO", "VELOCIDAD", "VOZ", "INSTRUCCION", "PAUSA"}
++                "MOVIMIENTO", "VELOCIDAD", "VOZ", "INSTRUCCION", "PAUSA", "IDIOMA"}
+ 
+ 
+ def validate_text_overlay(fields):
+@@ -130,6 +131,8 @@ def parse_scenes(text):
+                 unknown = set(fields) - ACTOR_FIELDS
+                 if unknown:
+                     raise ValueError(f"Campos de personaje desconocidos: {sorted(unknown)}")
++                if "IDIOMA" in fields:
++                    fields["IDIOMA"] = normalizar_idioma(fields["IDIOMA"])
+                 entry = {"speaker": name, "fields": fields, "text": ""}
+                 scene["entries"].append(entry)
+             if match[2].strip():
+@@ -174,7 +177,7 @@ def explicit_script(text, cast, assets):
+                 raise ValueError(f"{speaker!r} no está en [CAST]. Declara su nombre y character.")
+             speaker = candidates[0]
+         fields = {}
+-        for key, source in (("VOZ", "voice"), ("INSTRUCCION", "instruction"), ("PAUSA", "pause")):
++        for key, source in (("VOZ", "voice"), ("INSTRUCCION", "instruction"), ("PAUSA", "pause"), ("IDIOMA", "language")):
+             if block.get(source):
+                 fields[key] = block[source]
+         entries = []
+@@ -285,6 +288,8 @@ def validate_scenes(scenes, cast, assets, sounds=None, validate_resources=True,
+         if variant and not is_portrait:
+             raise ValueError(f"Escena {scene['id']}: VARIANTE requiere PLANO=face:personaje o CAMARA=closeup")
+         for entry in scene["entries"]:
++            if "IDIOMA" in entry["fields"]:
++                normalizar_idioma(entry["fields"]["IDIOMA"])
+             if "PAUSA" in entry["fields"]:
+                 pause = number(entry["fields"]["PAUSA"], "PAUSA")
+                 if pause > 10:
+diff --git a/guiones/advance-english.txt b/guiones/advance-english.txt
+index 5dea968..74ea91c 100644
+--- a/guiones/advance-english.txt
++++ b/guiones/advance-english.txt
+@@ -29,436 +29,1039 @@ no
+ ANA = humanoids/ana_young_woman
+ JHON = humanoids/jhon_young_man
+ 
++[IDIOMA]
++English
++
+ [GUION]
+ 
+ [ESCENA 001 | FONDO=classroom | CAMARA=normal]
+-[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.3]
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.3 | IDIOMA=English]
+ Welcome! Today you will learn sixty useful English words. Listen to each word and its Spanish meaning three times. At the end, enjoy a short story in English using all sixty words.
+ [TEXTO | CONTENIDO=60 ENGLISH WORDS | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=76 | COLOR=#FFDA6B | FONDO=#152B49DD | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ [TEXTO | CONTENIDO=B1 - B2  /  LISTEN AND REPEAT | X=0.50 | Y=0.22 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#152B49DD | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ 
+ [ESCENA 002 | FONDO=classroom | CAMARA=normal]
+-[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.45]
+-Achieve. Lograr o alcanzar. Achieve. Lograr o alcanzar. Achieve. Lograr o alcanzar.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=English]
++Achieve.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=Spanish]
++Lograr o alcanzar.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=English]
++Achieve.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=Spanish]
++Lograr o alcanzar.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=English]
++Achieve.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.45 | IDIOMA=Spanish]
++Lograr o alcanzar.
+ [TEXTO | CONTENIDO=ACHIEVE | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ [TEXTO | CONTENIDO=Lograr o alcanzar | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ 
+ [ESCENA 003 | FONDO=office | CAMARA=normal]
+-[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.45]
+-Acknowledge. Reconocer o admitir. Acknowledge. Reconocer o admitir. Acknowledge. Reconocer o admitir.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=English]
++Acknowledge.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=Spanish]
++Reconocer o admitir.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=English]
++Acknowledge.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=Spanish]
++Reconocer o admitir.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=English]
++Acknowledge.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.45 | IDIOMA=Spanish]
++Reconocer o admitir.
+ [TEXTO | CONTENIDO=ACKNOWLEDGE | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ [TEXTO | CONTENIDO=Reconocer o admitir | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ 
+ [ESCENA 004 | FONDO=classroom | CAMARA=normal]
+-[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.45]
+-Afford. Poder permitirse o pagar. Afford. Poder permitirse o pagar. Afford. Poder permitirse o pagar.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=English]
++Afford.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=Spanish]
++Poder permitirse o pagar.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=English]
++Afford.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=Spanish]
++Poder permitirse o pagar.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=English]
++Afford.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.45 | IDIOMA=Spanish]
++Poder permitirse o pagar.
+ [TEXTO | CONTENIDO=AFFORD | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ [TEXTO | CONTENIDO=Poder permitirse o pagar | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ 
+ [ESCENA 005 | FONDO=office | CAMARA=normal]
+-[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.45]
+-Assess. Evaluar. Assess. Evaluar. Assess. Evaluar.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=English]
++Assess.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=Spanish]
++Evaluar.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=English]
++Assess.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=Spanish]
++Evaluar.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=English]
++Assess.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.45 | IDIOMA=Spanish]
++Evaluar.
+ [TEXTO | CONTENIDO=ASSESS | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ [TEXTO | CONTENIDO=Evaluar | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ 
+ [ESCENA 006 | FONDO=classroom | CAMARA=normal]
+-[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.45]
+-Assume. Suponer. Assume. Suponer. Assume. Suponer.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=English]
++Assume.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=Spanish]
++Suponer.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=English]
++Assume.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=Spanish]
++Suponer.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=English]
++Assume.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.45 | IDIOMA=Spanish]
++Suponer.
+ [TEXTO | CONTENIDO=ASSUME | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ [TEXTO | CONTENIDO=Suponer | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ 
+ [ESCENA 007 | FONDO=office | CAMARA=normal]
+-[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.45]
+-Avoid. Evitar. Avoid. Evitar. Avoid. Evitar.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=English]
++Avoid.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=Spanish]
++Evitar.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=English]
++Avoid.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=Spanish]
++Evitar.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=English]
++Avoid.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.45 | IDIOMA=Spanish]
++Evitar.
+ [TEXTO | CONTENIDO=AVOID | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ [TEXTO | CONTENIDO=Evitar | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ 
+ [ESCENA 008 | FONDO=classroom | CAMARA=normal]
+-[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.45]
+-Claim. Afirmar o reclamar. Claim. Afirmar o reclamar. Claim. Afirmar o reclamar.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=English]
++Claim.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=Spanish]
++Afirmar o reclamar.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=English]
++Claim.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=Spanish]
++Afirmar o reclamar.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=English]
++Claim.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.45 | IDIOMA=Spanish]
++Afirmar o reclamar.
+ [TEXTO | CONTENIDO=CLAIM | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ [TEXTO | CONTENIDO=Afirmar o reclamar | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ 
+ [ESCENA 009 | FONDO=office | CAMARA=normal]
+-[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.45]
+-Cope. Afrontar o sobrellevar. Cope. Afrontar o sobrellevar. Cope. Afrontar o sobrellevar.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=English]
++Cope.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=Spanish]
++Afrontar o sobrellevar.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=English]
++Cope.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=Spanish]
++Afrontar o sobrellevar.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=English]
++Cope.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.45 | IDIOMA=Spanish]
++Afrontar o sobrellevar.
+ [TEXTO | CONTENIDO=COPE | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ [TEXTO | CONTENIDO=Afrontar o sobrellevar | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ 
+ [ESCENA 010 | FONDO=classroom | CAMARA=normal]
+-[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.45]
+-Deny. Negar. Deny. Negar. Deny. Negar.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=English]
++Deny.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=Spanish]
++Negar.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=English]
++Deny.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=Spanish]
++Negar.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=English]
++Deny.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.45 | IDIOMA=Spanish]
++Negar.
+ [TEXTO | CONTENIDO=DENY | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ [TEXTO | CONTENIDO=Negar | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ 
+ [ESCENA 011 | FONDO=office | CAMARA=normal]
+-[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.45]
+-Deserve. Merecer. Deserve. Merecer. Deserve. Merecer.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=English]
++Deserve.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=Spanish]
++Merecer.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=English]
++Deserve.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=Spanish]
++Merecer.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=English]
++Deserve.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.45 | IDIOMA=Spanish]
++Merecer.
+ [TEXTO | CONTENIDO=DESERVE | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ [TEXTO | CONTENIDO=Merecer | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ 
+ [ESCENA 012 | FONDO=classroom | CAMARA=normal]
+-[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.45]
+-Encourage. Animar o fomentar. Encourage. Animar o fomentar. Encourage. Animar o fomentar.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=English]
++Encourage.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=Spanish]
++Animar o fomentar.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=English]
++Encourage.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=Spanish]
++Animar o fomentar.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=English]
++Encourage.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.45 | IDIOMA=Spanish]
++Animar o fomentar.
+ [TEXTO | CONTENIDO=ENCOURAGE | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ [TEXTO | CONTENIDO=Animar o fomentar | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ 
+ [ESCENA 013 | FONDO=office | CAMARA=normal]
+-[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.45]
+-Establish. Establecer. Establish. Establecer. Establish. Establecer.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=English]
++Establish.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=Spanish]
++Establecer.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=English]
++Establish.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=Spanish]
++Establecer.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=English]
++Establish.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.45 | IDIOMA=Spanish]
++Establecer.
+ [TEXTO | CONTENIDO=ESTABLISH | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ [TEXTO | CONTENIDO=Establecer | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ 
+ [ESCENA 014 | FONDO=classroom | CAMARA=normal]
+-[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.45]
+-Handle. Manejar o gestionar. Handle. Manejar o gestionar. Handle. Manejar o gestionar.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=English]
++Handle.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=Spanish]
++Manejar o gestionar.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=English]
++Handle.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=Spanish]
++Manejar o gestionar.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=English]
++Handle.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.45 | IDIOMA=Spanish]
++Manejar o gestionar.
+ [TEXTO | CONTENIDO=HANDLE | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ [TEXTO | CONTENIDO=Manejar o gestionar | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ 
+ [ESCENA 015 | FONDO=office | CAMARA=normal]
+-[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.45]
+-Involve. Implicar o involucrar. Involve. Implicar o involucrar. Involve. Implicar o involucrar.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=English]
++Involve.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=Spanish]
++Implicar o involucrar.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=English]
++Involve.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=Spanish]
++Implicar o involucrar.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=English]
++Involve.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.45 | IDIOMA=Spanish]
++Implicar o involucrar.
+ [TEXTO | CONTENIDO=INVOLVE | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ [TEXTO | CONTENIDO=Implicar o involucrar | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ 
+ [ESCENA 016 | FONDO=classroom | CAMARA=normal]
+-[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.45]
+-Overcome. Superar. Overcome. Superar. Overcome. Superar.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=English]
++Overcome.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=Spanish]
++Superar.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=English]
++Overcome.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=Spanish]
++Superar.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=English]
++Overcome.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.45 | IDIOMA=Spanish]
++Superar.
+ [TEXTO | CONTENIDO=OVERCOME | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ [TEXTO | CONTENIDO=Superar | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ 
+ [ESCENA 017 | FONDO=office | CAMARA=normal]
+-[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.45]
+-Prevent. Prevenir o impedir. Prevent. Prevenir o impedir. Prevent. Prevenir o impedir.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=English]
++Prevent.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=Spanish]
++Prevenir o impedir.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=English]
++Prevent.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=Spanish]
++Prevenir o impedir.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=English]
++Prevent.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.45 | IDIOMA=Spanish]
++Prevenir o impedir.
+ [TEXTO | CONTENIDO=PREVENT | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ [TEXTO | CONTENIDO=Prevenir o impedir | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ 
+ [ESCENA 018 | FONDO=classroom | CAMARA=normal]
+-[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.45]
+-Realize. Darse cuenta. Realize. Darse cuenta. Realize. Darse cuenta.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=English]
++Realize.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=Spanish]
++Darse cuenta.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=English]
++Realize.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=Spanish]
++Darse cuenta.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=English]
++Realize.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.45 | IDIOMA=Spanish]
++Darse cuenta.
+ [TEXTO | CONTENIDO=REALIZE | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ [TEXTO | CONTENIDO=Darse cuenta | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ 
+ [ESCENA 019 | FONDO=office | CAMARA=normal]
+-[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.45]
+-Require. Requerir o necesitar. Require. Requerir o necesitar. Require. Requerir o necesitar.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=English]
++Require.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=Spanish]
++Requerir o necesitar.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=English]
++Require.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=Spanish]
++Requerir o necesitar.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=English]
++Require.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.45 | IDIOMA=Spanish]
++Requerir o necesitar.
+ [TEXTO | CONTENIDO=REQUIRE | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ [TEXTO | CONTENIDO=Requerir o necesitar | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ 
+ [ESCENA 020 | FONDO=classroom | CAMARA=normal]
+-[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.45]
+-Struggle. Luchar o tener dificultades. Struggle. Luchar o tener dificultades. Struggle. Luchar o tener dificultades.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=English]
++Struggle.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=Spanish]
++Luchar o tener dificultades.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=English]
++Struggle.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=Spanish]
++Luchar o tener dificultades.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=English]
++Struggle.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.45 | IDIOMA=Spanish]
++Luchar o tener dificultades.
+ [TEXTO | CONTENIDO=STRUGGLE | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ [TEXTO | CONTENIDO=Luchar o tener dificultades | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ 
+ [ESCENA 021 | FONDO=office | CAMARA=normal]
+-[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.45]
+-Warn. Advertir. Warn. Advertir. Warn. Advertir.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=English]
++Warn.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=Spanish]
++Advertir.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=English]
++Warn.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=Spanish]
++Advertir.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=English]
++Warn.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.45 | IDIOMA=Spanish]
++Advertir.
+ [TEXTO | CONTENIDO=WARN | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ [TEXTO | CONTENIDO=Advertir | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ 
+ [ESCENA 022 | FONDO=classroom | CAMARA=normal]
+-[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.45]
+-Approach. Enfoque o manera de abordar algo. Approach. Enfoque o manera de abordar algo. Approach. Enfoque o manera de abordar algo.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=English]
++Approach.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=Spanish]
++Enfoque o manera de abordar algo.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=English]
++Approach.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=Spanish]
++Enfoque o manera de abordar algo.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=English]
++Approach.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.45 | IDIOMA=Spanish]
++Enfoque o manera de abordar algo.
+ [TEXTO | CONTENIDO=APPROACH | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ [TEXTO | CONTENIDO=Enfoque o manera de abordar algo | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ 
+ [ESCENA 023 | FONDO=office | CAMARA=normal]
+-[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.45]
+-Attitude. Actitud. Attitude. Actitud. Attitude. Actitud.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=English]
++Attitude.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=Spanish]
++Actitud.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=English]
++Attitude.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=Spanish]
++Actitud.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=English]
++Attitude.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.45 | IDIOMA=Spanish]
++Actitud.
+ [TEXTO | CONTENIDO=ATTITUDE | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ [TEXTO | CONTENIDO=Actitud | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ 
+ [ESCENA 024 | FONDO=classroom | CAMARA=normal]
+-[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.45]
+-Awareness. Conciencia o conocimiento. Awareness. Conciencia o conocimiento. Awareness. Conciencia o conocimiento.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=English]
++Awareness.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=Spanish]
++Conciencia o conocimiento.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=English]
++Awareness.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=Spanish]
++Conciencia o conocimiento.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=English]
++Awareness.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.45 | IDIOMA=Spanish]
++Conciencia o conocimiento.
+ [TEXTO | CONTENIDO=AWARENESS | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ [TEXTO | CONTENIDO=Conciencia o conocimiento | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ 
+ [ESCENA 025 | FONDO=office | CAMARA=normal]
+-[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.45]
+-Behaviour. Comportamiento. Behaviour. Comportamiento. Behaviour. Comportamiento.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=English]
++Behaviour.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=Spanish]
++Comportamiento.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=English]
++Behaviour.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=Spanish]
++Comportamiento.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=English]
++Behaviour.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.45 | IDIOMA=Spanish]
++Comportamiento.
+ [TEXTO | CONTENIDO=BEHAVIOUR | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ [TEXTO | CONTENIDO=Comportamiento | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ 
+ [ESCENA 026 | FONDO=classroom | CAMARA=normal]
+-[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.45]
+-Benefit. Beneficio. Benefit. Beneficio. Benefit. Beneficio.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=English]
++Benefit.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=Spanish]
++Beneficio.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=English]
++Benefit.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=Spanish]
++Beneficio.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=English]
++Benefit.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.45 | IDIOMA=Spanish]
++Beneficio.
+ [TEXTO | CONTENIDO=BENEFIT | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ [TEXTO | CONTENIDO=Beneficio | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ 
+ [ESCENA 027 | FONDO=office | CAMARA=normal]
+-[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.45]
+-Challenge. Reto o desafío. Challenge. Reto o desafío. Challenge. Reto o desafío.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=English]
++Challenge.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=Spanish]
++Reto o desafío.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=English]
++Challenge.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=Spanish]
++Reto o desafío.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=English]
++Challenge.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.45 | IDIOMA=Spanish]
++Reto o desafío.
+ [TEXTO | CONTENIDO=CHALLENGE | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ [TEXTO | CONTENIDO=Reto o desafío | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ 
+ [ESCENA 028 | FONDO=classroom | CAMARA=normal]
+-[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.45]
+-Concern. Preocupación. Concern. Preocupación. Concern. Preocupación.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=English]
++Concern.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=Spanish]
++Preocupación.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=English]
++Concern.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=Spanish]
++Preocupación.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=English]
++Concern.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.45 | IDIOMA=Spanish]
++Preocupación.
+ [TEXTO | CONTENIDO=CONCERN | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ [TEXTO | CONTENIDO=Preocupación | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ 
+ [ESCENA 029 | FONDO=office | CAMARA=normal]
+-[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.45]
+-Consequence. Consecuencia. Consequence. Consecuencia. Consequence. Consecuencia.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=English]
++Consequence.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=Spanish]
++Consecuencia.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=English]
++Consequence.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=Spanish]
++Consecuencia.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=English]
++Consequence.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.45 | IDIOMA=Spanish]
++Consecuencia.
+ [TEXTO | CONTENIDO=CONSEQUENCE | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ [TEXTO | CONTENIDO=Consecuencia | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ 
+ [ESCENA 030 | FONDO=classroom | CAMARA=normal]
+-[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.45]
+-Drawback. Desventaja o inconveniente. Drawback. Desventaja o inconveniente. Drawback. Desventaja o inconveniente.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=English]
++Drawback.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=Spanish]
++Desventaja o inconveniente.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=English]
++Drawback.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=Spanish]
++Desventaja o inconveniente.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=English]
++Drawback.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.45 | IDIOMA=Spanish]
++Desventaja o inconveniente.
+ [TEXTO | CONTENIDO=DRAWBACK | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ [TEXTO | CONTENIDO=Desventaja o inconveniente | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ 
+ [ESCENA 031 | FONDO=office | CAMARA=normal]
+-[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.45]
+-Effort. Esfuerzo. Effort. Esfuerzo. Effort. Esfuerzo.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=English]
++Effort.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=Spanish]
++Esfuerzo.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=English]
++Effort.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=Spanish]
++Esfuerzo.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=English]
++Effort.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.45 | IDIOMA=Spanish]
++Esfuerzo.
+ [TEXTO | CONTENIDO=EFFORT | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ [TEXTO | CONTENIDO=Esfuerzo | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ 
+ [ESCENA 032 | FONDO=classroom | CAMARA=normal]
+-[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.45]
+-Evidence. Pruebas o evidencia. Evidence. Pruebas o evidencia. Evidence. Pruebas o evidencia.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=English]
++Evidence.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=Spanish]
++Pruebas o evidencia.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=English]
++Evidence.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=Spanish]
++Pruebas o evidencia.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=English]
++Evidence.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.45 | IDIOMA=Spanish]
++Pruebas o evidencia.
+ [TEXTO | CONTENIDO=EVIDENCE | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ [TEXTO | CONTENIDO=Pruebas o evidencia | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ 
+ [ESCENA 033 | FONDO=office | CAMARA=normal]
+-[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.45]
+-Feedback. Comentarios o retroalimentación. Feedback. Comentarios o retroalimentación. Feedback. Comentarios o retroalimentación.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=English]
++Feedback.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=Spanish]
++Comentarios o retroalimentación.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=English]
++Feedback.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=Spanish]
++Comentarios o retroalimentación.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=English]
++Feedback.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.45 | IDIOMA=Spanish]
++Comentarios o retroalimentación.
+ [TEXTO | CONTENIDO=FEEDBACK | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ [TEXTO | CONTENIDO=Comentarios o retroalimentación | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ 
+ [ESCENA 034 | FONDO=classroom | CAMARA=normal]
+-[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.45]
+-Issue. Asunto o problema. Issue. Asunto o problema. Issue. Asunto o problema.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=English]
++Issue.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=Spanish]
++Asunto o problema.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=English]
++Issue.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=Spanish]
++Asunto o problema.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=English]
++Issue.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.45 | IDIOMA=Spanish]
++Asunto o problema.
+ [TEXTO | CONTENIDO=ISSUE | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ [TEXTO | CONTENIDO=Asunto o problema | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ 
+ [ESCENA 035 | FONDO=office | CAMARA=normal]
+-[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.45]
+-Lack. Falta o carencia. Lack. Falta o carencia. Lack. Falta o carencia.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=English]
++Lack.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=Spanish]
++Falta o carencia.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=English]
++Lack.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=Spanish]
++Falta o carencia.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=English]
++Lack.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.45 | IDIOMA=Spanish]
++Falta o carencia.
+ [TEXTO | CONTENIDO=LACK | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ [TEXTO | CONTENIDO=Falta o carencia | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ 
+ [ESCENA 036 | FONDO=classroom | CAMARA=normal]
+-[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.45]
+-Outcome. Resultado. Outcome. Resultado. Outcome. Resultado.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=English]
++Outcome.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=Spanish]
++Resultado.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=English]
++Outcome.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=Spanish]
++Resultado.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=English]
++Outcome.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.45 | IDIOMA=Spanish]
++Resultado.
+ [TEXTO | CONTENIDO=OUTCOME | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ [TEXTO | CONTENIDO=Resultado | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ 
+ [ESCENA 037 | FONDO=office | CAMARA=normal]
+-[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.45]
+-Purpose. Propósito o finalidad. Purpose. Propósito o finalidad. Purpose. Propósito o finalidad.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=English]
++Purpose.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=Spanish]
++Propósito o finalidad.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=English]
++Purpose.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=Spanish]
++Propósito o finalidad.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=English]
++Purpose.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.45 | IDIOMA=Spanish]
++Propósito o finalidad.
+ [TEXTO | CONTENIDO=PURPOSE | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ [TEXTO | CONTENIDO=Propósito o finalidad | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ 
+ [ESCENA 038 | FONDO=classroom | CAMARA=normal]
+-[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.45]
+-Requirement. Requisito. Requirement. Requisito. Requirement. Requisito.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=English]
++Requirement.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=Spanish]
++Requisito.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=English]
++Requirement.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=Spanish]
++Requisito.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=English]
++Requirement.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.45 | IDIOMA=Spanish]
++Requisito.
+ [TEXTO | CONTENIDO=REQUIREMENT | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ [TEXTO | CONTENIDO=Requisito | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ 
+ [ESCENA 039 | FONDO=office | CAMARA=normal]
+-[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.45]
+-Responsibility. Responsabilidad. Responsibility. Responsabilidad. Responsibility. Responsabilidad.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=English]
++Responsibility.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=Spanish]
++Responsabilidad.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=English]
++Responsibility.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=Spanish]
++Responsabilidad.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=English]
++Responsibility.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.45 | IDIOMA=Spanish]
++Responsabilidad.
+ [TEXTO | CONTENIDO=RESPONSIBILITY | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ [TEXTO | CONTENIDO=Responsabilidad | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ 
+ [ESCENA 040 | FONDO=classroom | CAMARA=normal]
+-[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.45]
+-Shortage. Escasez. Shortage. Escasez. Shortage. Escasez.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=English]
++Shortage.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=Spanish]
++Escasez.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=English]
++Shortage.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=Spanish]
++Escasez.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=English]
++Shortage.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.45 | IDIOMA=Spanish]
++Escasez.
+ [TEXTO | CONTENIDO=SHORTAGE | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ [TEXTO | CONTENIDO=Escasez | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ 
+ [ESCENA 041 | FONDO=office | CAMARA=normal]
+-[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.45]
+-Threat. Amenaza. Threat. Amenaza. Threat. Amenaza.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=English]
++Threat.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=Spanish]
++Amenaza.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=English]
++Threat.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=Spanish]
++Amenaza.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=English]
++Threat.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.45 | IDIOMA=Spanish]
++Amenaza.
+ [TEXTO | CONTENIDO=THREAT | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ [TEXTO | CONTENIDO=Amenaza | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ 
+ [ESCENA 042 | FONDO=classroom | CAMARA=normal]
+-[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.45]
+-Accurate. Preciso o correcto. Accurate. Preciso o correcto. Accurate. Preciso o correcto.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=English]
++Accurate.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=Spanish]
++Preciso o correcto.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=English]
++Accurate.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=Spanish]
++Preciso o correcto.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=English]
++Accurate.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.45 | IDIOMA=Spanish]
++Preciso o correcto.
+ [TEXTO | CONTENIDO=ACCURATE | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ [TEXTO | CONTENIDO=Preciso o correcto | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ 
+ [ESCENA 043 | FONDO=office | CAMARA=normal]
+-[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.45]
+-Affordable. Asequible o de precio accesible. Affordable. Asequible o de precio accesible. Affordable. Asequible o de precio accesible.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=English]
++Affordable.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=Spanish]
++Asequible o de precio accesible.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=English]
++Affordable.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=Spanish]
++Asequible o de precio accesible.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=English]
++Affordable.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.45 | IDIOMA=Spanish]
++Asequible o de precio accesible.
+ [TEXTO | CONTENIDO=AFFORDABLE | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ [TEXTO | CONTENIDO=Asequible o de precio accesible | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ 
+ [ESCENA 044 | FONDO=classroom | CAMARA=normal]
+-[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.45]
+-Aware. Consciente o enterado. Aware. Consciente o enterado. Aware. Consciente o enterado.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=English]
++Aware.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=Spanish]
++Consciente o enterado.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=English]
++Aware.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=Spanish]
++Consciente o enterado.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=English]
++Aware.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.45 | IDIOMA=Spanish]
++Consciente o enterado.
+ [TEXTO | CONTENIDO=AWARE | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ [TEXTO | CONTENIDO=Consciente o enterado | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ 
+ [ESCENA 045 | FONDO=office | CAMARA=normal]
+-[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.45]
+-Confident. Seguro de sí mismo. Confident. Seguro de sí mismo. Confident. Seguro de sí mismo.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=English]
++Confident.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=Spanish]
++Seguro de sí mismo.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=English]
++Confident.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=Spanish]
++Seguro de sí mismo.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=English]
++Confident.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.45 | IDIOMA=Spanish]
++Seguro de sí mismo.
+ [TEXTO | CONTENIDO=CONFIDENT | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ [TEXTO | CONTENIDO=Seguro de sí mismo | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ 
+ [ESCENA 046 | FONDO=classroom | CAMARA=normal]
+-[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.45]
+-Convenient. Práctico o conveniente. Convenient. Práctico o conveniente. Convenient. Práctico o conveniente.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=English]
++Convenient.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=Spanish]
++Práctico o conveniente.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=English]
++Convenient.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=Spanish]
++Práctico o conveniente.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=English]
++Convenient.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.45 | IDIOMA=Spanish]
++Práctico o conveniente.
+ [TEXTO | CONTENIDO=CONVENIENT | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ [TEXTO | CONTENIDO=Práctico o conveniente | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ 
+ [ESCENA 047 | FONDO=office | CAMARA=normal]
+-[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.45]
+-Current. Actual. Current. Actual. Current. Actual.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=English]
++Current.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=Spanish]
++Actual.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=English]
++Current.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=Spanish]
++Actual.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=English]
++Current.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.45 | IDIOMA=Spanish]
++Actual.
+ [TEXTO | CONTENIDO=CURRENT | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ [TEXTO | CONTENIDO=Actual | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ 
+ [ESCENA 048 | FONDO=classroom | CAMARA=normal]
+-[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.45]
+-Effective. Eficaz. Effective. Eficaz. Effective. Eficaz.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=English]
++Effective.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=Spanish]
++Eficaz.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=English]
++Effective.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=Spanish]
++Eficaz.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=English]
++Effective.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.45 | IDIOMA=Spanish]
++Eficaz.
+ [TEXTO | CONTENIDO=EFFECTIVE | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ [TEXTO | CONTENIDO=Eficaz | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ 
+ [ESCENA 049 | FONDO=office | CAMARA=normal]
+-[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.45]
+-Efficient. Eficiente. Efficient. Eficiente. Efficient. Eficiente.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=English]
++Efficient.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=Spanish]
++Eficiente.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=English]
++Efficient.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=Spanish]
++Eficiente.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=English]
++Efficient.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.45 | IDIOMA=Spanish]
++Eficiente.
+ [TEXTO | CONTENIDO=EFFICIENT | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ [TEXTO | CONTENIDO=Eficiente | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ 
+ [ESCENA 050 | FONDO=classroom | CAMARA=normal]
+-[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.45]
+-Likely. Probable. Likely. Probable. Likely. Probable.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=English]
++Likely.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=Spanish]
++Probable.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=English]
++Likely.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=Spanish]
++Probable.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=English]
++Likely.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.45 | IDIOMA=Spanish]
++Probable.
+ [TEXTO | CONTENIDO=LIKELY | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ [TEXTO | CONTENIDO=Probable | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ 
+ [ESCENA 051 | FONDO=office | CAMARA=normal]
+-[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.45]
+-Misleading. Engañoso. Misleading. Engañoso. Misleading. Engañoso.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=English]
++Misleading.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=Spanish]
++Engañoso.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=English]
++Misleading.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=Spanish]
++Engañoso.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=English]
++Misleading.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.45 | IDIOMA=Spanish]
++Engañoso.
+ [TEXTO | CONTENIDO=MISLEADING | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ [TEXTO | CONTENIDO=Engañoso | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ 
+ [ESCENA 052 | FONDO=classroom | CAMARA=normal]
+-[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.45]
+-Outstanding. Sobresaliente o excepcional. Outstanding. Sobresaliente o excepcional. Outstanding. Sobresaliente o excepcional.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=English]
++Outstanding.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=Spanish]
++Sobresaliente o excepcional.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=English]
++Outstanding.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=Spanish]
++Sobresaliente o excepcional.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=English]
++Outstanding.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.45 | IDIOMA=Spanish]
++Sobresaliente o excepcional.
+ [TEXTO | CONTENIDO=OUTSTANDING | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ [TEXTO | CONTENIDO=Sobresaliente o excepcional | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ 
+ [ESCENA 053 | FONDO=office | CAMARA=normal]
+-[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.45]
+-Reasonable. Razonable. Reasonable. Razonable. Reasonable. Razonable.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=English]
++Reasonable.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=Spanish]
++Razonable.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=English]
++Reasonable.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=Spanish]
++Razonable.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=English]
++Reasonable.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.45 | IDIOMA=Spanish]
++Razonable.
+ [TEXTO | CONTENIDO=REASONABLE | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ [TEXTO | CONTENIDO=Razonable | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ 
+ [ESCENA 054 | FONDO=classroom | CAMARA=normal]
+-[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.45]
+-Reliable. Confiable. Reliable. Confiable. Reliable. Confiable.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=English]
++Reliable.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=Spanish]
++Confiable.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=English]
++Reliable.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=Spanish]
++Confiable.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=English]
++Reliable.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.45 | IDIOMA=Spanish]
++Confiable.
+ [TEXTO | CONTENIDO=RELIABLE | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ [TEXTO | CONTENIDO=Confiable | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ 
+ [ESCENA 055 | FONDO=office | CAMARA=normal]
+-[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.45]
+-Relevant. Pertinente o relevante. Relevant. Pertinente o relevante. Relevant. Pertinente o relevante.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=English]
++Relevant.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=Spanish]
++Pertinente o relevante.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=English]
++Relevant.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=Spanish]
++Pertinente o relevante.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=English]
++Relevant.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.45 | IDIOMA=Spanish]
++Pertinente o relevante.
+ [TEXTO | CONTENIDO=RELEVANT | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ [TEXTO | CONTENIDO=Pertinente o relevante | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ 
+ [ESCENA 056 | FONDO=classroom | CAMARA=normal]
+-[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.45]
+-Reluctant. Reacio o poco dispuesto. Reluctant. Reacio o poco dispuesto. Reluctant. Reacio o poco dispuesto.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=English]
++Reluctant.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=Spanish]
++Reacio o poco dispuesto.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=English]
++Reluctant.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=Spanish]
++Reacio o poco dispuesto.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=English]
++Reluctant.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.45 | IDIOMA=Spanish]
++Reacio o poco dispuesto.
+ [TEXTO | CONTENIDO=RELUCTANT | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ [TEXTO | CONTENIDO=Reacio o poco dispuesto | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ 
+ [ESCENA 057 | FONDO=office | CAMARA=normal]
+-[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.45]
+-Suitable. Adecuado o apropiado. Suitable. Adecuado o apropiado. Suitable. Adecuado o apropiado.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=English]
++Suitable.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=Spanish]
++Adecuado o apropiado.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=English]
++Suitable.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=Spanish]
++Adecuado o apropiado.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=English]
++Suitable.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.45 | IDIOMA=Spanish]
++Adecuado o apropiado.
+ [TEXTO | CONTENIDO=SUITABLE | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ [TEXTO | CONTENIDO=Adecuado o apropiado | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ 
+ [ESCENA 058 | FONDO=classroom | CAMARA=normal]
+-[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.45]
+-Temporary. Temporal. Temporary. Temporal. Temporary. Temporal.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=English]
++Temporary.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=Spanish]
++Temporal.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=English]
++Temporary.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=Spanish]
++Temporal.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=English]
++Temporary.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.45 | IDIOMA=Spanish]
++Temporal.
+ [TEXTO | CONTENIDO=TEMPORARY | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ [TEXTO | CONTENIDO=Temporal | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ 
+ [ESCENA 059 | FONDO=office | CAMARA=normal]
+-[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.45]
+-Thorough. Minucioso o exhaustivo. Thorough. Minucioso o exhaustivo. Thorough. Minucioso o exhaustivo.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=English]
++Thorough.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=Spanish]
++Minucioso o exhaustivo.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=English]
++Thorough.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=Spanish]
++Minucioso o exhaustivo.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=English]
++Thorough.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.45 | IDIOMA=Spanish]
++Minucioso o exhaustivo.
+ [TEXTO | CONTENIDO=THOROUGH | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ [TEXTO | CONTENIDO=Minucioso o exhaustivo | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ 
+ [ESCENA 060 | FONDO=classroom | CAMARA=normal]
+-[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.45]
+-Unexpected. Inesperado. Unexpected. Inesperado. Unexpected. Inesperado.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=English]
++Unexpected.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=Spanish]
++Inesperado.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=English]
++Unexpected.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=Spanish]
++Inesperado.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.18 | IDIOMA=English]
++Unexpected.
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.45 | IDIOMA=Spanish]
++Inesperado.
+ [TEXTO | CONTENIDO=UNEXPECTED | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ [TEXTO | CONTENIDO=Inesperado | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ 
+ [ESCENA 061 | FONDO=office | CAMARA=normal]
+-[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.45]
+-Worthwhile. Que vale la pena. Worthwhile. Que vale la pena. Worthwhile. Que vale la pena.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=English]
++Worthwhile.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=Spanish]
++Que vale la pena.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=English]
++Worthwhile.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=Spanish]
++Que vale la pena.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.18 | IDIOMA=English]
++Worthwhile.
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.45 | IDIOMA=Spanish]
++Que vale la pena.
+ [TEXTO | CONTENIDO=WORTHWHILE | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFDA6B88 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ [TEXTO | CONTENIDO=Que vale la pena | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=43 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ 
+ [ESCENA 062 | FONDO=classroom | CAMARA=normal]
+-[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.5]
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.5 | IDIOMA=English]
+ Great work! Now listen to a short story in English. Pay attention to how all sixty words are used in context.
+ [TEXTO | CONTENIDO=STORY TIME | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=88 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ [TEXTO | CONTENIDO=A SECOND CHANCE | X=0.50 | Y=0.23 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=60 | COLOR=#FFFFFF | FONDO=#000000CC | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ 
+ [ESCENA 063 | FONDO=office | CAMARA=normal]
+-[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.4]
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.4 | IDIOMA=English]
+ Ana and Jhon worked at a small community learning center. Its purpose was to help people achieve better opportunities. But a sudden shortage of funding became a serious threat. The current building was old, and the rent was no longer affordable. Ana knew they could not afford to ignore the issue.
+ [TEXTO | CONTENIDO=A SECOND CHANCE | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=64 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ 
+ [ESCENA 064 | FONDO=office | CAMARA=normal]
+-[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.4]
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.4 | IDIOMA=English]
+ Their first challenge was to assess the situation. They needed accurate evidence before making a claim about the center's future. Jhon said, 'I want to warn everyone: a misleading report could have a serious consequence.' Ana agreed. They needed facts, not rumors.
+ [TEXTO | CONTENIDO=A SECOND CHANCE | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=64 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ 
+ [ESCENA 065 | FONDO=classroom | CAMARA=normal]
+-[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.4]
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.4 | IDIOMA=English]
+ At first, Ana was reluctant to ask for help. She did not want people to assume that the team was failing. But Jhon reminded her that an honest attitude could establish trust. They had to acknowledge the problem rather than deny it.
+ [TEXTO | CONTENIDO=A SECOND CHANCE | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=64 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ 
+ [ESCENA 066 | FONDO=office | CAMARA=normal]
+-[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.4]
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.4 | IDIOMA=English]
+ They decided to approach local businesses with a reasonable plan. Their approach was simple: offer free evening classes, share reliable progress reports, and explain the benefit to the community. The proposal would involve volunteers and require careful planning.
+ [TEXTO | CONTENIDO=A SECOND CHANCE | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=64 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ 
+ [ESCENA 067 | FONDO=classroom | CAMARA=normal]
+-[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.4]
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.4 | IDIOMA=English]
+ The owners had one concern: the drawback of supporting a temporary program. They wanted a suitable location and an effective schedule. Ana explained that an efficient team could handle the work, even with a lack of equipment.
+ [TEXTO | CONTENIDO=A SECOND CHANCE | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=64 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ 
+ [ESCENA 068 | FONDO=office | CAMARA=normal]
+-[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.4]
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.4 | IDIOMA=English]
+ The team had to cope with unexpected problems. One morning, the computers stopped working, and a broken door became a safety risk. They had to prevent accidents, avoid delays, and overcome their frustration. Nobody wanted to give up.
+ [TEXTO | CONTENIDO=A SECOND CHANCE | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=64 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ 
+ [ESCENA 069 | FONDO=office | CAMARA=normal]
+-[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.4]
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.4 | IDIOMA=English]
+ Jhon was confident that they could succeed, but Ana was aware of the risk. She asked everyone to take responsibility for their tasks. Their behaviour during stressful days mattered just as much as their technical skills.
+ [TEXTO | CONTENIDO=A SECOND CHANCE | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=64 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ 
+ [ESCENA 070 | FONDO=classroom | CAMARA=normal]
+-[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.4]
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.4 | IDIOMA=English]
+ The team collected feedback from students to improve the lessons. A thorough review showed that some instructions were confusing. They made each lesson more convenient and relevant, and the new system became easier to use.
+ [TEXTO | CONTENIDO=A SECOND CHANCE | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=64 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ 
+ [ESCENA 071 | FONDO=classroom | CAMARA=normal]
+-[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.4]
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.4 | IDIOMA=English]
+ Some volunteers continued to struggle with the new tools. Ana tried to encourage them and remind them that progress takes effort. She believed that every student should receive the chance they deserve. The work was difficult, but worthwhile.
+ [TEXTO | CONTENIDO=A SECOND CHANCE | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=64 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ 
+ [ESCENA 072 | FONDO=school | CAMARA=normal]
+-[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.4]
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.4 | IDIOMA=English]
+ A week before opening day, Ana began to realize how much they had learned. The biggest requirement was not money. It was awareness of the community's needs. Their goal was not to impress anyone with an outstanding building, but to offer practical help.
+ [TEXTO | CONTENIDO=A SECOND CHANCE | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=64 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ 
+ [ESCENA 073 | FONDO=office | CAMARA=normal]
+-[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.4]
++[JHON | ACCION=speak_front | VOZ=Ryan | PAUSA=0.4 | IDIOMA=English]
+ At the public meeting, one speaker tried to claim that the project would fail. He had no evidence. Ana did not deny the risks. She explained the likely outcome if they worked together, and she answered every question calmly.
+ [TEXTO | CONTENIDO=A SECOND CHANCE | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=64 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+ 
+ [ESCENA 074 | FONDO=classroom | CAMARA=normal]
+-[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.4]
++[ANA | ACCION=speak_front | VOZ=Vivian | PAUSA=0.4 | IDIOMA=English]
+ The community voted to support the center. Local businesses offered supplies, and the team found an affordable office. The result was more than a new classroom. It was proof that a positive attitude, a clear purpose, and shared responsibility could turn a difficult challenge into a real opportunity.
+ [TEXTO | CONTENIDO=A SECOND CHANCE | X=0.50 | Y=0.12 | ANCLA=center | FUENTE=Nunito-Bold.ttf | TAMANO=64 | COLOR=#FFDA6B | FONDO=#152B49EE | BORDE=#FFFFFF22 | GROSOR_BORDE=2 | RADIO=24 | PADDING_X=26 | PADDING_Y=14]
+diff --git a/guiones/prueba-idiomas.txt b/guiones/prueba-idiomas.txt
+new file mode 100644
+index 0000000..2c9058a
+--- /dev/null
++++ b/guiones/prueba-idiomas.txt
+@@ -0,0 +1,46 @@
++[TITULO]
++Prueba de inglés y español
++
++[MODO_VIDEO]
++stick
++
++[RESOLUCION]
++720x1280
++
++[IDIOMA]
++Auto
++
++[SUBTITULOS_KARAOKE]
++si
++
++[MUSICA]
++none
++
++[USAR_EFECTOS_SONIDO]
++no
++
++[CAST]
++ANA = humanoids/ana_young_woman
++JHON = humanoids/jhon_young_man
++
++[GUION]
++
++[ESCENA vocabulario | FONDO=classroom]
++[ANA | ACCION=speak_front | VOZ=Vivian | IDIOMA=English | PAUSA=0.2]
++Achieve. Acknowledge. Assess.
++[ANA | ACCION=speak_front | VOZ=Vivian | IDIOMA=Spanish | PAUSA=0.4]
++Lograr. Reconocer. Evaluar.
++[TEXTO | CONTENIDO=ENGLISH / ESPAÑOL]
++
++[ESCENA ambiguas | FONDO=classroom]
++[JHON | ACCION=speak_front | VOZ=Ryan | IDIOMA=English | PAUSA=0.3]
++Once. Pie.
++[JHON | ACCION=speak_front | VOZ=Ryan | IDIOMA=Spanish | PAUSA=0.4]
++Once. Pie.
++[TEXTO | CONTENIDO=MISMA PALABRA, DISTINTO IDIOMA]
++
++[ESCENA despedida | FONDO=classroom]
++[ANA | ACCION=speak_front | VOZ=Vivian | IDIOMA=English | PAUSA=0.3]
++Now the English words use English pronunciation.
++[ANA | ACCION=speak_front | VOZ=Vivian | IDIOMA=Spanish | PAUSA=0.3]
++Y las explicaciones en español conservan su idioma.
+diff --git a/idiomas_audio.py b/idiomas_audio.py
+new file mode 100644
+index 0000000..d3e8502
+--- /dev/null
++++ b/idiomas_audio.py
+@@ -0,0 +1,49 @@
++"""Idiomas de Qwen compartidos por el parser, el ensamblador y el worker."""
++from __future__ import annotations
++
++import unicodedata
++import json
++from pathlib import Path
++
++IDIOMA_DEFAULT = "Auto"
++TTS_LANGUAGE_VERSION = 1
++IDIOMAS = ("Auto", "Chinese", "English", "Japanese", "Korean", "German",
++           "French", "Russian", "Portuguese", "Spanish", "Italian")
++ALIASES = {
++    "automatico": "Auto", "automatic": "Auto",
++    "zh": "Chinese", "chino": "Chinese",
++    "en": "English", "ingles": "English",
++    "ja": "Japanese", "japones": "Japanese",
++    "ko": "Korean", "coreano": "Korean",
++    "de": "German", "aleman": "German",
++    "fr": "French", "frances": "French",
++    "ru": "Russian", "ruso": "Russian",
++    "pt": "Portuguese", "portugues": "Portuguese",
++    "es": "Spanish", "espanol": "Spanish",
++    "it": "Italian", "italiano": "Italian",
++    **{name.casefold(): name for name in IDIOMAS},
++}
++
++
++def normalizar_idioma(value=None, default=IDIOMA_DEFAULT):
++    """Devuelve el nombre canónico de Qwen; rechaza valores no soportados."""
++    value = str(value or default or IDIOMA_DEFAULT).strip()
++    key = "".join(c for c in unicodedata.normalize("NFKD", value.casefold())
++                  if not unicodedata.combining(c))
++    try:
++        return ALIASES[key]
++    except KeyError as exc:
++        raise ValueError(f"IDIOMA no soportado: {value!r}. Usa {', '.join(IDIOMAS)}.") from exc
++
++
++def idioma_del_clip(ruta_guion, idioma=None):
++    """La opción explícita gana al config del clip; por defecto se usa Auto."""
++    if idioma is not None:
++        return normalizar_idioma(idioma)
++    config = Path(ruta_guion).parent / "config.json"
++    if config.is_file():
++        data = json.loads(config.read_text(encoding="utf-8-sig"))
++        if not isinstance(data, dict):
++            raise ValueError("config.json debe ser un objeto")
++        return normalizar_idioma(data.get("idioma"))
++    return IDIOMA_DEFAULT
+diff --git a/main.py b/main.py
+index 7212f8a..c65c98d 100644
+--- a/main.py
++++ b/main.py
+@@ -8,6 +8,7 @@ import os
+ from pathlib import Path
+ from contextvars import ContextVar
+ from clip_logger import ClipRunLogger
++from idiomas_audio import IDIOMA_DEFAULT, TTS_LANGUAGE_VERSION, normalizar_idioma
+ 
+ from generar_audio import generar_audio
+ from generar_subtitulos import generar_subtitulos
+@@ -416,6 +417,7 @@ def parsear_guion_configurado(
+         "cast": _valor_simple(secciones, "CAST", ""),
+         "modo_video": modo_video,
+         "voz_qwen": _valor_simple(secciones, "VOZ_QWEN", "Ryan") or "Ryan",
++        "idioma": normalizar_idioma(_valor_simple(secciones, "IDIOMA", IDIOMA_DEFAULT)),
+         "porcentaje_minimo_stick": porcentaje_minimo_stick,
+         "permitir_fondos_automaticos": permitir_fondos_automaticos,
+         "usar_efectos_sonido": usar_efectos_sonido,
+@@ -482,6 +484,7 @@ def guardar_config(
+ 
+         "cast": config.get("cast", ""),
+         "voz_qwen": config.get("voz_qwen", "Ryan"),
++        "idioma": normalizar_idioma(config.get("idioma")),
+ 
+         "modo_video": config.get(
+             "modo_video",
+@@ -540,12 +543,15 @@ def _llamar_generar_audio(
+     ruta_guion: Path,
+     ruta_audio: Path,
+     voz_qwen: str = "Ryan",
++    idioma: str = IDIOMA_DEFAULT,
+ ):
+     try:
+         params = inspect.signature(generar_audio).parameters
+     except (TypeError, ValueError):
+         params = {}
+     opciones = {"voz": voz_qwen} if "voz" in params else {}
++    if "idioma" in params:
++        opciones["idioma"] = normalizar_idioma(idioma)
+     if "ruta_guion" in params and "ruta_audio" in params:
+         return generar_audio(ruta_guion=ruta_guion, ruta_audio=ruta_audio, **opciones)
+     return generar_audio(ruta_guion, ruta_audio, **opciones)
+@@ -844,17 +850,26 @@ def _crear_clip_sin_log(
+         if ruta_guion.is_file() else None
+     )
+     config_anterior = {}
++    timeline_anterior = {}
+     if ruta_config.is_file():
+         try:
+             config_anterior = json.loads(ruta_config.read_text(encoding="utf-8-sig"))
+         except (OSError, ValueError):
+             pass
++    if ruta_audio_timeline.is_file():
++        try:
++            timeline_anterior = json.loads(ruta_audio_timeline.read_text(encoding="utf-8-sig"))
++        except (OSError, ValueError):
++            pass
+     reutilizar_audio = (
+         os.environ.get("MCM_REUTILIZAR_AUDIO", "").strip().lower()
+         in {"1", "si", "sí", "true", "yes"}
+         and guion_anterior == guion.strip()
+         and isinstance(config_anterior, dict)
+-        and all(config_anterior.get(k) == config.get(k) for k in ("cast", "personajes", "voz_qwen"))
++        and all(config_anterior.get(k) == config.get(k) for k in ("cast", "personajes", "voz_qwen", "idioma"))
++        and isinstance(timeline_anterior, dict)
++        and timeline_anterior.get("tts_language_version") == TTS_LANGUAGE_VERSION
++        and timeline_anterior.get("default_language") == config.get("idioma", IDIOMA_DEFAULT)
+         and ruta_audio.is_file()
+         and ruta_audio_timeline.is_file()
+     )
+@@ -892,6 +907,7 @@ def _crear_clip_sin_log(
+             ruta_guion=ruta_guion,
+             ruta_audio=ruta_audio,
+             voz_qwen=config.get("voz_qwen", "Ryan"),
++            idioma=config.get("idioma", IDIOMA_DEFAULT),
+         )
+ 
+     duracion_real = (
+diff --git a/tests/test_audio_languages.py b/tests/test_audio_languages.py
+new file mode 100644
+index 0000000..0501958
+--- /dev/null
++++ b/tests/test_audio_languages.py
+@@ -0,0 +1,197 @@
++"""Idioma por intervención: parser -> worker -> Qwen -> audio y subtítulos."""
++from contextlib import nullcontext
++import hashlib
++import json
++from pathlib import Path
++import sys
++from types import SimpleNamespace
++import wave
++
++import numpy as np
++import pytest
++
++ROOT = Path(__file__).resolve().parents[1]
++sys.path.insert(0, str(ROOT))
++
++
++@pytest.mark.parametrize("tag,expected", [("English", "English"), ("es", "Spanish"),
++                                          ("español", "Spanish"), ("Auto", "Auto")])
++@pytest.mark.parametrize("structured", [False, True])
++def test_language_tags_survive_audio_parsing_and_serialization(tag, expected, structured):
++    from guion_audio import parsear_bloques_audio, formatear_guion_audio, limpiar_guion_audio
++    from guion_escenas import explicit_script, parse_scenes
++    source = f"[NARRADOR | VOZ=Ryan | IDIOMA={tag} | PAUSA=0.2]\nOnce.\n"
++    if structured:
++        source = "[ESCENA 1 | FONDO=classroom]\n" + source
++    formatted = formatear_guion_audio(source)
++    blocks = parsear_bloques_audio(formatted)
++    assert blocks[0]["language"] == expected
++    assert blocks[0]["voice"] == "Ryan" and blocks[0]["pause"] == "0.2"
++    assert limpiar_guion_audio(formatted) == "Once."
++    converted = parse_scenes(explicit_script(source, {}, None))
++    assert converted[0]["entries"][0]["fields"]["IDIOMA"] == expected
++
++
++def test_global_language_is_normalized_and_invalid_language_fails_before_tts(tmp_path, monkeypatch):
++    import generar_audio as audio
++    import main
++    assert main.parsear_guion_configurado("[IDIOMA]\ninglés\n[GUION]\nHola.")["idioma"] == "English"
++    assert main.parsear_guion_configurado("[GUION]\nHola.")["idioma"] == "Auto"
++    with pytest.raises(ValueError, match="IDIOMA no soportado"):
++        main.parsear_guion_configurado("[IDIOMA]\nEsperanto\n[GUION]\nHola.")
++    source = tmp_path / "bad.txt"
++    source.write_text("[ESCENA 1]\n[ANA | IDIOMA=Esperanto]\nHello.")
++    monkeypatch.setattr(audio.subprocess, "run", lambda *a, **kw: pytest.fail("Se inició Qwen antes de validar"))
++    with pytest.raises(ValueError, match="IDIOMA no soportado"):
++        audio.generar_audio(source, tmp_path / "audio.wav")
++
++
++def test_language_switch_keeps_scene_silence_voice_and_subtitle_timing(tmp_path):
++    from audio_timeline import assemble_audio
++    from guion_audio import parsear_bloques_audio
++    from generar_subtitulos import generar_subtitulos
++    script = ("[ESCENA 1 | DURACION=1.5]\n"
++              "[ANA | VOZ=Ryan | IDIOMA=English | PAUSA=0.1]\nAchieve.\n"
++              "[ANA | VOZ=Ryan | IDIOMA=Spanish | PAUSA=0.2]\nLograr.\n"
++              "[ANA | VOZ=Ryan | PAUSA=0]\nAlcanzar.\n"
++              "[ESCENA 2 | DURACION=0.5]\n")
++    calls = []
++
++    def synth(text, voice, instruction, *, language):
++        calls.append((text, voice, language))
++        return np.full(4800 if language == "English" else 9600, .2, dtype=np.float32), 24000
++
++    audio, timeline = assemble_audio(parsear_bloques_audio(script), synth,
++                                     lambda text: [text] if text else [], "Aiden",
++                                     default_language="Spanish")
++    assert calls == [("Achieve.", "Ryan", "English"), ("Lograr.", "Ryan", "Spanish"),
++                     ("Alcanzar.", "Ryan", "Spanish")]
++    assert len(audio) == 48000 and not np.any(audio[36000:])
++    assert timeline["scenes"] == [{"id":"1", "start":0, "end":1.5},
++                                  {"id":"2", "start":1.5, "end":2}]
++    assert [b["language"] for b in timeline["blocks"]] == ["English", "Spanish", "Spanish"]
++    assert [b["start"] for b in timeline["blocks"]] == pytest.approx([0, .3, .9])
++    path = tmp_path / "audio.wav"
++    with wave.open(str(path), "wb") as wav:
++        wav.setparams((1, 2, 24000, 0, "NONE", "not compressed"))
++        wav.writeframes((audio * 20000).astype("<i2").tobytes())
++    path.with_suffix(".timeline.json").write_text(json.dumps(timeline))
++    subtitles = generar_subtitulos(path, tmp_path / "subtitulos.ass")
++    segments = json.loads((tmp_path / "segmentos.json").read_text())
++    assert " ".join(s["text"] for s in segments) == "Achieve. Lograr. Alcanzar."
++    assert "IDIOMA" not in subtitles.read_text()
++
++
++@pytest.mark.parametrize("cli_language,expected_default", [(None, "Auto"), ("English", "English")])
++def test_worker_sends_language_to_custom_and_cloned_voices(tmp_path, monkeypatch,
++                                                          cli_language, expected_default):
++    import generar_audio_qwen as worker
++    calls, loads = [], []
++
++    class Model:
++        def generate_custom_voice(self, *, text, language, speaker, **kwargs):
++            calls.append((text, language, speaker))
++            return [np.full(2400, .2, dtype=np.float32)], 24000
++
++        def generate_voice_clone(self, *, text, language, voice_clone_prompt, **kwargs):
++            assert voice_clone_prompt[0].marker == "clone"
++            calls.append((text, language, "clone"))
++            return [np.full(2400, .2, dtype=np.float32)], 24000
++
++    class Loader:
++        @staticmethod
++        def from_pretrained(model, **kwargs):
++            loads.append(model)
++            return Model()
++
++    torch = SimpleNamespace(cuda=SimpleNamespace(is_available=lambda:True, empty_cache=lambda:None),
++                            float32="float32", inference_mode=nullcontext,
++                            load=lambda *a, **kw:{"items":[{"marker":"clone"}]})
++    monkeypatch.setitem(sys.modules, "torch", torch)
++    monkeypatch.setitem(sys.modules, "qwen_tts", SimpleNamespace(Qwen3TTSModel=Loader,
++                                                                VoiceClonePromptItem=SimpleNamespace))
++    monkeypatch.setattr(worker, "acelerar_voz", lambda audio, rate:(audio, rate))
++    script = tmp_path / "guion.txt"
++    script.write_text("[ESCENA 1]\n[ANA | VOZ=Ryan | IDIOMA=English | PAUSA=0]\nAchieve.\n"
++                      "[ANA | VOZ=Ryan | IDIOMA=Spanish | PAUSA=0]\nLograr.\n"
++                      f"[ANA | VOZ=clone:{tmp_path / 'voice.pt'} | IDIOMA=English | PAUSA=0]\nOnce.\n"
++                      "[ANA | VOZ=Ryan | PAUSA=0]\nWelcome.\n")
++    output = tmp_path / "audio.wav"
++    argv = ["worker", str(script), str(output), "Aiden"]
++    if cli_language:
++        argv.append(cli_language)
++    monkeypatch.setattr(sys, "argv", argv)
++    assert worker.main() == 0
++    assert calls == [("Achieve.", "English", "Ryan"), ("Lograr.", "Spanish", "Ryan"),
++                     ("Once.", "English", "clone"), ("Welcome.", expected_default, "Ryan")]
++    assert loads == [worker.MODEL_ID, worker.BASE_MODEL_ID, worker.MODEL_ID]
++    timeline = json.loads(output.with_suffix(".timeline.json").read_text())
++    assert timeline["default_language"] == expected_default and timeline["tts_language_version"] == 1
++    assert [b["language"] for b in timeline["blocks"]] == ["English", "Spanish", "English", expected_default]
++
++
++def test_audio_wrapper_passes_config_language_to_subprocess(tmp_path, monkeypatch):
++    import generar_audio
++    source, output = tmp_path / "guion.txt", tmp_path / "audio.wav"
++    source.write_text("[NARRADOR | VOZ=Ryan]\nHello.")
++    (tmp_path / "config.json").write_text(json.dumps({"idioma":"English"}))
++    monkeypatch.setattr(generar_audio, "_python_qwen", lambda:Path(sys.executable))
++    commands = []
++
++    def run(command, **kwargs):
++        commands.append(command)
++        output.write_bytes(b"stub")
++
++    monkeypatch.setattr(generar_audio.subprocess, "run", run)
++    generar_audio.generar_audio(source, output)
++    assert commands[0][-2:] == ["Ryan", "English"]
++
++
++def test_audio_cache_invalidates_old_and_changed_language(tmp_path, monkeypatch):
++    import main
++    from generar_audio import generar_audio
++    monkeypatch.setattr(main, "CLIPS_DIR", tmp_path / "clips")
++    monkeypatch.setattr(main, "GUIONES_DIR", tmp_path / "guiones")
++    monkeypatch.setattr(main, "SOUND_EFFECTS_DIR", tmp_path / "sounds")
++    monkeypatch.setenv("MCM_REUTILIZAR_AUDIO", "1")
++    source = tmp_path / "source.txt"
++    content = ("[MODO_VIDEO]\nstick\n[CAST]\nJHON=humanoids/jhon_young_man\n"
++               "[IDIOMA]\nAuto\n[GUION]\n[ESCENA 1 | FONDO=classroom | DURACION=0.2]\n")
++    source.write_text(content)
++    calls = []
++
++    def audio(ruta_guion, ruta_audio, voz, idioma):
++        calls.append(idioma)
++        return generar_audio(ruta_guion, ruta_audio, voz, idioma)
++
++    monkeypatch.setattr(main, "generar_audio", audio)
++    monkeypatch.setattr(main, "generar_stick_scenes", lambda **kw:[])
++    monkeypatch.setattr(main, "generar_video", lambda **kw:kw["ruta_video"].write_bytes(b"stub"))
++    output = main.crear_clip("guion", "Cache", str(source))
++    main.crear_clip("guion", "Cache", str(source))
++    assert calls == ["Auto"]
++    source.write_text(content.replace("\nAuto\n", "\nEnglish\n"))
++    main.crear_clip("guion", "Cache", str(source))
++    assert calls == ["Auto", "English"]
++    path = output.with_name("audio.timeline.json")
++    timeline = json.loads(path.read_text())
++    timeline.pop("tts_language_version")
++    path.write_text(json.dumps(timeline))
++    main.crear_clip("guion", "Cache", str(source))
++    assert calls == ["Auto", "English", "English"]
++
++
++def test_advance_english_has_explicit_bilingual_fragments():
++    from guion_escenas import parse_scenes
++    from main import parsear_guion_configurado
++    config = parsear_guion_configurado((ROOT / "guiones/advance-english.txt").read_text(encoding="utf-8"))
++    scenes = parse_scenes(config["guion"])
++    assert config["idioma"] == "English" and len(scenes) == 74
++    for scene in scenes[1:61]:
++        entries = scene["entries"]
++        assert [e["fields"]["IDIOMA"] for e in entries] == ["English", "Spanish"] * 3
++        assert len({e["fields"]["VOZ"] for e in entries}) == 1
++        assert len({e["speaker"] for e in entries}) == 1
++    assert all(e["fields"]["IDIOMA"] == "English" for s in [scenes[0], *scenes[61:]] for e in s["entries"])
++    spoken = " ".join(" ".join(e["text"] for s in scenes for e in s["entries"]).split())
++    assert hashlib.sha256(spoken.encode()).hexdigest() == "37ffa1aafb8a68efd83d91ef4af6fb309733681ac9307c260e483f4cbaa2df17"
+diff --git a/tests/test_pipeline_regressions.py b/tests/test_pipeline_regressions.py
+index 9a57410..d68f0d9 100644
+--- a/tests/test_pipeline_regressions.py
++++ b/tests/test_pipeline_regressions.py
+@@ -105,6 +105,7 @@ def test_main_preserves_clone_explicit_voice_and_default_voice(tmp_path, monkeyp
+             wav.setparams((1, 2, 24000, 0, "NONE", "not compressed"))
+             wav.writeframes(bytes(24000 * 2))
+         ruta_audio.with_suffix(".timeline.json").write_text(json.dumps({
++            "tts_language_version": 1, "default_language": "Auto",
+             "sample_rate": 24000, "duration": 1, "blocks": [],
+             "scenes": [{"id": "1", "start": 0, "end": 1}]}))
+ 
+diff --git a/tests/test_sprite_engine.py b/tests/test_sprite_engine.py
+index 64a6f0c..0bedde2 100644
+--- a/tests/test_sprite_engine.py
++++ b/tests/test_sprite_engine.py
+@@ -368,7 +368,7 @@ def test_speech_worker_keeps_scene_silence_and_voice_tags(tmp_path,monkeypatch):
+         def from_pretrained(*a,**kw):return Model()
+     monkeypatch.setitem(sys.modules,'torch',SimpleNamespace(cuda=SimpleNamespace(is_available=lambda:True),float32='float32',inference_mode=nullcontext))
+     monkeypatch.setitem(sys.modules,'qwen_tts',SimpleNamespace(Qwen3TTSModel=Loader,VoiceClonePromptItem=SimpleNamespace))
+-    script=tmp_path/'source.txt';script.write_text(example())
++    script=tmp_path/'source.txt';script.write_text(example().replace('VOZ=Aiden', 'VOZ=Aiden | IDIOMA=Spanish'))
+     output=tmp_path/'audio.wav'
+     monkeypatch.setattr(sys,'argv',['worker',str(script),str(output),'Ryan'])
+     assert worker.main()==0
+-- 
+2.52.0
+

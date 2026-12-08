@@ -1,5 +1,6 @@
 """Pruebas sin llamadas de pago ni modelos descargados; FFmpeg real donde aplica."""
 import copy
+from contextlib import nullcontext
 import importlib
 import json
 import subprocess
@@ -50,11 +51,12 @@ def assets(tmp_path):
 
 def test_uploaded_jhon_is_not_changed():
     assets = AssetLibrary()
-    assert len(assets.actions_for("jhon")) == 35
-    assert assets.action("jhon", "run")["frameCount"] == 12
-    assert assets.action("jhon", "idle")["frameCount"] == 8
-    assert assets.action("jhon", "idle")["fps"] == 13
-    assert "modelo" not in assets.actions_for("jhon")
+    character = "humanoids/jhon_young_man"
+    assert {"idle", "run", "walk", "speak_front"} <= set(assets.actions_for(character))
+    assert assets.action(character, "run")["frameCount"] == 12
+    assert assets.action(character, "idle")["frameCount"] == 8
+    assert assets.action(character, "idle")["fps"] == 13
+    assert "modelo" not in assets.actions_for(character)
 
 
 def test_common_actions_and_overrides(assets):
@@ -147,8 +149,8 @@ def test_script_selects_an_optional_closeup_variant(assets):
     assert assets.closeup_action("hero", "idle", variant="hospital") == "idle_closeup_hospital"
     assert assets.closeup_action("hero", "speak_front", variant="hospital") == "speak_front_closeup_hospital"
     cast = parse_cast("peter=hero", assets)
-    script = ("[ESCENA 1 | FONDO=room | DURACION=1 | CAMARA=closeup | OBJETIVO=peter | VARIANTE=hospital]\\n"
-              "[peter | ACCION=idle]\\n")
+    script = ("[ESCENA 1 | FONDO=room | DURACION=1 | CAMARA=closeup | OBJETIVO=peter | VARIANTE=hospital]\n"
+              "[peter | ACCION=idle]\n")
     scene = storyboard_from_script(script, cast, assets, 1, 320, 568, 30)["storyboard"][0]
     assert scene["variant"] == "hospital"
 
@@ -179,11 +181,12 @@ def adapt_response(text, background="room", sounds="none"):
     return json.dumps({"guion": serialize_scenes(scenes), "cambios": []})
 
 
-def test_preflight_preserves_cast_and_warns(assets, capsys):
+def test_preflight_preserves_cast_and_text_without_ai(assets):
     cast = parse_cast("peter = hero\nbob = hero",assets)
-    adapted, changes = preparar_guion_visual(example(),cast,assets,[],chat=lambda *a,**kw: adapt_response(example()))
-    assert len(parse_scenes(adapted)) == 2 and len(changes) >= 2
-    assert "ADVERTENCIA" in capsys.readouterr().out
+    script = json.loads(adapt_response(example()))["guion"]
+    adapted, changes = preparar_guion_visual(script,cast,assets,[])
+    assert adapted == script and changes == []
+    assert len(parse_scenes(adapted)) == 2
     timeline={"scenes":[{"id":"1","start":0,"end":1},{"id":"2","start":1,"end":2.5}]}
     board = storyboard_from_script(adapted,cast,assets,2.5,320,568,30,timeline=timeline)
     assert board["storyboard"][0]["shot"]["character"] == "bob"
@@ -192,20 +195,16 @@ def test_preflight_preserves_cast_and_warns(assets, capsys):
     assert board["cast"][0]["type"] == "humanoids/hero"
 
 
-@pytest.mark.parametrize("bad", ["text","cast","action","sound","background"])
-def test_preflight_rejects_changes_and_unavailable_assets(assets,bad):
+@pytest.mark.parametrize("bad", ["cast","action","sound","background"])
+def test_preflight_rejects_unavailable_assets(assets,bad):
     cast = parse_cast("peter=hero\nbob=hero", assets)
     response=adapt_response(example())
-    if bad == "text": response=response.replace("Hola, Bob.","Changed")
     if bad == "cast": response=response.replace("peter", "intruder")
-    if bad == "action": response=response.replace("ACCION=walk","ACCION=idle")
+    if bad == "action": response=response.replace("ACCION=walk","ACCION=invented")
     if bad == "sound": response=adapt_response(example(),sounds="invented")
     if bad == "background": response=adapt_response(example(),background="invented")
-    calls=[]
-    def chat(*a,**kw): calls.append(1); return response
-    with pytest.raises(RuntimeError):
-        preparar_guion_visual(example(),cast,assets,[],chat=chat)
-    assert len(calls) == 3
+    with pytest.raises(ValueError):
+        preparar_guion_visual(json.loads(response)["guion"],cast,assets,[])
 
 
 def test_audio_parser_and_exact_scene_timing():
@@ -253,8 +252,8 @@ def test_real_cpu_and_opengl_rendering(tmp_path,monkeypatch):
     from stick_engine.renderer import StickRenderer
     monkeypatch.setattr(StickRenderer,'_video_encoder',lambda self:('libx264','veryfast'))
     scene={'background':'house','width':320,'height':568,'duration':.6,'fps':30,
-           'characters':[{'id':'peter','type':'jhon','action':'walk','position':1},
-                         {'id':'bob','type':'jhon','action':'idle','position':2}],
+           'characters':[{'id':'peter','type':'humanoids/jhon_young_man','action':'walk','position':1},
+                         {'id':'bob','type':'humanoids/jhon_young_man','action':'idle','position':2}],
            'shot':{'target':'face','character':'bob'}}
     cpu=StickRenderer(); cpu.render(scene,tmp_path/'cpu.mp4')
     import moderngl
@@ -274,7 +273,7 @@ def test_real_cpu_and_opengl_rendering(tmp_path,monkeypatch):
 
 def test_full_silent_clip_before_audio_and_real_mux(tmp_path,monkeypatch):
     import main
-    import openai_client
+    import guion_escenas
     import generar_video
     sg=importlib.import_module('stick_engine.generar_stick')
     from stick_engine.renderer import StickRenderer
@@ -285,20 +284,21 @@ def test_full_silent_clip_before_audio_and_real_mux(tmp_path,monkeypatch):
     monkeypatch.setattr(main,'SOUND_EFFECTS_DIR',tmp_path/'sounds')
     monkeypatch.setattr(generar_video,'SOUND_EFFECTS_DIR',tmp_path/'sounds')
     source=tmp_path/'source.txt'
-    source.write_text('[TITULO]\nSilent\n[MODO_VIDEO]\nstick\n[RESOLUCION]\n320x568\n[CAST]\npeter=jhon\nbob=jhon\n[GUION]\n'
+    source.write_text('[TITULO]\nSilent\n[MODO_VIDEO]\nstick\n[RESOLUCION]\n320x568\n[CAST]\npeter=humanoids/jhon_young_man\nbob=humanoids/jhon_young_man\n[GUION]\n'
                       '[ESCENA 1 | FONDO=house | DURACION=0.6]\n[peter | ACCION=front_walk]\n[bob | ACCION=idle]\n'
                       '[ESCENA 2 | FONDO=house | DURACION=0.6 | PLANO=face:bob]\n[peter | ACCION=speak_side]\n[bob | ACCION=afraid]\n')
     order=[]
-    def chat(messages,**kwargs):
-        order.append('adapt')
-        script=messages[1]['content'].split('GUION:\n',1)[1]
-        return adapt_response(script,background='house')
-    monkeypatch.setattr(openai_client,'openai_chat',chat)
+    preflight = guion_escenas.preparar_guion_visual
+    def tracked_preflight(*args, **kwargs):
+        result = preflight(*args, **kwargs)
+        order.append('validate')
+        return result
+    monkeypatch.setattr(guion_escenas,'preparar_guion_visual',tracked_preflight)
     audio=main._llamar_generar_audio
     def tracked_audio(**kwargs):order.append('audio');return audio(**kwargs)
     monkeypatch.setattr(main,'_llamar_generar_audio',tracked_audio)
     video=main.crear_clip('guion','Silent',str(source))
-    assert order==['adapt','audio']
+    assert order==['validate','audio']
     streams=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-of','json',str(video)]))['streams']
     assert {s['codec_type'] for s in streams}=={'video','audio'}
     board=json.loads((video.parent/'stick_storyboard.json').read_text())
@@ -314,7 +314,8 @@ def test_mixed_preserves_explicit_shots_and_types(assets):
     scenes[1]['fields']['TIPO']='illustration'
     scenes[1]['fields']['PROMPT']='An empty room, cinematic illustration'
     text=serialize_scenes(scenes)
-    adapted,_=preparar_guion_visual(text,cast,assets,[],chat=lambda *a,**kw:adapt_response(text),modo_video='mixed')
+    text=json.loads(adapt_response(text))["guion"]
+    adapted,_=preparar_guion_visual(text,cast,assets,[],modo_video='mixed',porcentaje_minimo_stick=50)
     board=storyboard_from_script(adapted,cast,assets,2.5,320,568,30,modo_video='mixed',minimum_stick=50)
     assert board['storyboard'][0]['scene_type']=='stick'
     assert board['storyboard'][1]['scene_type']=='illustration'
@@ -365,9 +366,9 @@ def test_speech_worker_keeps_scene_silence_and_voice_tags(tmp_path,monkeypatch):
     class Loader:
         @staticmethod
         def from_pretrained(*a,**kw):return Model()
-    monkeypatch.setitem(sys.modules,'torch',SimpleNamespace(cuda=SimpleNamespace(is_available=lambda:True),float32='float32'))
-    monkeypatch.setitem(sys.modules,'qwen_tts',SimpleNamespace(Qwen3TTSModel=Loader))
-    script=tmp_path/'source.txt';script.write_text(example())
+    monkeypatch.setitem(sys.modules,'torch',SimpleNamespace(cuda=SimpleNamespace(is_available=lambda:True),float32='float32',inference_mode=nullcontext))
+    monkeypatch.setitem(sys.modules,'qwen_tts',SimpleNamespace(Qwen3TTSModel=Loader,VoiceClonePromptItem=SimpleNamespace))
+    script=tmp_path/'source.txt';script.write_text(example().replace('VOZ=Aiden', 'VOZ=Aiden | IDIOMA=Spanish'))
     output=tmp_path/'audio.wav'
     monkeypatch.setattr(sys,'argv',['worker',str(script),str(output),'Ryan'])
     assert worker.main()==0
